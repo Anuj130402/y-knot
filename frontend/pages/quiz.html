@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quiz | Y-Knot</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    
+    <style>
+    /* --- THEME COLOR VARIABLES --- */
+    :root {
+    /* Original Dark Mode Colors (Restored) */
+    --bg-color: #111827;
+    --bg-secondary-color: #1F2937;
+    --bg-tertiary-color: #374151;
+    --text-color: #F9FAFB;
+    --text-secondary-color: #9CA3AF;
+    --border-color: #4B5563;
+    --accent-color: #6366F1;
+    --accent-hover-color: #4F46E5;
+    --correct-color: #10B981;
+    --incorrect-color: #F87171;
+}
+body.light-mode {
+    /* Improved High-Contrast Light Mode */
+    --bg-color: #F3F4F6;        /* Lighter gray background */
+    --bg-secondary-color: #FFFFFF;    /* White content cards */
+    --bg-tertiary-color: #E5E7EB;
+    --text-color: #1F2937;        /* Darker gray text for high contrast */
+    --text-secondary-color: #4B5563;
+    --border-color: #D1D5DB;
+    --accent-color: #4F46E5;        /* Darker indigo for better contrast */
+    --accent-hover-color: #4338CA;
+}
+
+    /* --- General Body and Font Styles --- */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* --- Reusable Header --- */
+    .main-header {
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+    .main-header .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .main-header .logo a { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-color); text-decoration: none; }
+
+    /* --- Main Content Area --- */
+    .main-content { flex-grow: 1; padding: 2.5rem 1.5rem; }
+    .content-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: var(--bg-secondary-color);
+        padding: 2rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-color);
+        transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    /* --- Add/Replace these styles in your quiz.html <style> block --- */
+
+.calculator {
+    /* Core functionality: Floating and Centering */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000; /* Ensure it's on top of everything */
+
+    /* Themed 'Glass Effect' Styling */
+    width: 280px;
+    background: rgba(31, 41, 55, 0.8); /* bg-gray-800 with opacity */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.calculator-header {
+    padding: 10px 15px;
+    cursor: move; /* Indicates it's draggable */
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1); /* Slightly lighter for depth */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.calculator-header span {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary-color);
+}
+.calculator-display input {
+    width: 100%;
+    padding: 15px;
+    font-size: 2rem;
+    text-align: right;
+    border: none;
+    background-color: transparent;
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+.calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 1px; /* Creates the grid lines */
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    overflow: hidden; /* Clips the buttons to the rounded corner */
+}
+.calculator-keys button {
+    padding: 20px;
+    font-size: 1.1rem;
+    background-color: var(--bg-tertiary-color);
+    border: none;
+    border-radius: 0;
+    width: 100%;
+    box-shadow: none;
+    color: var(--text-color);
+}
+.calculator-keys button:hover { background-color: #6B7280; }
+.calculator-keys .operator { background-color: var(--accent-color); color: white; }
+.calculator-keys .equal { background-color: var(--accent-hover-color); color: white; }
+.calculator-keys .clear { background-color: var(--text-secondary-color); }
+    
+    /* --- Quiz-Specific Styles --- */
+    .question-palette { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); display: flex; gap: 10px; flex-wrap: wrap; }
+    .q-nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-color); background-color: var(--bg-tertiary-color); cursor: pointer; font-weight: bold; color: var(--text-color); transition: all 0.2s; }
+    .q-nav-btn.answered { border-color: var(--accent-color); }
+    .q-nav-btn.active { background-color: var(--accent-color); border-color: var(--accent-hover-color); color: #fff; }
+    
+    .question h3 { font-size: 1.1rem; color: var(--text-secondary-color); margin-bottom: 1rem; }
+    .question-text { font-size: 1.2rem; margin-bottom: 1.5rem; line-height: 1.7; white-space: pre-wrap; }
+    
+    .option { margin-bottom: 1rem; }
+    .option input[type="radio"] { display: none; }
+    .option label { display: block; background-color: var(--bg-tertiary-color); padding: 1rem; border-radius: 0.5rem; border: 1px solid var(--border-color); cursor: pointer; transition: all 0.2s; }
+    .option label:hover { border-color: var(--accent-color); }
+    .option input[type="radio"]:checked + label { background-color: var(--accent-hover-color); border-color: var(--accent-color); color: #fff; }
+
+    .tita-input-field { width: 100%; background-color: var(--bg-tertiary-color); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.75rem 1rem; color: var(--text-color); margin-top: 1rem; font-size: 1.1rem; box-sizing: border-box; }
+    .tita-input-field:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-color); }
+
+    .navigation-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-top: 2rem; }
+    .navigation-buttons button { color: white; padding: 0.75rem 0; border-radius: 0.5rem; font-weight: 600; border: none; cursor: pointer; transition: background-color 0.3s; }
+    #submitBtn { background-color: var(--accent-color); }
+    #submitBtn:hover { background-color: var(--accent-hover-color); }
+    #clearBtn { background-color: var(--text-secondary-color); }
+    #clearBtn:hover { background-color: var(--border-color); }
+
+    #varc-container { display: flex; gap: 2rem; max-width: 1280px; margin: 0 auto; }
+    #passage-section { flex-basis: 55%; height: 80vh; overflow-y: scroll; padding-right: 1.5rem; border-right: 1px solid var(--border-color); font-size: 0.95rem; line-height: 1.8; color: var(--text-secondary-color); white-space: pre-wrap; }
+    #question-section { flex-basis: 45%; }
+    
+    .results-summary { text-align: center; margin-bottom: 2rem; }
+    .result-item { background: var(--bg-secondary-color); padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+    .result-item p { white-space: pre-wrap; }
+    .options-review { list-style: none; padding: 0; margin: 1rem 0; }
+    .options-review li { border: 1px solid var(--border-color); padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 0.5rem; }
+    .options-review li.correct { border-color: var(--correct-color); background-color: rgba(16, 185, 129, 0.1); }
+    .options-review li.incorrect { border-color: var(--incorrect-color); background-color: rgba(248, 113, 113, 0.1); }
+    .question-text-result { white-space: pre-wrap; }
+
+    /* Styles for the theme toggle switch */
+    .theme-switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+    .theme-switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 26px; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--accent-color); }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .main-content { padding: 1rem; }
+        #varc-container { flex-direction: column; gap: 1.5rem; }
+        #passage-section { height: auto; max-height: 50vh; border-right: none; padding-right: 0; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+    }
+
+#calculator-toggle-btn {
+    background-color: var(--bg-tertiary-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+#calculator-toggle-btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* 'Try Another Quiz' Buttons on Results Page */
+.other-quizzes button.other-quiz-btn {
+    background-color: var(--bg-tertiary-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: none; /* Override generic button shadow if present */
+}
+.other-quizzes button.other-quiz-btn:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+</style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html">Y-KNOT</a></div>
+            <div id="quiz-title" style="font-size: 1.25rem; font-weight: 600;">Loading Quiz...</div>
+<button id="calculator-toggle-btn" style="display: none; width: auto; padding: 0.5rem 1rem; font-size: 0.9rem;">Calculator</button>
+<label id="theme-toggle-container" class="theme-switch" style="display: none;">
+    <input type="checkbox" id="theme-toggle-checkbox">
+    <span class="slider"></span>
+</label>
+            <div id="timer" style="font-size: 1.5rem; font-weight: 700;">--:--</div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="varc-container" style="display: none;">
+            </div>
+        <div id="qa-container" style="display: none;" class="content-container">
+            </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    
+    <script src="firebase-init.js"></script>
+    <script src="quiz.js"></script>
+<div id="calculator-container" class="calculator" style="display: none;">
+    <div id="calculator-header" class="calculator-header">Calculator <span>&times;</span></div>
+    <div class="calculator-display"><input type="text" id="calc-display" readonly></div>
+    <div class="calculator-keys">
+        <button class="function">xʸ</button><button class="function">√</button><button>AC</button><button class="clear">MC</button>
+        <button>7</button><button>8</button><button>9</button><button class="operator">/</button>
+        <button>4</button><button>5</button><button>6</button><button class="operator">*</button>
+        <button>1</button><button>2</button><button>3</button><button class="operator">-</button>
+        <button>0</button><button>.</button><button class="operator">+</button><button class="equal">=</button>
+    </div>
+</div>
+</body>
+</html>

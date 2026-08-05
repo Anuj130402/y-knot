@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Quiz | Y-Knot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz-style.css">
+    <style>
+        .selection-container .quiz-option {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            background-color: #374151;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #4B5563;
+            text-align: left;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            color: #fff; text-decoration: none;
+        }
+        .selection-container .quiz-option:hover {
+    border-color: #6366F1;
+    background-color: #4B5563; /* This replaces the 'transform' line */
+}
+        .selection-container .quiz-option h3 { font-size: 1.5rem; font-weight: 700; }
+        .selection-container .quiz-option p { color: #9CA3AF; margin-top: 0.25rem; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html">Y-KNOT</a></div>
+            <nav>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="index.html">&larr; Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-container selection-container">
+            <h1>Choose Your Daily Quiz</h1>
+            <a href="#" id="startVarcBtn" class="quiz-option">
+                <h3>VARC Quiz</h3>
+                <p>One long passage with 4 critical reasoning questions. (10 mins)</p>
+            </a>
+            <a href="#" id="startQaBtn" class="quiz-option">
+                <h3>QA Quiz</h3>
+                <p>Five questions covering the full Quant syllabus. (12 mins)</p>
+            </a>
+<a href="#" id="startVaBtn" class="quiz-option">
+    <h3>VA Quiz</h3>
+    <p>Five questions on grammar, para jumbles, and vocabulary. (8 mins)</p>
+</a>
+<a href="#" id="startLrdiBtn" class="quiz-option">
+    <h3>LRDI Quiz</h3>
+    <p>One logic set with 5 related questions. (15 mins)</p>
+</a>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="quiz-selection.js"></script>
+</body>
+</html>

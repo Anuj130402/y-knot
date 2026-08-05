@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up | Y-Knot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz-style.css">
+    <style>
+        .auth-grid { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+        #error-message { text-align: center; min-height: 20px; color: #F87171; /* text-red-400 */ }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html">Y-KNOT</a></div>
+            <nav><a href="index.html">&larr; Back to Home</a></nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-container" style="max-width: 450px;">
+            <h2>Quiz Portal</h2>
+            <input type="text" id="name" placeholder="Your Name (for sign up)">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <div class="auth-grid">
+                <button id="loginBtn">Log In</button>
+                <button id="signupBtn" style="background-color: #1F2937; border: 1px solid #4B5563;">Sign Up</button>
+            </div>
+            <p id="error-message"></p>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

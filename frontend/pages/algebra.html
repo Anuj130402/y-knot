@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra | Quant Cheatsheet</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVwMccHODoj4GmPGbTFPPAiYGLzxT//MhSES/EVErqdP4pgflpc" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827;
+        }
+        .nav-shadow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .content-area h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2.5rem; /* 40px */
+            margin-bottom: 1.5rem; /* 24px */
+            padding-bottom: 0.5rem; /* 8px */
+            border-bottom: 2px solid #4B5563; /* gray-600 */
+        }
+        .content-area h3 {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            margin-top: 2rem; /* 32px */
+            margin-bottom: 1rem; /* 16px */
+            color: #93C5FD; /* A light blue for subheadings */
+        }
+        .content-area p {
+            margin-bottom: 1rem;
+            color: #D1D5DB; /* gray-300 */
+            line-height: 1.75;
+        }
+        .content-area ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: #D1D5DB;
+        }
+        .content-area li {
+            margin-bottom: 0.5rem;
+        }
+        .content-area .formula {
+            background-color: #1F2937; /* gray-800 */
+            padding: 1rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            border-left: 4px solid #6366F1; /* indigo-500 */
+            margin-bottom: 1rem;
+            overflow-x: auto; /* For long formulas */
+            font-size: 1.125rem; /* Larger font for formulas */
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+</head>
+<body class="text-white">
+
+    <!-- Header -->
+    <header class="w-full sticky top-0 z-50 glass-effect nav-shadow">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold tracking-wider"><a href="index.html">Y-KNOT</a></div>
+            <nav><a href="quant-hub.html" class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-all duration-300">&larr; Back to Topics</a></nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-8 text-center">Algebra Cheatsheet</h1>
+
+            <div class="content-area">
+                
+                <!-- Section 1: Linear Equations -->
+                <h2>Linear Equations</h2>
+                <p>Equations of the form \(ax+b=0\) (one variable) or \(ax+by+c=0\) (two variables). The solution to a system of linear equations is their point of intersection.</p>
+                <h3>Conditions for Solutions (Two Variables)</h3>
+                <p>For a system of two linear equations \(a_1x + b_1y = c_1\) and \(a_2x + b_2y = c_2\):</p>
+                <ul>
+                    <li><b>Unique Solution:</b> If \( \frac{a_1}{a_2} \neq \frac{b_1}{b_2} \). The lines intersect at one point.</li>
+                    <li><b>No Solution:</b> If \( \frac{a_1}{a_2} = \frac{b_1}{b_2} \neq \frac{c_1}{c_2} \). The lines are parallel.</li>
+                    <li><b>Infinite Solutions:</b> If \( \frac{a_1}{a_2} = \frac{b_1}{b_2} = \frac{c_1}{c_2} \). The lines are coincident (the same line).</li>
+                </ul>
+
+                <!-- Section 2: Quadratic Equations -->
+                <h2>Quadratic Equations</h2>
+                <p>An equation of the form \(ax^2 + bx + c = 0\), where \(a \neq 0\).</p>
+                <h3>Roots of the Equation (Shreedhara Acharya's Formula)</h3>
+                <div class="formula">$$ x = \frac{-b \pm \sqrt{b^2-4ac}}{2a} $$</div>
+                <h3>Sum and Product of Roots</h3>
+                <p>For roots \(\alpha\) and \(\beta\):</p>
+                <div class="formula">Sum of roots (\(\alpha + \beta\)) = \(-\frac{b}{a}\)</div>
+                <div class="formula">Product of roots (\(\alpha \beta\)) = \(\frac{c}{a}\)</div>
+                <h3>Nature of Roots (Discriminant, D)</h3>
+                <p>The discriminant, \(D = b^2 - 4ac\), determines the nature of the roots:</p>
+                <ul>
+                    <li>If \(D > 0\) and is a perfect square: Roots are real, rational, and unequal.</li>
+                    <li>If \(D > 0\) and is not a perfect square: Roots are real, irrational, and unequal (conjugate surds).</li>
+                    <li>If \(D = 0\): Roots are real, rational, and equal.</li>
+                    <li>If \(D < 0\): Roots are complex and unequal (complex conjugates).</li>
+                </ul>
+                <h3>Formation of a Quadratic Equation</h3>
+                <ul>
+                    <li>From Roots \(\alpha\) and \(\beta\): \( (x-\alpha)(x-\beta) = 0 \), which expands to \(x^2 - (\alpha+\beta)x + \alpha\beta = 0\).</li>
+                    <li>From Sum (S) and Product (P): \( x^2 - Sx + P = 0 \).</li>
+                </ul>
+                <h3>Maximum/Minimum Value</h3>
+                <ul>
+                    <li>If \(a > 0\), the parabola opens upwards and has a minimum value of \(\frac{4ac-b^2}{4a}\) at \(x = -\frac{b}{2a}\).</li>
+                    <li>If \(a < 0\), the parabola opens downwards and has a maximum value of \(\frac{4ac-b^2}{4a}\) at \(x = -\frac{b}{2a}\).</li>
+                </ul>
+
+                <!-- Section 3: Inequalities and Modulus -->
+                <h2>Inequalities and Modulus</h2>
+                <h3>Modulus Properties</h3>
+                <p>The modulus of x, \(|x|\), is the non-negative value of x.</p>
+                <ul>
+                    <li>If \(|x| \le k\), then \(-k \le x \le k\).</li>
+                    <li>If \(|x| \ge k\), then \(x \ge k\) or \(x \le -k\).</li>
+                    <li>Triangle Inequality: \(|a| + |b| \ge |a+b|\)</li>
+                    <li>\(|a| - |b| \le |a-b|\)</li>
+                </ul>
+                <h3>Important Inequalities</h3>
+                <ul>
+                    <li>For any positive real number x, \(x + \frac{1}{x} \ge 2\).</li>
+                    <li>Arithmetic Mean \(\ge\) Geometric Mean \(\ge\) Harmonic Mean. For two positive numbers a and b:</li>
+                </ul>
+                <div class="formula">$$ \frac{a+b}{2} \ge \sqrt{ab} \ge \frac{2ab}{a+b} $$</div>
+
+                <!-- Section 4: Progressions & Series -->
+                <h2>Progressions & Series</h2>
+                <h3>Arithmetic Progression (A.P.)</h3>
+                <ul>
+                    <li>nth Term: \(T_n = a + (n-1)d\)</li>
+                    <li>Sum of n terms: \(S_n = \frac{n}{2}[2a + (n-1)d] = \frac{n}{2}[a+l]\)</li>
+                </ul>
+                <h3>Geometric Progression (G.P.)</h3>
+                <ul>
+                    <li>nth Term: \(T_n = ar^{n-1}\)</li>
+                    <li>Sum of n terms: \(S_n = \frac{a(r^n - 1)}{r-1}\) or \(S_n = \frac{a(1 - r^n)}{1-r}\)</li>
+                    <li>Sum of infinite terms (where \(|r| < 1\)): \(S_\infty = \frac{a}{1-r}\)</li>
+                </ul>
+                <h3>Harmonic Progression (H.P.)</h3>
+                <p>A sequence is in H.P. if the reciprocals of its terms are in A.P.</p>
+                <ul>
+                    <li>Harmonic Mean (HM) of a and b = \(\frac{2ab}{a+b}\)</li>
+                    <li>Relationship of Means: AM \(\ge\) GM \(\ge\) HM</li>
+                    <li>Key Property: \(GM^2 = AM \times HM\)</li>
+                </ul>
+
+                <!-- Section 5: Logarithms, Surds, and Indices -->
+                <h2>Logarithms, Surds, and Indices</h2>
+                <h3>Indices (Exponents)</h3>
+                <ul>
+                    <li>\(x^m \times x^n = x^{m+n}\)</li>
+                    <li>\(\frac{x^m}{x^n} = x^{m-n}\)</li>
+                    <li>\((x^m)^n = x^{mn}\)</li>
+                    <li>\(x^{-m} = \frac{1}{x^m}\)</li>
+                    <li>\(x^{a/b} = \sqrt[b]{x^a}\)</li>
+                </ul>
+                <h3>Logarithms</h3>
+                <p>If \(N = a^x\), then \(x = \log_a N\). (\(N > 0, a > 0, a \neq 1\))</p>
+                <ul>
+                    <li>\(\log_a(xy) = \log_a x + \log_a y\)</li>
+                    <li>\(\log_a(\frac{x}{y}) = \log_a x - \log_a y\)</li>
+                    <li>\(\log_a(x^n) = n \log_a x\)</li>
+                    <li>Change of Base: \(\log_a b = \frac{\log_c b}{\log_c a}\)</li>
+                    <li>\(\log_a b = \frac{1}{\log_b a}\)</li>
+                    <li>\(a^{\log_a x} = x\)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- This script will run after the page is loaded and render the math -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "\\[", right: "\\]", display: true},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\(", right: "\\)", display: false}
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>

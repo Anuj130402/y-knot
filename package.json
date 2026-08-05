@@ -1,0 +1,8 @@
+{
+  "name": "my-cat-quiz-app-frontend",
+  "version": "1.0.0",
+  "dependencies": {
+    "googleapis": "^159.0.0",
+    "nodemailer": "^7.0.6"
+  }
+}

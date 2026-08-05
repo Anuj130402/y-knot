@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 10em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Wednesday, August 13, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">U.S. and China Agree to a 90-Day Extension on Their Tariff Truce</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">90 Days</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">Both nations have extended their current tariff pause into November, postponing surcharges that were poised to escalate sharply. The extension, announced by President Trump via Truth Social, aims to ease uncertainty for businesses ahead of the critical holiday shopping season. Analysts see it as a strategic buffer, likely smoothing the path toward high-stakes diplomacy, including a possible Trump–Xi summit.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">21.7%</div>
+                        <div><strong>Exporters Targeting Southeast Asia:</strong> China’s exports to the U.S. fell <strong>21.7%</strong>  year-on-year in July, while shipments to Southeast Asia surged <strong>16.6%</strong>, as manufacturers pivoted toward alternate markets. A <strong>16.6%</strong>  increase in shipments to Southeast Asia signals shifting production and trade routes. Businesses can exploit these markets as fallbacks or growth drivers amid Sino–U.S. tension.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">90 Days</div>
+                        <div><strong>Supply Chain Strategies & Diversification:</strong> The tariff truce has been extended by <strong>90</strong> days until November 10, averting spikes to <strong>145%</strong> on Chinese exports and <strong>125%</strong> on U.S. goods. Instead, tariffs remain at <strong>30%</strong> (U.S.) and <strong>10%</strong> (China). The sustained tariffs, though lower than escalated rates, continue to pressure cost structures.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">7.2%</div>
+                        <div><strong>Strategic Export Front-Loading:</strong> China’s overall exports grew by <strong>7.2%</strong> year-on-year in July, outperforming the <strong>5.4%</strong> forecast and accelerating from June’s <strong>5.8%</strong> growth. At the same time, imports rose <strong>4.1%</strong>, signaling resilient demand ahead of the tariff truce deadline. The surprise export strength suggests firms are shipping ahead of possible tariff reinstatements. <a href="https://www.reuters.com/world/china/us-china-extend-tariff-truce-by-90-days-staving-off-surge-duties-2025-08-12/" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value decrease">24,487.40 (📉 -0.40%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,458.61 (📈 +1.10%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,681.90 (📈 +1.39%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,147.81 (📈 +0.20%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">42,718.17 (📈 +2.15%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Hindalco Q1 Results:</strong> Hindalco Industries reported a consolidated net profit of <span class="data-highlight">₹4,004 crore</span> for the first quarter of the financial year 2025-26 (Q1 FY26), up <span class="data-highlight">30%</span> year-on-year (Y-o-Y) from <span class="data-highlight">₹3,074 crore</span> in the same period last year.<br><small class="context-text"><strong>The Bigger Picture:</strong> The growth was driven by operational efficiencies, cost control measures, and an improved product mix, the company said. However, on a sequential basis, profit declined 24.22 per cent from ₹5,284 crore. </small><a href="https://www.business-standard.com/companies/quarterly-results/hindalco-q1-result-profit-revenue-earnings-shares-125081201017_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>Suzlon Energy Q1 Results:</strong> Suzlon Energy Ltd.'s consolidated net profit went up <span class="data-highlight">7%</span> in the first quarter of the current financial year. The renewable energy firm posted a net profit of <span class="data-highlight">Rs 324.32 crore</span> in the June quarter as compared to Rs 302.29 crore in the year-ago period.<br><small class="context-text"><strong>The Bigger Picture:</strong> Exhibits strong balance sheet and amplifies investor engagement, especially appealing amid retail liquidity hunting. </small><a href="https://www.ndtvprofit.com/quarterly-earnings/suzlon-energy-q1-results-profit-up-7-percent-revenue-surges-55-percent" class="read-more-link">Read More</a></li>
+                <li><strong>Hindustan Aeronautics (HAL) Q1 results:</strong> Net profit declines <span class="data-highlight">4% to ₹1,384 crore</span>, EBITDA jumps <span class="data-highlight">30%</span>; margin improves by <span class="data-highlight">380 bps</span>.<br><small class="context-text"><strong>The Bigger Picture:</strong> Meanwhile, India’s annual defence production has crossed the ₹1.5 lakh crore mark for the first time, recording a sharp increase over previous years. </small><a href="https://upstox.com/news/market-news/earnings/hindustan-aeronautics-hal-q1-results-net-profit-declines-4-ebitda-jumps-30-margin-improves-by-380-bps/article-179614/" class="read-more-link">Read More</a></li>
+                <li><strong>No additional tariffs by US on Indian pharma, electronics:</strong> In a written reply to the Lok Sabha, Minister of State for Commerce and Industry Jitin Prasada said reciprocal tariff at the rate of <span class="data-highlight">25%</span> has been imposed on certain goods exported from India to the US, effective August 7.<br><small class="context-text"><strong>The Bigger Picture:</strong> It is estimated that around 55 per cent of the total value of India's merchandise exports to the US is subjected to this reciprocal tariff, he said, adding that additional ad valorem rate of duty of 25 per cent with effect from August 27 has been imposed on certain goods exported from India. </small><a href="https://www.livemint.com/companies/news/no-additional-tariffs-by-us-on-indian-pharma-electronics-govt-11754993586397.html" class="read-more-link">Read More</a></li>
+                <li><strong>Reliance Industries’ FMCG arm launches Campa Beverages in Sri Lanka</strong> Reliance Consumer Products, the FMCG arm of Reliance Industries, has launched Campa Beverages in Sri Lanka in partnership with Ceylon Cold Stores, offering Campa Cola, Lemon, Orange, and energy drinks at <span class="data-highlight">Rs 100</span>.<br><small class="context-text"><strong>The Bigger Picture:</strong> The partnership marks a new phase in the relationship between the two organisations. It builds on their previous collaboration, which successfully launched Elephant House Beverages into the Indian market in February last year.</small><a href="https://www.financialexpress.com/business/industry-reliance-industries-fmcg-arm-launches-campa-beverages-in-sri-lanka-3943868/" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Trump Rebukes Goldman Sachs CEO Over Tariff Research:</strong> President Trump criticized Goldman Sachs and its CEO David Solomon, saying their economic analysis on tariff impacts was incorrect and politically motivated.<br><small class="context-text"><strong>The Bigger Picture:</strong> Puts pressure on Wall Street's role in policymaking and may dampen investor trust in bank forecasts, especially for sectors sensitive to trade policies. </small><a href="https://www.reuters.com/business/finance/trump-rebukes-goldmans-solomon-banks-economics-research-tariff-impact-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>Japan’s Nikkei Hits Record High, Led by SoftBank & Tech:</strong> The Nikkei 225 surged to an all-time high of ~42,849, powered by SoftBank’s 6.9% jump on U.S. IPO buzz for PayPay, alongside gains in Advantest and Lasertec.<br><small class="context-text"><strong>The Bigger Picture:</strong> Investors are flocking to Japanese tech amid eased U.S. tariffs and a weak yen, though foreign outflows suggest caution ahead.  <a href="https://www.reuters.com/markets/europe/japans-nikkei-races-record-high-softbank-leads-tech-surge-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>China Urges Firms to Avoid Nvidia H20 Chips:</strong> Chinese regulators advised domestic companies, including Tencent and ByteDance, to avoid using Nvidia’s new H20 chips, especially in sensitive government applications.<br><small class="context-text"><strong>The Bigger Picture:</strong> Signals growing tech decoupling and security-driven supply realignment amid U.S.–China tensions in semiconductors. <a href="https://www.reuters.com/world/china/china-cautions-tech-firms-over-nvidia-h20-ai-chip-purchases-sources-say-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>European Software Stocks Slide on AI Concerns:</strong> Shares of SAP dropped over 6%, and others like Dassault, Sage, and Nemetschek fell 4–10% on worries about AI-related challenges.<br><small class="context-text"><strong>The Bigger Picture:</strong> Broader tech sentiment sours as analysts recalibrate expectations for AI integration, spotlighting execution risks and valuation pressures across legacy software firms. <a href="https://www.reuters.com/business/software-stocks-europe-fall-concerns-over-ai-pitfalls-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Perplexity AI Bids $34.5B for Google’s Chrome Browser:</strong> Perplexity AI made an unsolicited all-cash offer for Chrome, positioning itself to leapfrog into AI-powered search with access to its massive user base.<br><small class="context-text"><strong>The Bigger Picture:</strong> Bold M&A moves in the AI space signal increasing competition to Google’s dominance. If it proceeds, it could reshape search dynamics and regulatory discourse. <a href="https://www.reuters.com/business/media-telecom/ai-startup-perplexity-makes-bold-345-billion-bid-googles-chrome-browser-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>U.S. Cash Holdings Halve as Companies Hunt Yield:</strong> U.S. firms have cut cash allocations from ~40% in 2021 to ~20% by July, redirecting funds into longer-duration U.S. Treasuries for better yields.<br><small class="context-text"><strong>The Bigger Picture:</strong> CFOs are optimizing for yield with minimal duration risk amid expectations of upcoming Fed rate cuts—signaling confidence in liquidity and shifting capital strategies. <a href="https://www.reuters.com/business/finance/cash-held-by-us-companies-halved-since-2021-amid-high-interest-rates-data-shows-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Apple Commits $500 Billion to U.S. AI and Manufacturing Expansion:</strong> Apple announced its largest-ever investment: over $500 billion in the U.S. over the next four years. The initiative includes a new AI-optimized server manufacturing facility in Houston, expanded R&D in silicon and AI, and a manufacturing academy in Detroit.<br><small class="context-text"><strong>The Bigger Picture:</strong> This marks a dramatic pivot toward domestic production and job creation, reinforcing America’s tech manufacturing base and responding to global supply chain vulnerabilities. It signals a strategic balancing of innovation and industrial policy. <a href="https://en.wikipedia.org/wiki/Apple_Inc.?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>Ford Launches $5B EV Platform Amid Political & Cost Pressures:</strong> Ford is investing $5 billion in developing a new, affordable EV platform, built by ex-Apple and Tesla talent, with models projected to start below $40,000 by 2027. The move aims to compete with low-cost Chinese EVs amid dwindling policy support.<br><small class="context-text"><strong>The Bigger Picture:</strong> With U.S. EV incentives uncertain, Ford’s bold investment bet targets cost competitiveness and innovation, setting new standards for mid-market electrification and reshoring trends. <a href="https://www.axios.com/newsletters/axios-generate-5afd85f0-76c3-11f0-a893-999d37c971be?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> HIVE Digital Reaches $300M ARR and 13 EH/s Bitcoin Hashrate:</strong> HIVE Digital Technologies hit $300 million in annualized revenue and crossed 13 Exahash/s in global Bitcoin mining capacity, thanks to new hydro-cooled facilities in Paraguay. The company expects 18 EH/s by the end of August.<br><small class="context-text"><strong>The Bigger Picture:</strong> This ramp-up reinforces HIVE’s cost-efficient expansion strategy, driven by renewable-powered infrastructure and improved ASIC efficiency, highlighting the economics of scale in crypto mining. <a href="https://bctechnology.com/news/2025/8/12/HIVE-Digital-Technologies-Reaches-300-Million-ARR-and-Surpasses-13-EHs-as-Scalable-Growth-and-Revenue-Expansion-Accelerate-in-Paraguay.cfm?j=1207024446136514&utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Wi-SUN IoT Network Market Projected to Hit $9B by 2030:</strong> The global market for Wi-SUN technology, used in smart cities, utilities, and industrial automation, is projected to grow from $2.9 billion in 2024 to $9 billion by 2030, at a CAGR of 20.5%. Drivers include interoperability demand and smart infrastructure needs.<br><small class="context-text"><strong>The Bigger Picture:</strong> With rising urbanization and tech-driven public services, Wi-SUN is emerging as a foundational layer for tomorrow’s connected infrastructure, highlighting where urban tech investments are heading. <a href="https://www.globenewswire.com/news-release/2025/08/12/3131966/0/en/Wireless-Smart-Ubiquitous-Network-Wi-SUN-Technology-Strategic-Business-Analysis-Report-2025-Market-to-Reach-9-Billion-by-2030-from-2-9-Billion-in-2024.html?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong> Russia Preparing New Offensive, Concerns Rising Ahead of Trump-Putin Summit:</strong> Ukrainian President Zelenskyy warns Russia is making moves signaling a possible new offensive, even as U.S.–Russia diplomatic talks loom. Russia is advancing in Donetsk while the EU offers support, though not unanimously, with Hungary dissenting.<br><small class="context-text"><strong>The Bigger Picture:</strong> The looming Alaska summit increases pressure on Western unity. Any ground gained by Russia just before negotiations can shift geo-strategic dynamics, potentially weakening Ukraine’s leverage. <a href="https://www.theguardian.com/world/live/2025/aug/12/europe-live-ukraine-russia-putin-trump-viktor-orban-latest-updates" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>India Pushes Private Telcos to Use Local Equipment Amid Geopolitical Tensions:</strong> India is urging private telecom companies to integrate more domestically manufactured gear to reduce reliance on foreign technology and enhance national security. The campaign responds to increasing global tensions and associated risks in supply chains. <br><small class="context-text"><strong>The Bigger Picture:</strong> This initiative underscores India’s intent to bolster self-reliance in critical infrastructure. If successful, it signals a broader strategy of tech independence that could reshape foreign vendor dynamics. <a href="https://economictimes.indiatimes.com/industry/telecom/telecom-news/india-pushes-private-telcos-to-adopt-local-gear-amid-rising-geopolitical-uncertainties/articleshow/123244250.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>South China Sea Tensions Trigger $590 Billion Investment Surge in Southeast Asia:</strong> Rising geopolitical friction around the South China Sea has spurred a $590 billion investment boom across Southeast Asia, particularly in defense, energy, and cybersecurity sectors.<br><small class="context-text"><strong>The Bigger Picture:</strong> The massive capital influx reflects regional prioritization of strategic autonomy and resilience. As tensions persist, Southeast Asia becomes a critical battlefield for economic and security realignments. <a href="https://www.ainvest.com/news/geopolitical-crossroads-south-china-sea-tensions-fuel-590-billion-investment-surge-southeast-asia-2508/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>EU Leaders Back Ukraine’s Right to Self-Determination Amidst Summit Anxiety:</strong> EU leaders (minus Hungary) stated Ukraine must have the freedom to chart its own future, sent as a firm message ahead of the Trump–Putin Alaska summit, with fears that Washington might pressure Kyiv into unfavourable compromises.<br><small class="context-text"><strong>The Bigger Picture:</strong> The EU’s united stance, despite internal dissent, signals its commitment to Ukraine’s sovereignty and European security. The timing reflects deep mistrust of U.S.–Russia diplomacy and underscores the stakes of any summit outcomes. <a href="https://www.reuters.com/world/europe/russian-troops-advance-ukraine-ahead-trump-putin-peace-summit-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div</li>
+                <li><div class="list-number">5</div><div><strong>South Korea’s President Set to Visit White House for Strategic Summit:</strong> South Korean President Lee Jae Myung is scheduled to meet U.S. President Trump on August 25 to reinforce the security alliance and deepen economic ties. They’re expected to discuss semiconductor collaboration, battery manufacturing, and critical mineral trade.<br><small class="context-text"><strong>The Bigger Picture:</strong> This summit underscores South Korea’s role in U.S. supply chain resilience and regional balance. With Trump pushing for increased defense contributions, geopolitical alignment in tech and security may redefine the U.S.–ROK partnership. <a href="https://www.reuters.com/world/asia-pacific/south-koreas-lee-trump-hold-august-25-summit-security-alliance-economy-2025-08-12/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">1.55%</div>
+            <p class="content-text">India’s annual retail inflation in July dropped to 1.55%, down from 2.10% in June, marking its lowest level since June 2017.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

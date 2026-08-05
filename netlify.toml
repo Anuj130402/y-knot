@@ -1,0 +1,10 @@
+# netlify.toml (Simplified Version)
+
+[build]
+  # This tells Netlify your site is static and has no build step.
+  command = "echo 'No build needed'"
+  # This tells Netlify that the main folder (root) contains all your site files.
+  publish = "."
+
+# By not including a [functions] block, we are telling Netlify
+# that it should not try to build or deploy any function folders it finds.

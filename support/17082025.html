@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.85em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Sunday, August 17, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">U.S. Cancels Trade Negotiations, Escalates India–U.S. Economic Tensions</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">50%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">The U.S. has cancelled its scheduled delegation visit to New Delhi (August 25–29), effectively delaying the sixth round of India–U.S. trade talks. This postponement coincides with an impending 50% U.S. tariff on Indian exports, part of escalating “Trump tariffs”, and adds further strain to bilateral economic relations.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data1">7.38%</div>
+                        <div><strong>Export Market Disruption:</strong> While headlines say up to 70% of India’s goods exports to the U.S. (valued at $60.85 billion) face a 50% tariff, a study by ICRIER estimates only around 7.38% of total exports are truly exposed due to varying duty exemptions and product protections. Export-focused sectors, such as, textiles, gems, chemicals, must reassess exposure and pricing strategies. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$27.35 billion</div>
+                        <div><strong>Investor & Corporate Sentiment:</strong> India’s merchandise trade deficit rose to an eight-month high of $27.35 billion in July, up from $18.78 billion in June, as exports lagged behind surging imports. Widening deficits signal pressure on the current account and rupee, potentially spooking investors. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">20%</div>
+                        <div><strong>Strategic Policy Realignment:</strong> India’s exports to the U.S. rose nearly 20% YoY in July (to $8.01 billion), and were up 21.6% during April–July despite tariff threats. Strong performance amid mounting headwinds demonstrates underlying resilience, but scaling this sustainably will require strategic diversification. Strengthened trade ties with the EU, GCC, or tech-led exports could become viable hedges against U.S. exposure. <a href="https://economictimes.indiatimes.com/news/economy/foreign-trade/us-negotiators-postpone-august-25-delhi-visit-trade-talks-with-india-stalled-ahead-of-sixth-round/articleshow/123336826.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,631.30📈 (+0.05%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,946.12📈 (+0.08%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,622.98📉 (-0.40%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value decrease">9,138.90📉 (-0.42%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">43,378.31📈 (+1.71%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>S&P Upgrade to BBB (Stable) Seen as Win for Indian Corporates:</strong> S&P raised India’s sovereign rating to <span class="data-highlight">BBB</span> (Stable Outlook), with expectations for cheaper corporate borrowing costs.<br><small class="context-text"><strong>The Bigger Picture:</strong> This can reduce yield premiums for Indian issuers and widen access to foreign capital. A stronger rating enhances investor confidence, particularly in long-duration bond markets. </small><a href="https://economictimes.indiatimes.com/markets/expert-view/sp-upgrade-to-boost-foreign-flows-lower-funding-costs-for-indian-companies-vishal-goenka/articleshow/123329770.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Dixon Tech, China's HKC form ₹370 cr JV for display module manufacturing:</strong> Domestic electronics contract manufacturer Dixon Technologies has formed a <span class="data-highlight">Rs 370 crore</span> joint venture for display modules manufacturing with Chinese company HKC Overseas.<br><small class="context-text"><strong>The Bigger Picture:</strong> The Dixon Technologies-HKC Overseas joint venture is for manufacturing and selling of LCD and TFT-LCD modules that are used in electronic devices like TV, mobile phones etc for display, a regulatory filing said on Saturday. </small><a href="https://www.business-standard.com/companies/news/dixon-tech-china-s-hkc-form-370-cr-jv-for-display-module-manufacturing-125081600853_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>MSCI Index Realignment Includes Swiggy & Others:</strong> As part of <span class="data-highlight">MSCI’s</span> August 2025 rebalance, <span class="data-highlight">Hitachi Energy India</span>, <span class="data-highlight">Swiggy</span>, <span class="data-highlight">Vishal Mega Mart</span>, and <span class="data-highlight">Waaree Energies </span>were included in the MSCI Global Standard Index.<br><small class="context-text"><strong>The Bigger Picture:</strong> Inclusion typically enhances visibility and invites passive investment flows from global funds, potentially bolstering these companies’ valuations and reinforcing their investor credentials. </small><a href="https://www.reuters.com/world/india/indias-ioc-buys-2-million-barrels-us-wti-crude-october-sources-say-2025-08-15/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>CareEdge Ratings Scales Up Global Debt Ratings:</strong> CareEdge, through its Gift City subsidiary, rated <span class="data-highlight">$3 billion</span> in global debt in Q1 and saw domestic ratings activity surge by <span class="data-highlight">66%</span>.
+<br><small class="context-text"><strong>The Bigger Picture:</strong> The firm’s expanding footprint in cross-border sovereign and corporate ratings signals India’s increasing presence in the global credit markets. It boosts market access for Indian issuers and suggests maturing financial infrastructure. </small><a href="https://timesofindia.indiatimes.com/business/india-business/careedge-rates-3bn-global-debt-domestic-ratings-up-66-in-q1/articleshow/123328099.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Samsung Expands Manufacturing Portfolio in India:</strong> On 16 August 2025, Union Minister Ashwini Vaishnaw confirmed that Samsung is expanding its manufacturing operations in India. India houses Samsung’s second-largest global mobile phone manufacturing facility. The company currently produces all smartphones sold domestically and is also preparing to initiate laptop production in India. Samsung’s Indian research unit employs more than <span class="data-highlight">7,000</span> engineers. <br><small class="context-text"><strong>The Bigger Picture:</strong> This strategic expansion aligns with India’s push for technological self-reliance and global economic competitiveness. Building advanced electronics locally helps Samsung mitigate global supply chain disruptions and potential tariff impacts, while capitalizing on India’s skilled workforce. </small><a href="https://www.business-standard.com/industry/news/samsung-to-expand-manufacturing-portfolio-in-india-says-ashwini-vaishnaw-125081600841_1.html?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Parag Agrawal Launches AI Startup-Parallel Web Systems:</strong> Former Twitter CEO Parag Agrawal founded Parallel Web Systems, aiming to transform internet-based AI agent functionality.<br><small class="context-text"><strong>The Bigger Picture:</strong> This high-profile return highlights ongoing entrepreneurial momentum in AI. The venture could accelerate AI-agent adoption, and signal opportunities for business schools focused on AI innovation models. </small><a href="https://economictimes.indiatimes.com/tech/technology/former-twitter-ceo-parag-agarwal-launches-new-ai-startup/articleshow/123331436.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>OpenAI Employees to Sell $6 Billion in Shares to Major Investors:</strong> OpenAI, the parent company of ChatGPT, is arranging a $6 billion secondary transaction, with employees selling shares to investors including SoftBank and Thrive Capital, amid a broad valuation around $500 billion.<br><small class="context-text"><strong>The Bigger Picture:</strong> Such lofty valuations and liquidity events show continued AI investment fervour. They highlight increasing professionalization and speculation in the AI startup space.  <a href="https://timesofindia.indiatimes.com/technology/tech-news/after-special-100-million-bonuses-and-warning-openai-allows-employees-to-sell-6-billion-in-stock-to-softbank-other-investors/articleshow/123333644.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Canadian Government Intervenes to End Air Canada Strike:</strong> To resolve a major work stoppage affecting over 100,000 passengers, Canada’s government mandated binding arbitration in the ongoing Air Canada cabin crew strike.<br><small class="context-text"><strong>The Bigger Picture:</strong> Direct intervention underscores the economic risks of prolonged airline disruptions. It highlights critical balancing between labor rights and national mobility, with implications for business continuity and travel sectors globally. <a href="https://www.reuters.com/business/world-at-work/canadian-government-moves-end-air-canada-strike-2025-08-16/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Global M&A Climbs Amid AI-Driven Deals:</strong> Global M&A activity has surged thanks to AI ambitions, reaching approximately $2.6 trillion year-to-date.<br><small class="context-text"><strong>The Bigger Picture:</strong> This signals that AI is reshaping corporate strategy,elevating consolidation in tech and data sectors. Boards and investors should reevaluate M&A strategies with AI as a growth lens. <a href="https://ts2.tech/en/billion-dollar-deals-ai-shakeups-record-highs-global-business-news-roundup-aug-15-16-2025/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Ola Electric Unveils 'Made-in-India' EV & Battery Innovations:</strong> At Sankalp 2025, Ola Electric launched its 4680 Bharat Cell, India’s first ferrite motor (rare-earth-free), AI-powered MoveOS 6, and Gen-4 platform for multi-vehicle deployment.<br><small class="context-text"><strong>The Bigger Picture:</strong> These innovations underscore India’s strategic push toward sovereign energy and electric mobility, integrating advanced tech with indigenous design. Ola is positioning itself as a global standard-bearer in green EV tech. <a href="https://www.tribuneindia.com/news/business/ola-electric-unveils-next-gen-evs-and-advanced-battery-tech/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Meta Plans Fourth Reorganization of AI Efforts in Six Months:</strong> Meta is dividing its Superintelligence Labs, recently restructured, into four distinct teams: a TBD Lab, product team, infrastructure team, and FAIR (long-term research). This marks its fourth AI reorg in six months.<br><small class="context-text"><strong>The Bigger Picture:</strong> Rapid restructuring signals attempts to find balance between innovation speed and project execution within AI. Separating research and infrastructure may improve focus but could also hamper coordination and agility. <a href="https://www.reuters.com/business/meta-plans-fourth-restructuring-ai-efforts-six-months-information-reports-2025-08-15/" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Market Concentration Around AI Giants Persists; Investors Growing Concerned:</strong> Markets remain heavily dominated by AI “darlings,” including Nvidia and a few megacap tech firms, resulting in elevated concentration within the index. Investors are increasingly uneasy about this narrow driver of returns.<br><small class="context-text"><strong>The Bigger Picture:</strong> The extreme market weight of these few companies risks overexposure, akin to a return to 2000s-style herding. <a href="https://www.cnbc.com/2025/08/16/market-concentration-around-ai-darlings-persists-its-making-investors-worried.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong> Startup Taps Underground Parking Garages for Clean Energy:</strong> Enerdrape, a climate-tech startup featured by Bloomberg, has unveiled a novel "no-drill" geothermal solution that repurposes the thermal mass of underground parking garages to provide clean, zero-carbon heating. This approach sidesteps typical drilling challenges, using existing urban structures as innovative energy resources.<br><small class="context-text"><strong>The Bigger Picture:</strong> Enerdrape's model transforms underutilized infrastructure into a sustainable energy asset, turning city garages into heating sources and redefining wasteful urban architecture. <a href="https://www.bloomberg.com/news/features/2025-08-16/startup-eyes-new-york-parking-garages-as-underground-heat-sources?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> Volkswagen Rolls Out Subscription Service to Unlock Car Power:</strong> Volkswagen (VW) has introduced an optional "power upgrade" under a subscription model for its UK customers—allowing owners of select ID.3 electric models to unlock extra horsepower. The feature is offered at £16.50 per month or £165 annually, or a £649 lifetime subscription, which remains tied to the vehicle even upon resale. VW frames this as giving buyers flexibility to access a sportier driving experience “later on,” without paying for it upfront.<br><small class="context-text"><strong>The Bigger Picture:</strong> This aligns with the rising trend of monetizing digital vehicle features, as seen with previous subscription-based tweaks (heated seats, advanced driver-assistance). It introduces recurring revenue potential but poses risk to brand perception, as consumers may balk at paying to access capabilities already embedded in the car. <a href="https://www.bbc.com/news/articles/c62weyp4qqgo" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Shein’s UK Business Soars Past £2 Billion in Sales:</strong> Fast-fashion e-commerce giant Shein saw a 32.3% rise in UK sales in 2024, pushing revenue to £2.05 billion (approx. $2.8B), with pre-tax profits surging 56.6% to £38.25 million. The growth was driven by aggressive promotions, including pop-up stores, a bus tour, and expanding offices, and has put pressure on domestic retailers and regulators.<br><small class="context-text"><strong>The Bigger Picture:</strong> The scale and speed of this expansion validate Shein’s direct-to-consumer, ultra-low-cost model as highly effective in high-pressure economic environments. However, reliance on tax exemptions (like the UK’s “de minimis” rule) and supply chain controversies, especially sourcing from Xinjiang, raise flagging sustainability and regulatory risk. <a href="https://www.bbc.com/news/articles/c5ylp1812nlo" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>  Chinese Foreign Minister Wang Yi to Visit India as Dialogue Renewed:</strong> Wang Yi is set to arrive in New Delhi on Monday, where he will meet with India’s NSA Ajit Doval and EAM Jaishankar to address the ongoing border disputes and explore cooperation. <br><small class="context-text"><strong>The Bigger Picture:</strong> This visit marks a calibrated diplomatic thaw and reflects bilateral intent to manage strategic friction and possibly reopen avenues for economic and security collaboration. <a href="https://economictimes.indiatimes.com/news/india/chinese-foreign-minister-wang-yi-to-arrive-in-india-on-monday/articleshow/123330422.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong> Global Banking Faces Heightened Geopolitical Risk:</strong> Analysts warn that geopolitical tensions and enforced sanctions are reshaping global banking; institutions with weak compliance or heavily concentrated exposures are increasingly vulnerable. <br><small class="context-text"><strong>The Bigger Picture:</strong> Heightened regulatory scrutiny is shifting the competitive landscape. Financial structures now demand rigorous due diligence, geographic diversification, and resilient governance. <a href="https://www.ainvest.com/news/geopolitical-risk-reshaping-global-banking-call-compliance-driven-resilience-2508/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Trump-Putin Summit Ends Without Ceasefire but Grants Putin a Diplomatic Win:</strong> The Trump–Putin summit in Alaska concluded without a ceasefire or peace deal, though both leaders called the talks “productive.” Putin emerged with a symbolic win, reasserting his role on the global stage, while Trump tilted toward supporting a broader peace negotiation, reflecting Kremlin alignment.<br><small class="context-text"><strong>The Bigger Picture:</strong> While no concrete progress was made, the optics matter: Putin gains legitimacy, and the U.S. signals a softening stance. For global strategists, this recalibration may shape energy, defense, and security responses, especially across Europe and Ukraine’s diplomatic posture. <a href="https://www.reuters.com/world/europe/trump-putin-summit-ends-with-no-ceasefire-ukraine-war-2025-08-16/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Summit’s Aftermath Reshapes Energy, Defense, and Safe-Haven Flows:</strong> Analysts note that while the summit lacked a breakthrough, its influence reshaped asset flows: energy, defense, and safe-haven assets like gold were particularly impacted by renewed geopolitical risk premiums. <br><small class="context-text"><strong>The Bigger Picture:</strong>  These shifts reinforce the role of geopolitics in macro asset allocation. For business school students, this underlines how international politics increasingly dictate capital movement and strategic hedging models. <a href="https://www.investors.com/news/trump-putin-summit-gold-energy-defense-stocks/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>European Leaders Back Inclusive Summit After Trump–Putin Talks:</strong> European leaders, including Macron, Starmer, Merz, von der Leyen, and others, issued a collective statement supporting President Trump's efforts toward peace in Ukraine and emphasized the necessity of involving President Zelenskyy in future negotiations. They also affirmed that Ukraine deserves robust security guarantees and protection of its sovereignty. <br><small class="context-text"><strong>The Bigger Picture:</strong> This unified response signals EU solidarity and insistence on upholding the rules-based order. It emphasizes diplomacy anchored in Ukrainian inclusion, making this a crucial pillar for conflict resolution strategy. <a href="https://www.reuters.com/world/europe/text-european-leaders-statement-trump-putin-talks-alaska-2025-08-16/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">19.47 Billion</div>
+            <p class="content-text">In July 2025, India's Unified Payments Interface (UPI) facilitated 19.47 billion transactions, a 5.8% rise from June (18.40B), and a striking 35% YoY increase. The value of these transactions reached ₹25.08 trillion (US$293 billion), up 22% YoY.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Teko:wght@500;700&display=swap');
+
+        :root {
+            --bg-color: #0D0D0D;
+            --card-color: #1A1A1A;
+            --border-color: #333333;
+            --text-primary: #EAEAEA;
+            --text-secondary: #AAAAAA;
+            --accent-primary: #00BFFF; /* DeepSkyBlue */
+            --accent-data: #00FFC6; /* A vibrant mint green */
+            --accent-gold: #FFD700;
+            --accent-pink: #FF69B4;
+            --color-increase: #2EBD71;
+            --color-decrease: #F14D5C;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 5em;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Teko', sans-serif;
+            font-size: 7em;
+            font-weight: 700;
+            color: var(--accent-data);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text {
+            font-size: 1em;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 120px;
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #252525;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Teko'; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Teko';
+            font-size: 1.5em;
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Teko';
+            font-size: 4em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .global-list .data-highlight {
+            font-family: 'Teko';
+            font-size: 1.5em;
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+        
+        .final-datapoint-card {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-primary));
+            text-align: center;
+            color: #000;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 10em;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #fff;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Tuesday, August 5, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">THE LEAD STORY</h2>
+                <p class="card-subtitle">Trump Threatens Sweeping Tariffs on India, China; India Responds</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number" style="color: #F14D5C;">25%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">Donald Trump announced a potential <strong>25% tariff</strong> on all Indian imports, citing high tariffs and trade barriers from India. This follows a similar threat of a 60% tariff on Chinese goods. Indian officials responded that they are "closely monitoring" the situation and will not compromise on national interest.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">$10B+</div>
+                        <div><strong>Export Risk:</strong> The US is India's single largest market for many sectors. The textile and apparel industry alone, with over <strong>$10 Billion</strong> in exports to the US, faces immense pressure on competitiveness against rivals from Vietnam and China.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">6.2%</div>
+                        <div><strong>GDP Headwind:</strong> Economists warn that such a high blanket tariff could act as a significant headwind to India's GDP growth. Previous, smaller tariff announcements had already led to forecasts being revised down to around <strong>6.2%</strong> for FY26.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">30%</div>
+                        <div><strong>Supply Chain Shock:</strong> A potential trade war could disrupt global supply chains. Indian manufacturers in sectors like electronics, which rely on US components and export finished goods, could see their value chains disrupted, impacting nearly <strong>30%</strong> of the industry's total global trade.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">MARKET & CORPORATE PULSE</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,722.75 (📈 +0.64%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,176.56 (📈 +1.35%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,051.67 (📈 +1.94%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,128.30 (📈 +0.66%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">40,290.70 (📉 -1.25%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Paytm:</strong> China's Ant Group is set to fully exit the company by selling its remaining <span class="data-highlight">5.84%</span> stake in a block deal valued at approximately <span class="data-highlight">₹3,800 Cr</span>.</li>
+                <li><strong>Adani Ports:</strong> Cargo volume rose <span class="data-highlight">8% YoY</span> in July to <span class="data-highlight">40.2 MMT</span>, driven by a strong <span class="data-highlight">22%</span> jump in container volumes.</li>
+                <li><strong>M&M:</strong> Completed its acquisition of a <span class="data-highlight">58.96%</span> controlling stake in commercial vehicle maker SML Isuzu for <span class="data-highlight">₹555 Cr</span>, renaming the entity 'SML Mahindra'.</li>
+                <li><strong>Saraswat Bank:</strong> Completed its merger with New India Co-operative Bank, effective August 4th, creating a combined business volume of over <span class="data-highlight">₹95,000 Cr</span>.</li>
+                <li><strong>Indian Oil Corp:</strong> Announced plans to invest <span class="data-highlight">₹5,215 Cr</span> to build a 1 GW renewable energy plant in a joint venture with NTPC Green Energy.</li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">GLOBAL & TECH WATCH</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple:</strong> Reportedly developing its own AI-powered "answer engine" to rival ChatGPT and reduce its long-term reliance on its <span class="data-highlight">$20 Billion/year</span> search deal with Google.</div></li>
+                <li><div class="list-number">2</div><div><strong>OpenAI:</strong> CEO Sam Altman warns users to expect "short-term hiccups" as the company prepares for major product launches, including the highly anticipated <strong>GPT-5</strong> model.</div></li>
+                <li><div class="list-number">3</div><div><strong>Sony:</strong> Leaks suggest the upcoming PlayStation 6 could offer <span class="data-highlight">3x the performance</span> of the PS5, featuring advanced AI capabilities without an increase from the <span class="data-highlight">$499</span> launch price.</div></li>
+                <li><div class="list-number">4</div><div><strong>India Smartphones:</strong> India's smartphone exports hit a record <span class="data-highlight">$7.72 Billion</span> in the last quarter, with Apple's iPhone shipments accounting for over <span class="data-highlight">$6 Billion</span> of the total.</div></li>
+                <li><div class="list-number">5</div><div><strong>Vinod Khosla on AI:</strong> The influential Silicon Valley investor warned that AI could replace up to <span class="data-highlight">80%</span> of existing jobs within the next five years, urging professionals to adapt.</div></li>
+                <li><div class="list-number">6</div><div><strong>YouTube:</strong> Begins testing new "collaboration" tools that allow multiple creators to be tagged in a single video, similar to Instagram's feature, to improve cross-promotion.</div></li>
+                <li><div class="list-number">7</div><div><strong>NVIDIA:</strong> The company's stock remains a key focus for investors, with its high net profit margin of <span class="data-highlight">51.7%</span> highlighted in analyst reports as a sign of strong profitability.</div></li>
+                <li><div class="list-number">8</div><div><strong>Samsung:</strong> The Galaxy Z Fold 7 is rumored to be slimmer and tougher but may lose S Pen support, indicating a strategic shift in its foldable phone design.</div></li>
+                <li><div class="list-number">9</div><div><strong>India Semiconductors:</strong> A new report projects India's semiconductor market will triple from $38 billion to <span class="data-highlight">$110 Billion</span> by 2030, driven by government policies.</div></li>
+                <li><div class="list-number">10</div><div><strong>Meta vs. Apple:</strong> Apple continues to lose AI research talent to competitors like Meta, which is offering massive compensation packages to build its own AI teams.</div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">GLOBAL OUTLOOK</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>India's Response to Trump:</strong> Indian officials stated the country will continue importing Russian oil despite tariff threats from Donald Trump, calling the pressure "unjustified and unreasonable."</div></li>
+                <li><div class="list-number">2</div><div><strong>India-Philippines:</strong> The navies of India and the Philippines conducted their first-ever joint naval exercise in the South China Sea, signaling deepening strategic ties.</div></li>
+                <li><div class="list-number">3</div><div><strong>OPEC+ Output:</strong> The oil cartel confirmed it will proceed with a planned output hike in September, continuing its reversal of earlier voluntary production cuts.</div></li>
+                <li><div class="list-number">4</div><div><strong>Afghanistan:</strong> A growing international divide over engaging with the Taliban threatens to complicate efforts to address the country's humanitarian crises and security risks.</div></li>
+                <li><div class="list-number">5</div><div><strong>Digital Governance:</strong> A new report highlights that diverging, protectionist data regulations across the globe are threatening to impede digital trade and slow economic growth.</div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">THE DATA POINT</h2>
+            <div class="hero-number">59.1</div>
+            <p class="content-text">India's HSBC Manufacturing PMI for July 2025. This marks a 16-month high, indicating robust expansion in factory activity driven by strong growth in new orders and output.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Thursday, August 14, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">Global Markets Rally as Rate-Cut Optimism Surges</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">954.21</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">Global markets closed near record highs on August 13, with the S&P 500, Nasdaq, and Japan’s Nikkei ascending amid falling U.S. inflation and growing Fed-cut expectations. Investors now price in nearly a 100% chance of a September rate cut, while oil prices remained steady ahead of key supply data and looming geopolitical talks. The MSCI All-Country World Index rose to 954.21, a fresh all-time high. Meanwhile, the S&P 500 and Nasdaq also touched at record levels.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">1.7%</div>
+                        <div><strong>Nikkei 225 Skips Above 43,000:</strong> Japan’s Nikkei gained as much as 1.7%, peaking at 43,451.46 before closing near the record 43,274.67, marking its sixth consecutive session of gains. Japanese exporters and tech firms benefit from renewed investor confidence and a weaker yen. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">99.9%</div>
+                        <div><strong>Fed Rate Cut Odds Reach Near Certainty:</strong> Probability of a September Fed rate cut surged, with CME pricing a 94–99.9% chance after soft U.S. CPI and employment data. Near-certain easing signals cheaper global borrowing costs ahead. Corporates should prepare for refinancing, M&A activity, and capital expenditure cycles to accelerate.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">1.55%</div>
+                        <div><strong>India’s Retail Inflation Drops to 8-Year Low:</strong> India’s retail inflation slowed to 1.55% in July, the lowest since mid-2017, propelled by steep declines in food prices like vegetables (-20.7%) and pulses.Lower inflation may provide RBI scope for rate cuts, easing funding costs for businesses. FMCG firms could face margin pressure from falling input prices, while consumer demand may get a boost. <a href="https://www.reuters.com/world/china/global-markets-update-5-2025-08-13/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,619.35 (📈 +0.54%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,922.27 (📈 +1.04%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,713.14 (📈 +0.14%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,165.23 (📈 +0.19%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">43,274.67 (📈 +1.30%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Indian Shares Rally on U.S. Rate-Cut Optimism and Cooling Inflation:</strong> Indian equity markets climbed sharply, with the Nifty 50 up <span class="data-highlight">+0.54%</span> to 24,619.35 and the Sensex ahead <span class="data-highlight">+0.38%</span> to 80,539.91, mirroring a global rally on hopes of a U.S. Federal Reserve rate cut and easing domestic inflation. All major sectors, including small and mid-caps, registered gains.<br><small class="context-text"><strong>The Bigger Picture:</strong> Global tailwinds from dovish U.S. signals continue to flow into emerging markets. Lower bond yields and a weakened dollar enhance the appeal of Indian equities. </small><a href="https://www.reuters.com/world/india/indian-shares-track-global-rally-us-rate-cut-hopes-2025-08-13/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Sabyasachi Partners with Tata CLiQ Luxury to Launch Fine Jewellery Online:</strong> Luxury label Sabyasachi (under Aditya Birla Fashion & Retail) will debut its fine jewellery collection on Tata CLiQ Luxury starting August 21, marking its first-ever digital boutique for high-end pieces. The price range spans from <span class="data-highlight">₹55,000</span> (for 18k gold necklaces with their Bengal Tiger emblem) to <span class="data-highlight">₹9 lakh</span> (for pearl chandeliers). The median price for luxury items on the platform is approximately <span class="data-highlight">₹1.5 lakh</span>, and fine-jewellery sales have doubled year-on-year.<br><small class="context-text"><strong>The Bigger Picture:</strong> As traditional luxury transitions online, this move underscores the growing digital democratization of high-end brands, bridging exclusivity with accessibility. </small><a href="https://economictimes.indiatimes.com/industry/cons-products/fashion-/-cosmetics-/-jewellery/sabyasachi-ties-up-with-tata-cliq-luxury-to-go-online-with-fine-jewellery/articleshow/123274710.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>India Opens Nuclear Fuel Sector to Private Firms:</strong> The Indian government plans to allow private companies to mine, import, and process uranium, breaking a decades-old state monopoly and potentially unlocking billions in investments. India currently has approximately <span class="data-highlight">76,000 tonnes</span> of uranium reserves, enough to generate <span class="data-highlight">~10 GW</span> of nuclear power for 30 years, but this only accounts for <span class="data-highlight">25%</span> of the planned capacity expansion to be achieved by 2047.<br><small class="context-text"><strong>The Bigger Picture:</strong> This bold policy realignment is pivotal for scaling nuclear capacity, targeted to multiply 12-fold by 2047, a strategic play for energy security and decarbonization. </small><a href="https://www.reuters.com/sustainability/boards-policy-regulation/india-set-allow-its-private-firms-mine-import-uranium-help-nuclear-expansion-2025-08-13/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Zepto Overhauls App by Removing 'Dark Patterns':</strong> Zepto revamped its app interface to eliminate so-called <span class="data-highlight">"Dark Patterns"</span>, design elements that subtly mislead users. Notably, free delivery is now auto-applied, and all charges (delivery, handling, surcharges) are displayed upfront.<br><small class="context-text"><strong>The Bigger Picture:</strong> The move responds to growing regulatory scrutiny and consumer pushback against manipulative UI practices in e-commerce apps. </small><a href="https://www.moneycontrol.com/news/business/startup/zepto-revamps-app-drops-dark-patterns-amid-regulatory-pressure-13450541.html" class="read-more-link">Read More</a></li>
+                <li><strong>AI entertainment startup Dashverse raises $13 mn to power GenAI content:</strong> Dashverse, an artificial intelligence (AI) entertainment company that develops platforms for mobile-first entertainment, on Tuesday announced it has closed a <span class="data-highlight">$13 million</span> Series A funding round.<br><small class="context-text"><strong>The Bigger Picture:</strong> According to Dashverse, demand for mobile-native episodic content such as micro dramas has been growing globally, creating a significant opportunity for storytelling in this emerging entertainment format. </small><a href="https://www.business-standard.com/companies/start-ups/dashverse-raises-13mn-series-a-for-ai-powered-mobile-first-storytelling-125081200977_1.html" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Infosys to Acquire 75% Stake in Telstra Unit for $153M:</strong> Indian IT giant Infosys will acquire a 75% majority stake in Australian Telstra’s cloud services arm, Versent Group, for A$233.3 million (about $153 million), improving its presence in Australia’s government, finance, and utility sectors.<br><small class="context-text"><strong>The Bigger Picture:</strong>This move highlights Infosys's strategic push into the Asia-Pacific cloud market. It strengthens regional diversification and positions the firm for deeper government-sector contracts and public-cloud projects. </small><a href="https://www.reuters.com/business/media-telecom/indias-infosys-buy-75-stake-telstra-unit-153-million-2025-08-13/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>VC Trends Highlight AI Funding Concentration & Tech M&A:</strong> Axios reports top 10 U.S. companies captured 35% of VC funding, largely in AI. Private credit default rates among mid-market firms rose to 5.5%, while major M&A deals included Advent’s Sapiens buy and Apollo’s Kelvion deal.<br><small class="context-text"><strong>The Bigger Picture:</strong> Capital is increasingly concentrated in AI-led winners, and while VC flows remain strong, default risks are nudging investor interest toward M&A and alternative credit structures.  <a href="https://www.axios.com/newsletters/axios-pro-rata-57c86502-6c1e-4c7a-87c7-26e518e6cba7?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Google Hit by Salesforce Vishing Data Breach:</strong> Google suffered a data breach via a Salesforce credential theft, part of a vishing attack, resulting in exposure of 2.55 million records. No financial data was compromised.<br><small class="context-text"><strong>The Bigger Picture:</strong> This incident underscores persistent cyber risk, especially via phishing. Enterprises need to reinforce credentials and employee training as a primary defense tactic. <a href="https://www.kaseya.com/?p=24227&post_type=post&utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Gildan and HanesBrands Combine to Form Apparel Leader:</strong> Gildan and HanesBrands agreed to merge, creating a consolidated global basic apparel powerhouse.<br><small class="context-text"><strong>The Bigger Picture:</strong> The merger reflects consolidation trends in mature consumer sectors, aiming to scale operations, optimize costs, and strengthen market positioning amid shifting retail dynamics. <a href="https://gildancorp.com/en/media/news/gildan-and-hanesbrands-agree-to-combine/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Corporate Governance Summit Spotlight:</strong> 50/50 Women on Boards announced a global summit on September 18 in New York, focusing on evolving corporate governance.<br><small class="context-text"><strong>The Bigger Picture:</strong> As ESG and board diversity gain visibility, such forums suggest increased institutional focus on governance, key for investors and leaders in corporate strategy. <a href="https://www.morningstar.com/news/pr-newswire/20250813la50400/5050-women-on-boards-announces-the-global-summit-corporate-governance-for-a-changing-world-september-18-in-new-york?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Sapiens to Be Acquired by Advent for $2.5B:</strong> Software company Sapiens International announced a $2.5 billion acquisition by private equity firm Advent International.<br><small class="context-text"><strong>The Bigger Picture:</strong> This private equity move highlights continued consolidation and strategic value recognition in enterprise SaaS. It also signals that buyers remain confident in tech’s long-term fundamentals. <a href="https://www.prnewswire.com/il/news-releases/sapiens-to-be-acquired-by-advent-for-2-5-billion-302528654.html?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Rapido Tests Food Delivery Service in Bengaluru:</strong> Ride-hailing platform Rapido has launched a food delivery beta in select areas of Bengaluru, setting its sights on competing directly with Swiggy and Zomato.<br><small class="context-text"><strong>The Bigger Picture:</strong> This diversification taps into Rapido’s existing logistics network and consumer base. If successful, the expansion could disrupt quick-commerce rivalries and reshape segment competition dynamics. <a href="https://techcrunch.com/2025/08/13/indias-rapido-begins-testing-food-delivery-to-take-on-swiggy-zomato/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>StampMyVisa Acquires Travel-Tech Startup Teleport:</strong> Tech-enabled visa services company StampMyVisa has acquired Teleport, a travel-tech startup backed by Kunal Shah. This move boosts StampMyVisa’s automation and platform capabilities across India and Southeast Asia.<br><small class="context-text"><strong>The Bigger Picture:</strong> Consolidates capabilities in the visa-tech space, unlocking economies of scale and a unified customer experience. Stronger automation and a broader footprint can help StampMyVisa capture new markets while appealing to investors eyeing regional travel technology expansion. <a href="https://economictimes.indiatimes.com/tech/startups/stampmyvisa-acquires-kunal-shah-backed-travel-tech-startup-teleport/articleshow/123274460.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> HydrogenPro Partners with Thermax for Electrolyzers in India:</strong> Norway’s HydrogenPro has partnered with Indian engineering firm Thermax to gain exclusive rights to supply high-pressure alkaline electrolyzers in India.<br><small class="context-text"><strong>The Bigger Picture:</strong> Accelerates green hydrogen adoption by localizing critical hardware and encouraging tech transfer. The collaboration strengthens energy diversification and supports renewable industrial capacity expansion. <a href="https://www.offshore-energy.biz/hydrogenpro-taps-thermax-for-exclusive-alkaline-electrolyzer-rights-in-india/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong> IBM Opens Client Experience Center in Mumbai, Taps Quantum Opportunities:</strong> IBM inaugurated a new India Client Experience Center in Mumbai, aimed at helping Indian enterprises adopt AI, hybrid cloud solutions, and quantum computing. IBM has also signed an MoU with the Government of Maharashtra to support quantum initiatives.<br><small class="context-text"><strong>The Bigger Picture:</strong> Signals IBM’s deepening commitment to India’s digital transformation journey. By combining AI, hybrid cloud, and quantum computing, the center positions IBM as a strategic enterprise innovation partner in the region. <a href="https://in.newsroom.ibm.com/2025-08-13-IBM-unveils-new-India-client-experience-center-mumbai-and-Mahrashtra-quantum-initiatives?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>  E3 Threatens to Reimpose Sanctions on Iran:</strong> Britain, France, and Germany issued a joint warning that they may “snap back” UN sanctions on Iran unless Tehran renews IAEA cooperation and resumes talks on its nuclear program.<br><small class="context-text"><strong>The Bigger Picture:</strong> The threat signals EU-Europe’s collective readiness to act unilaterally if multilateral efforts fail, and portends renewed sanctions if Iran remains non-compliant. <a href="https://apnews.com/article/iran-france-germany-uk-iaea-nuclear-weapons-dd9c8dbc65b13e1d85ff66fd157fee3e" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>U.S. Reaffirms Strong Ties with India and Pakistan:</strong> The U.S. State Department reaffirmed its commitment to both India and Pakistan, stating relations with both remain steady. It also took credit for facilitating a ceasefire between the two nations, showcasing its ongoing regional diplomatic role. <br><small class="context-text"><strong>The Bigger Picture:</strong> Maintaining parity in South Asia, the U.S. aims to navigate rivalries while preserving leverage, a signal of strategic balancing amid rising regional volatility. <a href="https://timesofindia.indiatimes.com/world/us/ties-with-india-pakistan-unchanged-us-committed-to-both-nations-again-take-credit-for-ceasefire/articleshow/123269338.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>China’s Foreign Minister Wang Yi to Visit India for Border Talks:</strong> Chinese Foreign Minister Wang Yi will visit New Delhi on August 18 to engage with India's National Security Advisor Ajit Doval under the Special Representatives mechanism aimed at resolving long-standing border disputes. <br><small class="context-text"><strong>The Bigger Picture:</strong>  This high-level diplomacy signals a thaw in recent tensions and underscores the importance both nations place on maintaining bilateral peace. <a href="https://economictimes.indiatimes.com/news/defence/chinese-foreign-minister-wang-yi-to-visit-india-for-border-talks-with-nsa-ajit-doval/articleshow/123282564.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Trump Warns Russia of “Severe Consequences” Ahead of Peace Summit:</strong> Ahead of the Trump–Putin summit, President Trump told European and Ukrainian leaders that a ceasefire is his goal, but also warned Russia of “severe consequences” if civilian attacks continue. He floated the possibility of a follow-up trilateral summit with Putin and Ukrainian President Zelenskyy.<br><small class="context-text"><strong>The Bigger Picture:</strong> Trump’s firm tone aims to reassure allies and elevate pressure before talks. Proposing a direct peace summit reflects strategic posturing, though success will pivot heavily on Russian acquiescence and Ukraine's inclusion. <a href="https://www.theguardian.com/world/live/2025/aug/13/europe-leaders-ukraine-summit-zelenskyy-trump-putin-live-news-updates?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div</li>
+                <li><div class="list-number">5</div><div><strong>EU Leaders Coordinate Ahead of Trump–Putin Summit:</strong> European leaders, including Germany’s Merkel and France’s Macron, held a high-level call with U.S. President Trump ahead of his Alaska meeting with Putin, insisting that Ukraine must be involved in any negotiations over its future. <br><small class="context-text"><strong>The Bigger Picture:</strong> This pre-summit alignment underscores European resolve to shape outcomes, preserve Ukraine’s sovereignty, and deter any deals that exclude Kyiv or undercut EU unity. <a href="https://www.theguardian.com/world/live/2025/aug/13/europe-leaders-ukraine-summit-zelenskyy-trump-putin-live-news-updates?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">$20.3 Billion</div>
+            <p class="content-text">India’s e-commerce sector recorded $20.3 billion in gross merchandise value (GMV) in Q2 2025 (April–June), a 15.6% year-on-year growth, marking the fastest quarterly growth rate since 2022.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.1em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7.5em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Wednesday, September 3, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">Modi Unveils ‘Vikram’, India’s First Fully Indigenous 32-Bit Microprocessor</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">$1 trillion</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">At Semicon India 2025 in New Delhi, Union Minister Ashwini Vaishnaw introduced Vikram, India’s first fully indigenous 32-bit microprocessor, built by ISRO and pitched as a technological milestone for sectors like defense, space, and critical infrastructure. Prime Minister Modi emphasized that India is now positioned to command a significant share of the $1 trillion global semiconductor market, fueled by domestic capabilities spanning design to manufacturing.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">20%</div>
+                        <div><strong>Accelerated Growth in India’s Chip Ecosystem:</strong> India already hosts 20% of the world’s chip design engineers, a testament to its strength in design capabilities. With semiconductor consumption expected to exceed $120 billion by 2030, the unveiling of Vikram reinforces India’s shift from design-only strategies toward holistic chip production.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">110 billion</div>
+                        <div><strong>Market Scale Poised to Double by 2030:</strong> The semiconductor market in India stood at approximately $45–50 billion in 2024–25 and is projected to more than double to $100–110 billion by 2030, suggesting immense opportunity for domestic value creation. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">97%</div>
+                        <div><strong>Significant Investor and Government Commitment:</strong> Under the India Semiconductor Mission, ₹62,900 crore, around 97% of a ₹65,000 crore incentive fund, has already been allocated to bolster chip manufacturing capabilities, signaling strong public backing. <a href="https://economictimes.indiatimes.com/news/india/vikram-32-chip-what-are-the-features-of-indias-first-desi-microchip-built-by-isro/articleshow/123652892.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value decrease">24,579.60📉 (-0.18%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease"> 45,295.81📉 (-0.55%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,279.63📉 (-0.82%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value decrease">9,116.69📉 (-0.87%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">42,310.49📈 (+0.29%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Zomato hikes food delivery platform fee:</strong> Food delivery and quick commerce firm Eternal Ltd, which owns the <span class="data-highlight">Zomato</span> and Blinkit brands, on Tuesday (September 2) raised its platform fee on food delivery orders to <span class="data-highlight">₹12</span> from ₹10, marking a 20% hike. The change comes less than a year after the company last revised the charge. <br><small class="context-text"><strong>The Bigger Picture:</strong> Zomato, led by CEO Deepinder Goyal, first introduced the fee at ₹2 in August 2023 as part of efforts to improve margins and move towards profitability. Since then, Zomato has raised the charge multiple times. </small><a href="https://www.cnbctv18.com/market/stocks/eternal-share-price-zomato-hikes-food-delivery-platform-fee-by-20-to-rs-12-per-order-19663453.htm" class="read-more-link">Read More</a></li>
+                <li><strong>TCS secures €550 million, 7-year deal with Tryg for digital transformation:</strong> The country's largest IT services company, <span class="data-highlight">Tata Consultancy Services (TCS)</span>, on Tuesday (September 2), said it has expanded its long-standing partnership with Tryg, a leading Scandinavian non-life insurance company, through a <span class="data-highlight">€550 million</span> agreement spread over seven years.<br><small class="context-text"><strong>The Bigger Picture:</strong> As part of the deal, TCS will deploy its suite of artificial intelligence (AI) and cloud-based solutions to streamline Tryg’s IT landscape. The engagement aims to augment delivery capability, automate core processes, and improve customer experience while supporting the insurer’s strategic transformation and growth objectives.</small><a href="https://www.cnbctv18.com/market/stocks/tcs-share-price-secures-e550-million-7-year-deal-with-tryg-for-digital-transformation-19663041.htm" class="read-more-link">Read More</a></li>
+                <li><strong>Tesla falls short in India:</strong> <span class="data-highlight">Tesla</span> Inc.’s long-awaited entry into India has delivered underwhelming results so far, with tepid bookings fuelling fresh doubts about the company’s global growth outlook. The Elon Musk-led electric vehicle maker has received orders for just over <span class="data-highlight">600 cars</span> since launching sales in mid-July, a number that’s fallen short of the company’s own expectations, according to people familiar with the matter.<br><small class="context-text"><strong>The Bigger Picture:</strong> While the company was banking on its brand power and its chief executive officer’s once-cosy ties with Donald Trump to break into India’s nascent EV sector, Musk’s public fallout with the US President, deteriorating bilateral ties, high local import taxes and the harsh reality of a price-sensitive market have unravelled that equation. </small><a href="https://www.cnbctv18.com/auto/tesla-falls-short-in-india-with-just-600-orders-since-launch-in-july-19662763.htm" class="read-more-link">Read More</a></li>
+                <li><strong>Amazon Fresh bets on regional foods, pilots faster delivery for festivals:</strong> <span class="data-highlight">Amazon Fresh</span> is doubling down on regional specialties and faster delivery speeds to capture India’s festive shopping season, as competition intensifies with quick-commerce platforms such as Swiggy Instamart, Blinkit and Zepto. The company has launched a “Local Delight Store” featuring authentic regional products and expanded partnerships with more than 11,000 farmers across the country. It is also piloting “Amazon Now”, an ultra-fast delivery service for everyday essentials, in select areas.<br><small class="context-text"><strong>The Bigger Picture:</strong> Amazon Fresh said its supply chain technology underpins its quality promise. Chilled items are packed in insulated bags with gel pads, maintaining temperatures between –5°C and 0°C for up to five hours, while frozen products are kept at –24°C to –18°C. This technology enables delivery of fresh fruits, vegetables and groceries to customers within their chosen delivery slots. </small><a href="https://www.business-standard.com/companies/news/amazon-fresh-regional-foods-festive-quick-commerce-125090201293_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>Indus Towers to enter Nigeria, Uganda and Zambia in African expansion:</strong> <span class="data-highlight">Indus Towers</span> Limited, India’s second-largest telecom infrastructure provider, will foray into African markets by offering services in <span class="data-highlight">Nigeria</span>, <span class="data-highlight">Uganda</span> and <span class="data-highlight">Zambia</span>, the company said in a statement on Tuesday. The strategic move aims to diversify revenue, scale operations and create long-term value.<br><small class="context-text"><strong>The Bigger Picture:</strong> Bharti Airtel’s Africa arm, Airtel Africa, which began operations on the continent in 2010, runs mobile and data connectivity businesses in 15 markets. Indus Towers, being a subsidiary of Bharti Airtel, will rely on channels built by India’s second-largest carrier in Africa to expand into more markets. </small><a href="https://www.business-standard.com/companies/news/indus-towers-africa-expansion-nigeria-uganda-zambia-125090201462_1.html" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Anthropic Hits $183 Billion Valuation:</strong> Anthropic has successfully concluded a Series F fundraising effort, raising $13 billion and securing a post-money valuation of $183 billion. The funding round was led by ICONIQ, Fidelity Management & Research Company, and Lightspeed Venture Partners.<br><small class="context-text"><strong>The Bigger Picture:</strong> This injection of capital underscores the company's ongoing expansion and cements its position as a prominent player in the artificial intelligence sector, particularly as a platform for businesses, developers, and advanced users. <a href="https://www.ainvest.com/news/anthropic-secures-13-billion-series-valuation-hits-183-billion-ai-expansion-2509/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Flipkart Unveils Tech Innovations:</strong> Flipkart announced several technology updates at its Tech Day 2025, with a focus on enhancing user experience and operational efficiency ahead of its Big Billion Days sale event.  <br><small class="context-text"><strong>The Bigger Picture:</strong> This signals increased competition and innovation in Indian e-commerce, driving improvements in logistics and customer service. <a href="https://timesofindia.indiatimes.com/technology/tech-news/flipkart-announces-multiple-tech-updates-at-tech-day-2025-ahead-of-big-billion-days-sale-event/articleshow/123660564.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Microsoft Unveils Advanced Video AI Agents:</strong> Microsoft researchers have announced a breakthrough in video AI agents that can explore and analyze 3D environments before acting. Unlike earlier models, which largely processed static inputs, these agents are capable of situational navigation and dynamic decision-making. <br><small class="context-text"><strong>The Bigger Picture:</strong> The arrival of these AI agents could transform industries ranging from gaming and simulation to robotics, AR/VR, and security. <a href="https://www.computerworld.com/article/4049703/microsoft-researchers-develop-new-tech-for-video-ai-agents.html?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Leadership Crisis at Nestlé:</strong> Nestlé, the world’s largest FMCG company, has sacked CEO Laurent Freixe following revelations of a romantic relationship with a subordinate. This marks the third CEO change in less than two years. Freixe had launched a turnaround strategy targeting core segments like coffee, pet care, and confectionery, but the company’s stock still slid 17% during his brief tenure, compounding a 30% loss over five years. <br><small class="context-text"><strong>The Bigger Picture:</strong> Nestlé’s turmoil signals serious internal instability at one of the globe’s most trusted brands. Investor confidence is fragile, and Navratil must navigate complex consumer trends and operational inefficiencies. <a href="https://www.thetimes.co.uk/article/can-philipp-navratil-end-the-turmoil-at-nestle-t92dcr9hr?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Kraft Heinz Split:</strong> Kraft Heinz announced a strategic split into two companies: one housing iconic brands like Heinz and Kraft Mac & Cheese, and the other hosting Oscar Mayer and Lunchables.<br><small class="context-text"><strong>The Bigger Picture:</strong>  Kraft Heinz’s split suggests a focus on unlocking shareholder value through sharper strategic focus. The Chicago-based packaged food group said it would separate into two publicly traded companies through a tax-free spin-off to try to reduce complexity and improve financial performance after years of falling sales. <a href="https://www.investopedia.com/5-things-to-know-before-the-stock-market-opens-september-02-2025-11801489?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Bank Climate Alliance to Restructure Amid Exits:</strong> The Net-Zero Banking Alliance (NZBA), a coalition of banks committed to achieving net-zero emissions by 2050, is undergoing structural reform amid mass member departures, including UBS, Barclays, and HSBC. The coalition plans to shift from a membership model to a broader "framework initiative" to sustain its climate alignment efforts. <br><small class="context-text"><strong>The Bigger Picture:</strong> The NZBA overhaul reflects waning corporate commitment, or at least fatigue, to voluntary climate pledges, especially under political and legal pressure. <a href="https://www.reuters.com/sustainability/cop/depleted-bank-climate-coalition-vote-structural-change-2025-08-27/?utm_source=chatgpt.com" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Jaguar Land Rover Hit by Major Cyberattack:</strong> Jaguar Land Rover experienced a severe cyberattack that disrupted global retail and production systems, prompting proactive IT shutdowns. While there’s no evidence of customer data breaches so far, the attack underlines growing cyber risks for automotive and industrial supply chains.<br><small class="context-text"><strong>The Bigger Picture:</strong> This incident serves as a stark reminder that critical industries remain highly vulnerable to cyber threats. Production halts can translate into significant revenue losses and supply constraints, while consumer trust could erode. <a href="https://www.thetimes.co.uk/article/live-latest-news-uk-companies-ftse-100-shares-pggvdszv8?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>Euro Zone Inflation Holds Steady; ECB Eyes Rate Moves:</strong> Inflation across the eurozone remained steady at around 2% in August, right on the European Central Bank’s target, with Germany, France, Italy, and Spain supporting this view. The ECB is expected to hold interest rates steady this month, while discussions on possible rate cuts loom later in the fall. <br><small class="context-text"><strong>The Bigger Picture:</strong> Stable inflation gives the ECB necessary breathing room, signaling a potential easing cycle later in the year that could bolster growth.<a href="https://www.reuters.com/world/china/global-markets-view-europe-2025-09-02/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> RedCloud Forms AI-Powered FMCG Joint Venture in Saudi Arabia:</strong> RedCloud Holdings entered a strategic joint venture with Saudi Arabia’s Kayanat to establish RedCloud Arabia, paving the way for its AI-enabled trading platform to enter the kingdom’s $60 billion FMCG market. <br><small class="context-text"><strong>The Bigger Picture:</strong> By embedding AI at the core of FMCG distribution in a rapidly growing and high-value market, RedCloud is positioning itself as a transformational enabler for modern supply chains. The joint venture structure allows it to mesh global tech capabilities with local market know-how, accelerating impact while managing geopolitical and operational risks. <a href="https://www.stocktitan.net/news/RCT/red-cloud-drives-global-expansion-with-saudi-joint-jqjj77n7gzna.html?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Pearson and Cognizant Forge Global Learning Alliance:</strong> Pearson and Cognizant announced a strategic global partnership aimed at transforming early-career learning through AI, augmented reality, virtual reality, and conversational AI technologies. Cognizant will integrate Pearson's learning tools into its client offerings, helping companies identify skill gaps, plan for workforce shifts, and deliver custom training across multiple markets. <br><small class="context-text"><strong>The Bigger Picture:</strong> This collaboration signals a growing trend: blending technology with lifelong learning to meet the demands of rapidly evolving job markets. <a href="https://news.cognizant.com/2025-09-02-Pearson-and-Cognizant-Announce-Global-Strategic-Partnership-to-Enhance-Learning,-Support-Early-Career-Development-and-Build-Workforce-Readiness-in-the-AI-Era" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Trump Pressures Netanyahu to End Gaza War:</strong> Israeli Prime Minister Benjamin Netanyahu has reportedly rejected proposals for a partial ceasefire deal with Hamas after he claimed to be facing pressure from US President Donald Trump to “finish the war” in Gaza “with full force”.<br><small class="context-text"><strong>The Bigger Picture:</strong> The pressure suggests that the political and diplomatic costs of the conflict are becoming too high for the US administration, possibly due to domestic pressure, international condemnation, or the war's destabilizing effect on the wider region. <a href="https://www.independent.co.uk/news/world/middle-east/netanyahu-trump-gaza-full-force-war-b2818377.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Xi and Putin Strengthen Ties in Beijing: </strong>Chinese President Xi Jinping and Russian President Vladimir Putin met for a tea ceremony in Beijing, reaffirming their commitment to a strong partnership and signaling a united front against Western powers. <br><small class="context-text"><strong>The Bigger Picture:</strong>  This partnership is the cornerstone of an effort to create a world no longer dominated by the United States and its allies. They are actively coordinating on economic, military, and diplomatic fronts. <a href="https://timesofindia.indiatimes.com/world/china/relations-at-unprecedented-high-putin-xi-meet-in-beijing-old-friends-deepen-ties-amid-us-tensions/articleshow/123649133.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong> Devastating Earthquake in Afghanistan:</strong> A powerful earthquake has struck Afghanistan, leading to a significant loss of life with the death toll surpassing 1,400. The Taliban has issued an urgent appeal for international aid to assist with rescue and relief efforts. <br><small class="context-text"><strong>The Bigger Picture:</strong> The Taliban's ability to manage a large-scale natural disaster and effectively distribute aid will be a major test of its capacity to govern. The Taliban's appeal for help forces the international community to engage with a regime it does not officially recognize. Sending aid through Taliban channels could grant them a degree of legitimacy, but withholding it would result in a catastrophic loss of life. <a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://indianexpress.com/article/world/another-earthquake-hits-afghanistan-as-death-toll-crosses-1400-6-points-10226485/&ved=2ahUKEwiB057ZyrqPAxWuZfUHHe9qGegQxfQBKAB6BAgQEAE&usg=AOvVaw2z3AA4n2uaB3f3JSzBb9nh" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Germany and India Aim to Double Trade:</strong> The German Foreign Minister announced a goal to double the trade volume with India, highlighting the growing economic partnership between the two nations. Germany also expressed support for India's efforts to normalize relations with China, viewing it as a positive development for regional stability.<br><small class="context-text"><strong>The Bigger Picture:</strong> For Germany and, by extension, the EU, this move is a clear example of a "de-risking" strategy to reduce economic dependence on China by strengthening ties with other large, reliable economies like India.<a href="https://indianexpress.com/article/india/india-germany-trade-china-relations-johann-david-wadephul-10226464/lite/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong> U.S. Ends Most Visa Interview Waivers:</strong> The decision by the United States to end interview waiver programs (like the "drop box" system) for most non-immigrant visas marks a significant tightening of its borders, moving beyond physical security to bureaucratic enforcement. <br><small class="context-text"><strong>The Bigger Picture:</strong> This policy will create significant hurdles for international students, tech workers (H-1B), and business travelers. The resulting delays and uncertainties could make the U.S. a less attractive destination for top global talent and students, who may opt for countries with more predictable and streamlined visa processes like Canada, Australia, or the UK. <a href="https://www.business-standard.com/immigration/us-visa-changes-from-today-dropbox-scrapped-for-h-1b-tourists-students-125090200366_1.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">59.3</div>
+            <p class="content-text">The HSBC India Manufacturing Purchasing Managers' Index (PMI) for August rose to 59.3, the highest level in over 17 years, indicating robust health and expansion in the manufacturing sector driven by strong domestic demand. </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

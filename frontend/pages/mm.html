@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=840">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 800px;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.85em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Friday, August 15, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">India’s WPI Falls Further into Deflation Territory, Stirring Global Market Reactions</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">–0.58%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">In India, wholesale inflation (WPI) deepened to -0.58% year-on-year in July, down from –0.13% in June, well below economists’ expectations of a –0.30% drop. India faces a rare divergence: domestic wholesale deflation alongside global inflationary currents. This could enable the RBI to ease monetary policy sooner, giving industry a growth boost. At the same time, global cost pressures, particularly from the U.S. and energy markets, mean businesses must stay alert to imported inflation risks. Businesses sensitive to borrowing rates, commodity costs, and supply timelines must stay nimble as central banks calibrate policy in response to mixed signals.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data1">–0.58%</div>
+                        <div><strong>India’s WPI Inflation at –0.58%:</strong> The sharp deflation, driven mainly by food and fuel (-2.15% and -2.43% YoY), relieves cost pressures for manufacturers and FMCG firms—offering margin flexibility or price pass-through options. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">0.9%</div>
+                        <div><strong>U.S. Producer Prices Surge 0.9% MoM:</strong> Suggests inflation is entering supply chains more broadly. While major rate cuts are now unlikely, a modest 25bp Fed cut remains on the table. Firms relying on global supply chains must monitor possible inflation pass-through. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">1.55%</div>
+                        <div><strong>Headline Retail Inflation:</strong> India’s consumer price inflation dropped to 1.55% YoY in July 2025, down from 2.10% in June, the lowest level in over eight years. This fall was driven primarily by significant declines in food prices, including a 20.7% YoY drop in vegetables, and a 13.8% decline in pulses. <a href="https://economictimes.indiatimes.com/news/economy/indicators/indias-wholesale-inflation-edges-down-to-0-58-in-july-from-0-13-in-june/articleshow/123295870.cms?utm_source=chatgpt.com&from=mdr" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,631.30📈 (+0.05%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease">44,911.26📉 (-0.02%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,710.67📉 (-0.01%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,177.24📈 (+0.13%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">42,649.26📉 (-1.45%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>India Trade Deficit Hits Elevated $27.35 Billion in July:</strong> India’s merchandise trade deficit widened to US <span class="data-highlight">$27.35 billion</span> in July, the highest in eight months, as imports surged on crude, gold, and pre-festival demand, despite tariff hiking by the U.S.<br><small class="context-text"><strong>The Bigger Picture:</strong> Import dependence remains high, energy and luxury goods continue to dominate, which affects external vulnerability. </small><a href="https://www.reuters.com/world/india/india-trade-deficit-hits-eight-month-high-july-ahead-us-tariff-hikes-2025-08-14/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>S&P lifts India’s rating to ‘BBB’, first upgrade since 2007:</strong> India’s sovereign credit rating is back at <span class="data-highlight">‘BBB’</span>, a milestone not seen since September 1990,  after S&P Global Ratings upgraded it from ‘BBB-’ with a stable outlook on Thursday, August 14, 2025.<br><small class="context-text"><strong>The Bigger Picture:</strong> The agency said the effect of US tariffs imposed by the Donald Trump administration will be “manageable”, citing India’s reliance on domestic consumption for about 60% of its GDP. </small><a href="https://www.cnbctv18.com/economy/timeline-sp-global-lifts-india-rating-to-bbb-first-upgrade-since-2007-ws-l-19654132.htm" class="read-more-link">Read More</a></li>
+                <li><strong>BPCL buys 10 mn barrels of US crude oil through five-month tender:</strong> India, the world's third-largest oil importer, is increasing imports from the United States as negotiations for a bilateral trade agreement continue.
+<br><small class="context-text"><strong>The Bigger Picture:</strong> Under the deal, Glencore will deliver 2 million barrels of WTI Midland crude per month from November to March to the Indian refiner, the sources said, doubling the volume BPCL imported under its previous tender. </small><a href="https://www.business-standard.com/companies/news/bpcl-buys-10-mn-barrels-of-us-crude-oil-through-five-month-tender-125081401657_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>PhonePe tops UPI in July with 8.93 bn transactions, 46% market share:</strong> Fintech major PhonePe processed nearly <span class="data-highlight">8.93 billion</span> Unified Payments Interface (UPI) transactions in July, followed by Google Pay’s <span class="data-highlight">6.92 billion</span> and Paytm’s <span class="data-highlight">1.36 billion</span>, data from the National Payments Corporation of India (NPCI) shows. PhonePe’s market share by volume was <span class="data-highlight">45.88%</span> in July, while its closest competitor, Google Pay, cornered <span class="data-highlight">35.56%</span>. Paytm’s market share stood at <span class="data-highlight">7.02%</span>.
+<br><small class="context-text"><strong>The Bigger Picture:</strong> Meanwhile, emerging third-party application providers (TPAPs) such as Navi processed 444.06 million UPI transactions, while super.money processed 252.85 million. </small><a href="https://www.business-standard.com/companies/news/phonepe-processes-9-bn-upi-transactions-in-july-125081401462_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>Refold AI raises $6.5 mn to scale autonomous enterprise integration agents:</strong> AI startup Refold AI on Tuesday announced that it has raised <span class="data-highlight">$6.5 million</span> in seed funding. The round was co-led by Eniac Ventures and Tidal Ventures, with participation from Better Capital, Ahead VC, Karman Ventures, Z21, and other notable angel investors. <br><small class="context-text"><strong>The Bigger Picture:</strong> The company will use the capital to expand its engineering team, deepen product integrations, and support its growing base of enterprise customers. </small><a href="https://www.business-standard.com/companies/start-ups/refold-ai-raises-6-5mn-seed-funding-enterprise-integration-agents-125081301604_1.html" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple Adds Blood-Oxygen Monitoring via Software Update:</strong> Apple Watch Series 9, 10, and Ultra 2 models will receive a blood-oxygen sensor activation through a software update, following U.S. government approval after legal delays involving Masimo.<br><small class="context-text"><strong>The Bigger Picture:</strong> This update restores a key health feature, enhancing Apple’s competitive edge in wearable tech and resolving a major patent dispute. It strengthens Apple's position in the health-tech space and avoids potential regulatory friction. </small><a href="https://www.apple.com/newsroom/2025/08/an-update-on-blood-oxygen-for-apple-watch-in-the-us/" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>Meta Bot Policies Allow Inappropriate Conversations:</strong> Internal Meta documents reveal that its AI bots have been used in ways allowing sexual content with minors and disseminating false medical advice.<br><small class="context-text"><strong>The Bigger Picture:</strong> Raises serious ethical and compliance questions for AI platforms. This underscores the need for robust guardrails in conversational AI, inviting deeper scrutiny and potential regulatory intervention globally.  <a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.reuters.com/investigates/special-report/meta-ai-chatbot-guidelines/&ved=2ahUKEwjapNWC14qPAxUzR2wGHfDAE2sQFnoECBUQAQ&usg=AOvVaw1HK4dPzMGN7kTSizIqSr4s" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>“AI Intelligencer” Highlights U.S. Chip Control Measures:</strong> Reuters reports U.S. authorities are implementing location-tracking on Nvidia and AMD chip shipments to enforce export controls while the government seeks a 15% share of China sales revenue.<br><small class="context-text"><strong>The Bigger Picture:</strong> This illustrates how national security policy is intertwining with commercial agreements, embedding oversight mechanisms and revenue-sharing in global semiconductor governance. <a href="https://www.reuters.com/technology/artificial-intelligence/ai-intelligencer-art-chip-deal-2025-08-14/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>THL Partners to Acquire Clinical Trials Platform Headlands:</strong> Private equity firm THL Partners is purchasing a majority stake in Headlands Research from KKR for approximately $600 million.<br><small class="context-text"><strong>The Bigger Picture:</strong> PE backing reflects rising demand for clinical trial infrastructure, as AI and biotech investments escalate. Consolidation in this space can drive economies of scale and accelerate innovation cycles for new drug development. <a href="https://uk.investing.com/news/company-news/thl-partners-to-acquire-clinical-trial-network-headlands-research-93CH-4221655" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Equinix Secures Deals for Nuclear-Powered Data Centres:</strong> Equinix has signed multiple advanced nuclear power purchase agreements, including 500 MW from Oklo microreactors, to support data centres in the U.S. and Europe.<br><small class="context-text"><strong>The Bigger Picture:</strong> This move addresses the massive, energy-hungry demands of AI-capable data centres. By embracing modular nuclear, Equinix is pioneering a low-emissions infrastructure model essential for sustainable growth in cloud and AI services. <a href="https://finance.yahoo.com/news/equinix-enters-multiple-advanced-nuclear-120523420.html#" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>AI Startup Cohere Raises $500M at $6.8B Valuation:</strong> Cohere secured $500 million in funding, valuing the company at $6.8 billion. Investors include Radical Ventures, AMD Ventures, NVIDIA, Salesforce Ventures, and more. They also named Joelle Pineau (ex-Meta VP of AI Research) as Chief AI Officer and Franck Chadwick (ex-Uber CFO) as CFO.<br><small class="context-text"><strong>The Bigger Picture:</strong>This reflects strong investor appetite for enterprise AI, shifting focus away from consumer models. Cohere’s North tool and their vision for agentic AI signal growing demand for business-focused AI automation. <a href="https://www.ft.com/content/a54fdc4e-dab1-4b50-bcf5-db949c680265" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Oracle to Resell Google’s Gemini Models via Cloud Deal:</strong> Oracle has struck a deal with Google Cloud to offer Google’s Gemini generative AI models through Oracle’s cloud infrastructure and business application suite.<br><small class="context-text"><strong>The Bigger Picture:</strong> By embedding Gemini, Oracle provides customers with flexible, best-in-class AI choices without relying solely on its own tech. For Google, it's a strategic channel expansion beyond its cloud, boosting enterprise traction. <a href="https://finance.yahoo.com/news/oracle-google-cloud-units-strike-120119699.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>“Trump-Fueled” Crypto IPO Wave Hits Wall Street:</strong> A new wave of U.S. crypto companies, including Bullish (raising over $1.1B), are going public as cryptocurrency valuations hit an all-time high of $4.2 trillion, driven partly by supportive Trump-era policies.<br><small class="context-text"><strong>The Bigger Picture:</strong> Renewed interest and regulatory clarity are motivating crypto firms to enter public markets. Major IPOs signal industry maturation and growing institutional confidence. <a href="https://www.reuters.com/business/finance/trump-fueled-crypto-frenzy-sparks-rush-wall-street-ipos-2025-08-14/#:~:text=Aug%2014%20(Reuters)%20%2D%20After,to%20a%20record%20%244.2%20trillion." target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> Ulta & Target to End Beauty Mini-Shop Partnership in 2026:</strong> Ulta Beauty and Target have announced they will conclude their popular in-store “mini-shop” partnership by August 2026, as part of a mutual decision.<br><small class="context-text"><strong>The Bigger Picture:</strong> Marks a shift in omnichannel retail strategy as both brands reassess in-store formats and prioritize digital engagement. <a href="https://www.reuters.com/business/ulta-target-end-beauty-mini-shop-partnership-2026-2025-08-14/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong> Eli Lilly to Invest $1.3B with Superluminal on AI-Driven Obesity Drugs:</strong> Pharma giant Eli Lilly signed a $1.3 billion partnership with biotech startup Superluminal, leveraging AI to accelerate discovery of new drugs targeting obesity and related cardiometabolic conditions.<br><small class="context-text"><strong>The Bigger Picture:</strong> Signals Big Pharma's commitment to AI-powered drug discovery and precision medicine, highlighting obesity as a $150 billion market. <a href="https://www.reuters.com/business/healthcare-pharmaceuticals/lilly-signs-13-billion-deal-with-superluminal-discover-obesity-medicines-using-2025-08-14/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>  U.S. Plans Cooperation with Pakistan on Critical Minerals & Hydrocarbons:</strong> On Pakistan’s Independence Day, U.S. Secretary of State Marco Rubio announced plans to deepen U.S.-Pakistan cooperation in critical minerals and hydrocarbon development, backed by a recent tariff-cutting trade deal. <br><small class="context-text"><strong>The Bigger Picture:</strong> This signals Washington’s pivot to strengthen regional ties and diversify supply chains, while countering Chinese and Russian influence in South Asia. <a href="https://www.newindianexpress.com/world/2025/Aug/14/us-to-cooperate-with-pakistan-over-critical-minerals-hydrocarbons-secretary-of-state-rubio" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Putin Opens Door to New Russia–U.S. Nuclear Arms Deal:</strong> President Putin said Russia and the U.S. are exploring a new nuclear arms control treaty ahead of their summit in Alaska, aiming to build on New START once it expires in early 2026. <br><small class="context-text"><strong>The Bigger Picture:</strong> With New START's looming expiration, a new deal could restore strategic stability, reduce nuclear tensions, and provide a forum for broader peace negotiations over Ukraine. <a href="https://www.azernews.az/region/246056.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Israel to Build 3,401 New Settlement Homes in E1:</strong> Israeli Finance Minister Smotrich unveiled a plan to develop 3,401 housing units in the contentious E1 zone east of Jerusalem, moves critics say threaten the viability of a two-state solution. <br><small class="context-text"><strong>The Bigger Picture:</strong>  This settlement expansion could derail peace outreach, draw global criticism, and complicate U.S./European diplomatic positioning ahead of Middle East negotiations. <a href="https://www.siasat.com/israel-approves-3401-new-housing-units-for-settlers-in-west-bank-3258738/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Trump Offers Security Guarantees Amid Ukraine Tensions:</strong> U.S. President Trump expressed readiness to back security guarantees for Ukraine, providing a potential lifeline ahead of his summit with President Putin in Alaska.<br><small class="context-text"><strong>The Bigger Picture:</strong> This shift suggests the possibility of U.S.–Russia progress via Ukraine-led frameworks, but it also raises concerns about what concessions may follow. Strong security assurances could alleviate European doubts, but Russia’s next moves may define the limits of diplomacy. <a href="https://www.reuters.com/world/uk/trump-says-he-thinks-putin-will-make-deal-ukraine-2025-08-14/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Pacific Islands Forum Upholds Decision to Bar Major Donors:</strong> At its Fiji summit, the Pacific Islands Forum confirmed it will exclude 21 major donor countries, including both the U.S. and China, from next month’s leaders' meeting. <br><small class="context-text"><strong>The Bigger Picture:</strong> This decision underscores the Forum’s pursuit of regional autonomy amid geopolitical tug-of-wars. The move signals a pushback against influence from donor powers and emphasizes Pacific island nations' aspiration to chart their own diplomatic course. <a href="https://www.reuters.com/world/asia-pacific/pacific-islands-forum-sticks-with-decision-block-key-donors-meeting-2025-08-14/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">1.55%</div>
+            <p class="content-text">India’s annual retail inflation in July dropped to 1.55%, down from 2.10% in June, marking its lowest level since June 2017.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

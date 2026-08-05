@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 8em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 9em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Wednesday, August 20, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">U.S. Treasury Secretary Accuses India of Profiteering from Russian Oil</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">42%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">In a sharp escalation of trade tensions, U.S. Treasury Secretary Scott Bessent accused India of “profiteering” from discounted Russian crude. Highlighting that Russian oil now accounts for 42% of India’s total imports, up from under 1% before the Ukraine war, he blasted the "Indian arbitrage" as “just sprung up during the war,” and deemed it “unacceptable.”</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data1">$48.2 billion</div>
+                        <div><strong>Economic & Sectoral Impact:</strong> Approximately $48.2 billion worth of Indian exports will be subject to a 50% U.S. tariff. Additionally, India temporarily eliminated an 11% cotton import duty until September 30, a signal aimed at diplomacy. These numbers quantify the scale of disruption to Indian exports and illustrate India’s immediate response via policy adjustments to mitigate fallout and shape discussions.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">42%</div>
+                        <div><strong>Geopolitical Strain & Strategic Autonomy:</strong> Russian oil accounted for 42% of India’s total oil imports in early August 2025, up from less than 1% before the Ukraine war. Highlights India’s jump in reliance on discounted Russian crude, underscoring why the U.S. views this as opportunistic amid diplomatic pressures. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$22.1 billion</div>
+                        <div><strong>Currency & Trade Balance Risks:</strong> India’s trade deficit widened to $22.1 billion in July 2025, compared to $19.5 billion a year earlier, driven largely by energy imports. If U.S. tariffs escalate while India continues paying for discounted Russian oil, India’s trade balance and currency stability could come under strain. Higher tariffs reduce export revenues in USD, while heavy oil imports inflate the import bill, adding pressure on the rupee.
+ <a href="https://www.reuters.com/business/energy/us-treasury-chief-bessent-accuses-india-profiteering-russian-oil-purchases-2025-08-19/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,980.65📈 (+0.42%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,922.27📈 (+0.02%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,314.95📉 (-1.46%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,189.22📈 (+0.34%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">43,546.29📉 (-0.38%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>MakeMyTrip Launches AI-Powered Wildlife Tourism Tool:</strong> <span class="data-highlight">MakeMyTrip</span> introduced a new AI-enabled hotel mapping feature to help travellers locate accommodations near national parks, streamlining wildlife tourism planning.<br><small class="context-text"><strong>The Bigger Picture:</strong> This innovation taps into growing eco-tourism trends and leverages AI to personalize travel, positioning MakeMyTrip at the forefront of tech-driven hospitality solutions. </small><a href="https://www.travelandtourworld.com/news/article/makemytrip-revolutionizes-wildlife-tourism-with-ai-powered-hotel-mapping-for-easy-national-park-access/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>India Approves Landmark Online Gaming Bill:</strong> The Union Cabinet passed the Promotion and Regulation of <span class="data-highlight">Online Gaming Bill</span>, 2025, which prohibits real-money online games, such as fantasy sports, digital rummy, and e-poker, making them punishable offences. It also proposes establishing a central regulator to oversee e-sports and social gaming.<br><small class="context-text"><strong>The Bigger Picture:</strong> This move formalizes the burgeoning gaming sector while addressing addiction, financial risk, and consumer protection, pushing India toward a structured, safer gaming ecosystem.</small><a href="https://economictimes.indiatimes.com/news/economy/policy/cabinet-approves-gaming-bill-making-online-betting-punishable-sources/articleshow/123383203.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>IKEA Accelerates Expansion & Local Sourcing in India:</strong> IKEA plans to roll out 4–6 new customer touchpoints annually across India, doubling presence over the next 12–18 months. Local sourcing is set to rise from 30% to <span class="data-highlight">50%</span> by 2030, supported by design and distribution infrastructure investments.<br><small class="context-text"><strong>The Bigger Picture:</strong> IKEA is deepening its localization strategy to enhance affordability, supply resilience, and connect with India’s growing manufacturing ecosystem. </small><a href="https://m.economictimes.com/industry/services/retail/ikea-plans-aggressive-india-expansion-with-stronger-local-sourcing/articleshow/123389217.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Indian Firms Limitedly Impacted by U.S. Tariffs:</strong> Fitch Ratings says most Indian companies have limited direct exposure to new <span class="data-highlight">25%</span> U.S. tariffs imposed over oil import policy. However, sectors like pharmaceuticals may face vulnerabilities if tariffs expand.<br><small class="context-text"><strong>The Bigger Picture:</strong> India’s export competitiveness remains broadly intact for now, but pharma and other industries must watch evolving U.S. policy, highlighting the need for diversified trade strategies. </small><a href="https://timesofindia.indiatimes.com/business/india-business/us-tariff-heat-fitch-says-indian-firms-face-limited-direct-hit-pharma-sector-seen-at-risk-if-duties-widen/articleshow/123388751.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Cola giants PepsiCo and Coca-Cola increase volume on select packs:</strong> PepsiCo India has increased the volume of its <span class="data-highlight">Rs 40</span> PET bottle from 600 ml to <span class="data-highlight">740 ml</span>, while Coca-Cola India has made similar moves across its brands, including Coca-Cola, Thums Up, and Sprite. As the festive season approaches, aerated beverage companies are capitalising on positive consumer sentiment by offering higher volumes at the same price, alongside pressures from rising competition in the segment. <br><small class="context-text"><strong>The Bigger Picture:</strong> A retailer, speaking on the condition of anonymity, said that larger bottles have recently started appearing on store shelves. The retailer added that both companies have been increasing the volume of some stock-keeping units (SKUs) over the past few months. </small><a href="https://www.business-standard.com/companies/news/cola-majors-increase-volume-on-select-packs-125081901434_1.html" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Nvidia Developing High-Performance AI Chip for China:</strong> Nvidia is reportedly designing a new Blackwell-based AI chip exclusive to China, surpassing its current H20 model that's allowed in the market.<br><small class="context-text"><strong>The Bigger Picture:</strong> This move reflects Nvidia's strategic adaptation to geopolitical restrictions and nuanced export policies, providing advanced chip technology into a critical growth market under tight regulatory scrutiny. </small><a href="https://www.reuters.com/world/china/nvidia-working-new-ai-chip-china-that-outperforms-h20-sources-say-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>Databricks Eyes $100 Billion Valuation:</strong> Databricks is seeking a valuation exceeding $100 billion in its upcoming funding round, up 61% from less than a year ago, driven by investor enthusiasm for AI-focused platforms.<br><small class="context-text"><strong>The Bigger Picture:</strong> As a leading AI analytics firm, its skyrocketing valuation underscores how investor capital is gravitating toward companies positioned as foundational pillars of AI infrastructure. <a href="https://www.reuters.com/business/databricks-eyes-over-100-billion-valuation-investors-back-ai-growth-plans-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>SoftBank Invests $2 Billion in Intel:</strong> SoftBank acquired a major equity stake in Intel, injecting $2 billion to support the chipmaker’s turnaround efforts.<br><small class="context-text"><strong>The Bigger Picture:</strong>This signals major confidence in U.S. semiconductor capability and reinforces Intel's strategic role in AI-era infrastructure and national tech resilience. <a href="https://www.reuters.com/business/media-telecom/softbank-invest-2-billion-intel-2025-08-18/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Air Canada Strike Ends; Full Service to Resume:</strong> Air Canada’s cabin crew strike, its longest in 40 years, ended with a labor settlement, paving the way for restored services. The strike cost Air Canada millions in lost revenue and eroded customer trust. Restoring operations smoothly will be critical to stabilizing finances and regaining market confidence. <br><small class="context-text"><strong>The Bigger Picture:</strong> Labor unrest is increasingly shaping corporate operations worldwide. The resolution eases strain on Canada’s aviation and tourism sector but underscores the growing power of unions amid inflationary wage pressures. <a href="https://www.reuters.com/business/world-at-work/air-canada-resume-service-flight-attendants-union-ends-strike-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>S&P 500 Outlook Cool Despite AI Buzz:</strong> A Reuters poll suggests the S&P 500 index will finish 2025 just below current highs, as investor optimism around AI “reality-checks” meet tariff concerns.<br><small class="context-text"><strong>The Bigger Picture:</strong> While AI-driven stock rallies have powered markets, macro uncertainties, including policy noise and protectionism, tamper enthusiasm. It’s a reminder that innovation must still navigate economic headwinds to sustain growth. <a href="https://www.reuters.com/business/sp-500-seen-stalling-ai-rally-meets-tariff-jitters-reuters-poll-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Nvidia, Microsoft, and Other Tech Drivers under Jackson Hole Watch:</strong> Markets, featuring Nvidia and Palo Alto Networks among key players, are closely watching tech-driven forecasts and investment trends ahead of the Fed’s Jackson Hole symposium.<br><small class="context-text"><strong>The Bigger Picture:</strong> Tech sector activity is increasingly sensitive to monetary policy signals, making AI-heavy stocks bellwethers for broader risk appetite. <a href="https://www.reuters.com/business/finance/global-markets-view-usa-2025-08-19/?utm_source=chatgpt.com" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Businesses Urged to Step Up at COP30:</strong> The We Mean Business Coalition urged corporations to actively participate in COP30 climate discussions. For corporates, showing presence at COP30 isn’t just PR, it’s risk management. Stakeholders and investors are pushing companies to set measurable targets tied to climate pledges. <br><small class="context-text"><strong>The Bigger Picture:</strong> Businesses are no longer just stakeholders, they are now seen as drivers of climate solutions. Active participation could shape global regulatory frameworks and carbon markets, influencing how firms align profit with sustainability. <a href="https://www.reuters.com/sustainability/boards-policy-regulation/why-companies-must-show-up-force-cop30-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong> S&P Affirms U.S. 'AA+' Rating, Cites Tariff Revenue Buffert:</strong> S&P Global reaffirmed the U.S.’s long-term “AA+” credit rating, noting that tariff-generated revenue is helping offset fiscal deficits.<br><small class="context-text"><strong>The Bigger Picture:</strong> This validation strengthens U.S. borrowing credibility amid a volatile political backdrop. Yet reliance on trade-based income exposes fiscal resilience to global trade swings and administration policy shifts. <a href="https://www.reuters.com/business/sp-affirms-aa-credit-rating-us-cites-impact-tariff-revenue-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> Warner Bros. Discovery Eyes Division Spin-Off:</strong> Warner Bros. Discovery is exploring spinning off its profitable streaming/studio arm from traditional broadcast networks. A spin-off could free the streaming division from legacy debt burdens, attracting tech-oriented investors. However, competition from Netflix, Disney+, and Amazon Prime remains intense. <br><small class="context-text"><strong>The Bigger Picture:</strong> This reflects a structural shift in global media where streaming growth is outpacing legacy TV. Such realignments could reset investor value but also highlight fragmentation challenges in the entertainment industry. <a href="https://en.wikipedia.org/wiki/Warner_Bros._Discovery?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>UK backs down in Apple privacy row:</strong> The US director of national intelligence says the UK has withdrawn its controversial demand to access global Apple users' data if required. Tulsi Gabbard said in a post on X the UK had agreed to drop its instruction for the tech giant to provide a "back door" which would have "enabled access to the protected encrypted data of American citizens and encroached on our civil liberties". <br><small class="context-text"><strong>The Bigger Picture:</strong> However Apple itself cannot view the data of customers who have activated its toughest security tool, Advanced Data Protection (ADP), which prevents anyone other than the user from reading their files. <a href="https://www.bbc.com/news/articles/cdj2m3rrk74o" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>  China to Help Address India's Critical Supply Needs Amid Border Talks:</strong> During the 24th round of India–China border talks, Beijing promised to address New Delhi’s critical shortages, including rare earths, fertilisers, and tunnel boring machines, despite rare earth exports to India remaining 58% lower than in January. <br><small class="context-text"><strong>The Bigger Picture:</strong> As diplomatic tensions ease, both nations have also decided to restore direct flights between mainland China and India. This move marks a significant step toward normalizing bilateral relations since the 2020 border standoff. <a href="https://www.reuters.com/world/china/china-promises-address-indias-rare-earths-needs-border-talks-begin-indian-source-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong> Geopolitical Tensions Reshape Semiconductor Supply Chains:</strong> Semiconductor firms face renewed uncertainty as tariffs and U.S.–Russia tensions disrupt logistics and long-term investment planning. <br><small class="context-text"><strong>The Bigger Picture:</strong> Chips are now as strategic as oil, global conflicts are accelerating the fragmentation of supply chains. The trend may boost regionalization in semiconductor hubs (India, Vietnam, Mexico), but risks inefficiency and higher costs globally. <a href="https://markets.financialcontent.com/stocks/article/marketminute-2025-8-19-geopolitical-tensions-send-ripples-through-global-markets-tariffs-and-diplomacy-reshape-the-semiconductor-landscape?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Switzerland Offers to Host Putin for Geneva Peace Talks:</strong> Swiss Foreign Minister Ignazio Cassis declared that Switzerland is ready to host Russian President Vladimir Putin for Ukraine peace talks in Geneva, despite an existing ICC arrest warrant, citing its neutral diplomatic stance and Geneva's role as a U.N. hub. Austria also offered to facilitate discussions.<br><small class="context-text"><strong>The Bigger Picture:</strong> Switzerland’s openness underscores its commitment to peace diplomacy and pragmatic neutrality. Offering Geneva, a historic center for negotiations, signals Western willingness to explore flexible paths toward de-escalation, even amid legal sensitivities. <a href="https://www.reuters.com/world/europe/switzerland-ready-host-putin-any-geneva-peace-talks-minister-says-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Macron & Starmer to Co-Chair Ukraine “Coalition of the Willing” Meeting:</strong> French President Emmanuel Macron and UK Prime Minister Keir Starmer will co-chair a meeting of Ukraine’s “coalition of the willing,” aiming to coordinate security guarantees and diplomatic support for Kyiv. <br><small class="context-text"><strong>The Bigger Picture:</strong>  The move illustrates a firm Western alliance designed to bolster Ukraine’s defense framework. Co-leadership by Paris and London signals renewed European leadership amid fears of U.S. disengagement. <a href="https://www.reuters.com/world/macron-starmer-will-co-chair-coalition-willing-meeting-ukraine-tuesday-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>NATO Military Chiefs to Convene on Ukraine Security Guarantees:</strong> NATO’s military leaders will meet to discuss potential security guarantees for Ukraine. The session follows Trump’s assurances of U.S. support, with Ukraine expecting formalization of these guarantees within ten days. <br><small class="context-text"><strong>The Bigger Picture:</strong> Formal military consultation highlights NATO’s central role in shaping Kyiv’s defense architecture. This meeting could crystallize alliance responses in a rapidly shifting security landscape. <a href="https://www.reuters.com/world/europe/nato-military-leaders-meet-wednesday-discuss-ukraine-2025-08-19/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">8%</div>
+            <p class="content-text">India’s Finance Ministry has set an ambitious target for the country's economy to grow at an annual rate of 8% over the next decade, aiming to accelerate out of current geopolitical turbulence and meet the goal of becoming a developed economy by 2047.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Math | Quant Cheatsheet</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVwMccHODoj4GmPGbTFPPAiYGLzxT//MhSES/EVErqdP4pgflpc" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827;
+        }
+        .nav-shadow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .content-area h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2.5rem; /* 40px */
+            margin-bottom: 1.5rem; /* 24px */
+            padding-bottom: 0.5rem; /* 8px */
+            border-bottom: 2px solid #4B5563; /* gray-600 */
+        }
+        .content-area h3 {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            margin-top: 2rem; /* 32px */
+            margin-bottom: 1rem; /* 16px */
+            color: #93C5FD; /* A light blue for subheadings */
+        }
+        .content-area p, .content-area li {
+            margin-bottom: 1rem;
+            color: #D1D5DB; /* gray-300 */
+            line-height: 1.75;
+        }
+        .content-area ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .content-area .formula {
+            background-color: #1F2937; /* gray-800 */
+            padding: 1rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            border-left: 4px solid #6366F1; /* indigo-500 */
+            margin-bottom: 1rem;
+            overflow-x: auto; /* For long formulas */
+            font-size: 1.125rem; /* Larger font for formulas */
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+</head>
+<body class="text-white">
+
+    <!-- Header -->
+    <header class="w-full sticky top-0 z-50 glass-effect nav-shadow">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold tracking-wider"><a href="index.html">Y-KNOT</a></div>
+            <nav><a href="quant-hub.html" class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-all duration-300">&larr; Back to Topics</a></nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-8 text-center">Modern Math Cheatsheet</h1>
+
+            <div class="content-area">
+                
+                <!-- Section 1: Permutations & Combinations -->
+                <h2>Permutations & Combinations</h2>
+
+                <h3>1.0 Fundamentals of Counting</h3>
+                <p>This section establishes the logical foundation for all counting problems. A strong grasp of these principles often allows for solving complex problems from scratch, a vital skill for the CAT exam.</p>
+                
+                <h4>1.1 Factorial Notation</h4>
+                <ul>
+                    <li><b>Definition:</b> The factorial of a non-negative integer \(n\), denoted by \(n!\), is the product of all positive integers less than or equal to \(n\).</li>
+                    <div class="formula">$$ n! = n \times (n-1) \times (n-2) \times \dots \times 3 \times 2 \times 1 $$</div>
+                    <li><b>Base Cases:</b></li>
+                    <div class="formula">$$ 0! = 1 $$</div>
+                    <div class="formula">$$ 1! = 1 $$</div>
+                </ul>
+
+                <h4>1.2 The Multiplication Principle</h4>
+                <ul>
+                    <li><b>Principle:</b> If a task A can be performed in \(m\) ways, and for each of these ways, a subsequent task B can be performed in \(n\) ways, then the total number of ways to perform task A followed by task B is \(m \times n\).</li>
+                </ul>
+
+                <h4>1.3 The Addition Principle</h4>
+                <ul>
+                    <li><b>Principle:</b> If a task A can be performed in \(m\) ways and another task B can be performed in \(n\) ways, and the two tasks are <b>mutually exclusive</b> (i.e., they cannot be performed simultaneously), then the number of ways to perform either task A or task B is \(m + n\).</li>
+                </ul>
+
+                <h3>2.0 Permutations (Arrangements)</h3>
+                <p>Permutations deal with arrangements where the order of objects is critical.</p>
+
+                <h4>2.1 Permutation of Distinct Objects (No Repetition)</h4>
+                <ul>
+                    <li><b>Definition:</b> The number of ways to arrange (permute) \(r\) distinct objects chosen from a set of \(n\) distinct objects.</li>
+                    <div class="formula">$$ ^n P_r = \frac{n!}{(n-r)!} $$</div>
+                    <li><b>Arranging all n objects:</b></li>
+                    <div class="formula">$$ ^n P_n = n! $$</div>
+                </ul>
+                
+                <h4>2.2 Permutation of Items That Are Not All Distinct</h4>
+                <ul>
+                    <li><b>Principle:</b> When arranging \(n\) items, if some are identical, the total number of permutations is reduced. We must divide by the factorial of the count of each group of identical items to eliminate overcounting.</li>
+                    <div class="formula">$$ \text{Number of arrangements} = \frac{n!}{p_1! \times p_2! \times \dots \times p_k!} $$</div>
+                </ul>
+
+                <h4>2.3 Permutation with Repetition Allowed</h4>
+                <ul>
+                    <li><b>Principle:</b> If \(r\) items are to be arranged from \(n\) distinct items, and repetition is allowed, each of the \(r\) positions can be filled in \(n\) ways.</li>
+                    <div class="formula">$$ \text{Number of arrangements} = n^r $$</div>
+                </ul>
+
+                <h4>2.4 Conditional Permutations</h4>
+                <ul>
+                    <li><b>Items Always Together (Block Method):</b> To arrange \(n\) items where \(m\) specific items must always be together, treat the \(m\) items as a single "block". Arrange this block and the other \(n-m\) items. Then, arrange the \(m\) items within the block.</li>
+                    <div class="formula">$$ \text{Total Ways} = (n-m+1)! \times m! $$</div>
+                    <li><b>Items Never Together (Subtraction Method):</b></li>
+                    <div class="formula">$$ \text{Total Arrangements} - \text{Arrangements where they are Together} $$</div>
+                </ul>
+
+                <h4>2.5 Circular Permutations</h4>
+                <ul>
+                    <li><b>Arrangement of n distinct items (e.g., people at a table):</b></li>
+                    <div class="formula">$$ \text{Number of ways} = (n-1)! $$</div>
+                    <li><b>Arrangement of n distinct items where clockwise and anti-clockwise are indistinguishable (e.g., necklaces, garlands):</b></li>
+                    <div class="formula">$$ \text{Number of ways} = \frac{(n-1)!}{2} \quad (\text{for } n > 2) $$</div>
+                </ul>
+
+                <h3>3.0 Combinations (Selections)</h3>
+                <p>Combinations deal with selections where the order of objects is irrelevant.</p>
+
+                <h4>3.1 Combination of Distinct Objects</h4>
+                <ul>
+                    <li><b>Definition:</b> The number of ways to select (choose) \(r\) objects from a set of \(n\) distinct objects, where order does not matter.</li>
+                    <div class="formula">$$ ^n C_r = \frac{n!}{r!(n-r)!} $$</div>
+                </ul>
+
+                <h4>3.2 Key Properties of \(^nC_r\)</h4>
+                <ul>
+                    <li><b>Symmetry:</b> \( ^nC_r = ^nC_{n-r} \)</li>
+                    <li><b>Pascal's Identity:</b> \( ^nC_r + ^nC_{r-1} = ^{n+1}C_r \)</li>
+                    <li><b>Boundary Cases:</b> \( ^nC_0 = 1 \) and \( ^nC_n = 1 \)</li>
+                </ul>
+
+                <h4>3.3 Conditional Combinations</h4>
+                <ul>
+                    <li><b>k particular items are always included:</b> Choose the remaining \(r-k\) items from the remaining \(n-k\) items. Ways = \( ^{n-k}C_{r-k} \)</li>
+                    <li><b>k particular items are never included:</b> Choose all \(r\) items from the remaining \(n-k\) items. Ways = \( ^{n-k}C_r \)</li>
+                </ul>
+
+                <h4>3.4 Total Selections</h4>
+                <ul>
+                    <li><b>From Distinct Items:</b> The total number of ways to select zero or more items from a set of \(n\) distinct items is \(2^n\).</li>
+                    <li><b>Selecting at least one item:</b> \( 2^n - 1 \)</li>
+                    <li><b>From Items Not All Distinct:</b> If there are \(p\) items of one kind, \(q\) of a second kind, and \(r\) of a third kind, the total number of ways to select one or more items is:</li>
+                    <div class="formula">$$ \text{Ways} = (p+1)(q+1)(r+1) - 1 $$</div>
+                </ul>
+
+                <h3>4.0 Derangements</h3>
+                <ul>
+                    <li><b>Definition:</b> A derangement is a permutation of objects such that no object occupies its original position.</li>
+                    <li><b>Full Derangement (\(D_n\)):</b> The number of ways to derange \(n\) items.</li>
+                    <div class="formula">$$ D_n = n! \left[ \frac{1}{0!} - \frac{1}{1!} + \frac{1}{2!} - \dots + \frac{(-1)^n}{n!} \right] $$</div>
+                    <li><b>Partial Derangement:</b> The number of ways that exactly \(k\) items are in their correct positions.</li>
+                    <div class="formula">$$ \text{Total Ways} = ^nC_k \times D_{n-k} $$</div>
+                </ul>
+
+                <!-- Section 2: Probability -->
+                <h2>Probability</h2>
+                <h3>5.0 Fundamentals of Probability</h3>
+                <div class="formula">$$ P(E) = \frac{\text{Number of Favorable Outcomes}}{\text{Total Number of Possible Outcomes}} $$</div>
+                <ul>
+                    <li><b>Probability Range:</b> For any event E, \( 0 \le P(E) \le 1 \).</li>
+                    <li><b>Complementary Events:</b> The probability that event E does not occur is \(P(E')\).</li>
+                    <div class="formula">$$ P(E') = 1 - P(E) $$</div>
+                    <li><b>Addition Rule (Union of Events):</b> For any two events A, B:</li>
+                    <div class="formula">$$ P(A \cup B) = P(A) + P(B) - P(A \cap B) $$</div>
+                    <li><b>Multiplication Rule (Intersection of Events):</b> For independent events A, B:</li>
+                    <div class="formula">$$ P(A \cap B) = P(A) \times P(B) $$</div>
+                </ul>
+
+                <h3>6.0 Conditional Probability & Bayes' Theorem</h3>
+                <ul>
+                    <li><b>Conditional Probability:</b> The probability of event A occurring, given that event B has already occurred.</li>
+                    <div class="formula">$$ P(A|B) = \frac{P(A \cap B)}{P(B)}, \text{ where } P(B) \neq 0 $$</div>
+                    <li><b>Bayes' Theorem:</b> Used to "reverse" conditionality.</li>
+                    <div class="formula">$$ P(B|A) = \frac{P(A|B) \times P(A)}{P(B)} $$</div>
+                    <li><b>Binomial Distribution (Bernoulli Trials):</b> Probability of exactly \(r\) successes in \(n\) trials.</li>
+                    <div class="formula">$$ P(X=r) = ^nC_r \times p^r \times (1-p)^{n-r} $$</div>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- This script will run after the page is loaded and render the math -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "\\[", right: "\\]", display: true},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\(", right: "\\)", display: false}
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>

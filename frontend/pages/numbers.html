@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Systems | Quant Cheatsheet</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVwMccHODoj4GmPGbTFPPAiYGLzxT//MhSES/EVErqdP4pgflpc" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #111827;
+        }
+        .nav-shadow {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .content-area h2 {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 700;
+            margin-top: 2.5rem; /* 40px */
+            margin-bottom: 1.5rem; /* 24px */
+            padding-bottom: 0.5rem; /* 8px */
+            border-bottom: 2px solid #4B5563; /* gray-600 */
+        }
+        .content-area h3 {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            margin-top: 2rem; /* 32px */
+            margin-bottom: 1rem; /* 16px */
+            color: #93C5FD; /* A light blue for subheadings */
+        }
+        .content-area p, .content-area li {
+            margin-bottom: 1rem;
+            color: #D1D5DB; /* gray-300 */
+            line-height: 1.75;
+        }
+        .content-area ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .content-area .formula {
+            background-color: #1F2937; /* gray-800 */
+            padding: 1rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            border-left: 4px solid #6366F1; /* indigo-500 */
+            margin-bottom: 1rem;
+            overflow-x: auto; /* For long formulas */
+            font-size: 1.125rem; /* Larger font for formulas */
+        }
+        /* Custom table styles */
+        .content-area table {
+            width: 100%;
+            margin-bottom: 1rem;
+            border-collapse: collapse;
+        }
+        .content-area th, .content-area td {
+            border: 1px solid #4B5563;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .content-area th {
+            background-color: #1F2937;
+        }
+    </style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+</head>
+<body class="text-white">
+
+    <!-- Header -->
+    <header class="w-full sticky top-0 z-50 glass-effect nav-shadow">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-bold tracking-wider"><a href="index.html">Y-KNOT</a></div>
+            <nav><a href="quant-hub.html" class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-all duration-300">&larr; Back to Topics</a></nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-8 text-center">Number Systems Cheatsheet</h1>
+
+            <div class="content-area">
+                
+                <h2>1. Classification of the Number System</h2>
+                <ul>
+                    <li><b>Real Numbers (\(\mathbb{R}\)):</b> All numbers that can be represented on the number line.</li>
+                    <li><b>Rational Numbers (\(\mathbb{Q}\)):</b> Any number that can be expressed in the form \(\frac{p}{q}\), where \(p\) and \(q\) are integers and \(q \neq 0\).</li>
+                    <li><b>Irrational Numbers:</b> Real numbers that cannot be expressed as \(\frac{p}{q}\). Their decimal representation is non-terminating and non-recurring (e.g., \(\sqrt{2}, \pi, e\)).</li>
+                    <li><b>Integers (\(\mathbb{Z}\)):</b> Numbers with no fractional or decimal part. Includes positive numbers, negative numbers, and zero: \(\{\dots, -2, -1, 0, 1, 2, \dots\}\).</li>
+                    <li><b>Whole Numbers (\(\mathbb{W}\)):</b> Non-negative integers: \(\{0, 1, 2, 3, \dots\}\).</li>
+                    <li><b>Natural Numbers (\(\mathbb{N}\)):</b> Positive integers, also known as counting numbers: \(\{1, 2, 3, 4, \dots\}\).</li>
+                    <li><b>Prime Numbers:</b> Natural numbers greater than 1 that have exactly two distinct positive factors: 1 and the number itself.</li>
+                    <li><b>Composite Numbers:</b> Natural numbers greater than 1 that are not prime.</li>
+                    <li><b>Co-prime Numbers:</b> Two integers \(a\) and \(b\) are co-prime if their Highest Common Factor (HCF) is 1.</li>
+                </ul>
+
+                <h2>2. Divisibility Rules</h2>
+                <ul>
+                    <li><b>By 2:</b> The last digit is even (0, 2, 4, 6, 8).</li>
+                    <li><b>By 3:</b> The sum of the digits is divisible by 3.</li>
+                    <li><b>By 4:</b> The number formed by the last two digits is divisible by 4.</li>
+                    <li><b>By 5:</b> The last digit is 0 or 5.</li>
+                    <li><b>By 6:</b> The number is divisible by both 2 and 3.</li>
+                    <li><b>By 8:</b> The number formed by the last three digits is divisible by 8.</li>
+                    <li><b>By 9:</b> The sum of the digits is divisible by 9.</li>
+                    <li><b>By 11:</b> The difference between the sum of digits at odd places and the sum of digits at even places is 0 or a multiple of 11.</li>
+                    <li><b>Combined Rule for 7, 11, 13:</b> A number is divisible by 7, 11, or 13 if the alternating sum of blocks of three digits (from right to left) is divisible by 7, 11, or 13 respectively. This works because \(7 \times 11 \times 13 = 1001\).</li>
+                </ul>
+
+                <h2>3. Analysis of Factors (Divisors)</h2>
+                <p>Let the prime factorization of a number \(N\) be \(N = p_1^{a_1} \cdot p_2^{a_2} \cdot p_3^{a_3} \dots\)</p>
+                <div class="formula">Total Number of Factors, \(d(N) = (a_1+1)(a_2+1)(a_3+1)\dots\)</div>
+                <div class="formula">Sum of All Factors, \(\sigma(N) = \left(\frac{p_1^{a_1+1}-1}{p_1-1}\right) \left(\frac{p_2^{a_2+1}-1}{p_2-1}\right) \dots\)</div>
+                <div class="formula">Product of All Factors, \(P(N) = N^{d(N)/2}\)</div>
+                <h3>Number of Odd and Even Factors</h3>
+                <p>Let \(N = 2^p \cdot q_1^{b_1} \cdot q_2^{b_2} \dots\) where \(q_i\) are odd primes.</p>
+                <ul>
+                    <li><b>Number of Odd Factors:</b> Ignore the power of 2. \((b_1+1)(b_2+1)\dots\)</li>
+                    <li><b>Number of Even Factors:</b> The power of 2 must be at least 1. \(p \cdot (b_1+1)(b_2+1)\dots\)</li>
+                </ul>
+
+                <h2>4. HCF and LCM</h2>
+                <div class="formula">\( \text{HCF}(A, B) \times \text{LCM}(A, B) = A \times B \)</div>
+                <h3>HCF and LCM of Fractions</h3>
+                <div class="formula">\( \text{HCF}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{HCF}(a, c)}{\text{LCM}(b, d)} \)</div>
+                <div class="formula">\( \text{LCM}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{LCM}(a, c)}{\text{HCF}(b, d)} \)</div>
+
+                <h2>5. Factorials</h2>
+                <h3>Legendre's Formula (Highest power of a prime \(p\) in \(n!\))</h3>
+                <div class="formula">$$ E_p(n!) = \sum_{i=1}^{\infty} \left\lfloor \frac{n}{p^i} \right\rfloor = \left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \dots $$</div>
+                <h3>Number of Trailing Zeros in \(n!\)</h3>
+                <p>This is determined by the highest power of 5 in \(n!\).</p>
+                <div class="formula">$$ \text{Number of Zeros} = E_5(n!) = \sum_{i=1}^{\infty} \left\lfloor \frac{n}{5^i} \right\rfloor $$</div>
+                
+                <h2>6. Cyclicity and Unit Digits</h2>
+                <p>Finding the last digit of a number in the form \(a^n\) relies on the repeating patterns of the unit digits of powers.</p>
+                <h3>Cyclicity Table</h3>
+                <table>
+                    <thead>
+                        <tr><th>Unit Digit of Base</th><th>Cyclicity Pattern</th><th>Cyclicity Length</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0</td><td>0</td><td>1</td></tr>
+                        <tr><td>1</td><td>1</td><td>1</td></tr>
+                        <tr><td>2</td><td>2, 4, 8, 6</td><td>4</td></tr>
+                        <tr><td>3</td><td>3, 9, 7, 1</td><td>4</td></tr>
+                        <tr><td>4</td><td>4, 6</td><td>2</td></tr>
+                        <tr><td>5</td><td>5</td><td>1</td></tr>
+                        <tr><td>6</td><td>6</td><td>1</td></tr>
+                        <tr><td>7</td><td>7, 9, 3, 1</td><td>4</td></tr>
+                        <tr><td>8</td><td>8, 4, 2, 6</td><td>4</td></tr>
+                        <tr><td>9</td><td>9, 1</td><td>2</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>7. Base Systems</h2>
+                <h3>Conversion Formulas</h3>
+                <ul>
+                    <li><b>Any Base \(b\) to Decimal (Base 10):</b> A number \((d_k d_{k-1} \dots d_1 d_0)_b\) is converted to decimal as:</li>
+                    <div class="formula">$$ N_{10} = d_k \cdot b^k + d_{k-1} \cdot b^{k-1} + \dots + d_1 \cdot b^1 + d_0 \cdot b^0 $$</div>
+                    <li><b>Decimal (Base 10) to Any Base \(b\):</b>
+                        <ol class="list-decimal ml-5">
+                            <li>Continuously divide the decimal number by the new base \(b\).</li>
+                            <li>Record the sequence of remainders from each division.</li>
+                            <li>The sequence of remainders, read from bottom to top (last remainder to first), forms the number in base \(b\).</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <h2>8. Remainder Theorems</h2>
+                <h3>Core Remainder Principles</h3>
+                <p>Let \(Rem(N/D)\) denote the remainder when \(N\) is divided by \(D\).</p>
+                <ul>
+                    <li><b>Remainder of Sum/Difference:</b> \(Rem((A \pm B)/D)\) is the same as the remainder of \((Rem(A/D) \pm Rem(B/D))/D\).</li>
+                    <li><b>Remainder of Product:</b> \(Rem((A \times B)/D)\) is the same as the remainder of \((Rem(A/D) \times Rem(B/D))/D\).</li>
+                    <li><b>Negative Remainder:</b> If \(Rem(N/D) = r\), the corresponding negative remainder is \(r-D\).</li>
+                </ul>
+                <h3>Advanced Remainder Theorems for CAT</h3>
+                <p>These theorems are essential for efficiently solving problems involving large exponents.</p>
+                <h4>Euler's Totient Theorem</h4>
+                <p>If \(a\) and \(n\) are co-prime positive integers (i.e., HCF(\(a, n\)) = 1), then:</p>
+                <div class="formula">$$ a^{\phi(n)} \equiv 1 \pmod{n} $$</div>
+                <p>This means that when \(a^{\phi(n)}\) is divided by \(n\), the remainder is 1. \(\phi(n)\) is Euler's totient function, which counts the number of positive integers up to a given integer \(n\) that are relatively prime to \(n\).</p>
+                
+                <h3>Application-Based Formulas</h3>
+                <ul>
+                    <li><b>Smallest number divisible by x, y, z:</b> \( \text{LCM}(x, y, z) \)</li>
+                    <li><b>Smallest number that when divided by x, y, z leaves remainder R in each case:</b> \( \text{LCM}(x, y, z) + R \)</li>
+                    <li><b>Greatest number that divides a, b, c leaving remainder R in each case:</b> \( \text{HCF}(a-R, b-R, c-R) \)</li>
+                    <li><b>Greatest number that divides a, b, c leaving remainders \(R_1, R_2, R_3\) respectively:</b> \( \text{HCF}(a-R_1, b-R_2, c-R_3) \)</li>
+                    <li><b>Smallest number that when divided by x, y, z leaves remainders a, b, c respectively, where \((x-a) = (y-b) = (z-c) = K\):</b> \( \text{LCM}(x, y, z) - K \)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- This script will run after the page is loaded and render the math -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "\\[", right: "\\]", display: true},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\(", right: "\\)", display: false}
+                ]
+            });
+        });
+    </script>
+
+</body>
+</html>

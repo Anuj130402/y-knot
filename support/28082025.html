@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.1em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7.5em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Thursday, August 28, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">Nvidia Earnings to Set the Tone for AI Hype or Reset</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">$4 trillion</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">U.S. equity futures were virtually flat this morning as investors collectively held their breath ahead of Nvidia’s second-quarter earnings release, expected after the market closes today. Nvidia has become the defacto market bellwether, its performance underpins the speculative frenzy around AI. With a valuation hovering near $4 trillion and accounting for 8% of the S&P 500, Nvidia’s results could trigger massive market swings. Options traders are pricing in a potential $260 billion swing in its market value, an unusual scale for a single earnings event.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">$40 billion</div>
+                        <div><strong>Market Valuation at Stake:</strong> With a market cap nearing $4 trillion, small percentage fluctuations in Nvidia’s stock price are amplified across equity indexes. A 1% movement in Nvidia is equivalent to a $40 billion swing, a reflection of its colossal weight in U.S. markets.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">13%</div>
+                        <div><strong>China Exposure Under the Microscope:</strong> Investors will watch NVIDIA's commentary on Chinese demand closely. About 13% of Nvidia’s revenue comes from China. With ongoing trade tensions and new revenue-sharing agreements with the U.S. government under scrutiny, any hesitation here could weigh heavily on growth projections. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">10%</div>
+                        <div><strong>Regulatory and Geopolitical Risk Intensification:</strong> Nvidia’s dominance has already drawn heightened scrutiny. In July 2025, the U.S. government took a 10% equity stake in Intel under the CHIPS Act, signaling Washington’s intent to directly influence semiconductor strategy. With Nvidia’s market cap near $4 trillion, its supply concentration and pricing power could invite similar government interventions or antitrust reviews. <a href="https://www.reuters.com/business/wall-st-futures-flat-countdown-nvidia-results-2025-08-27/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value decrease">24,712.05📉 (-1.02%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase"> 45,565.23📈 (+0.32%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,590.14📈 (+0.21%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value decrease">9,255.50📉 (-0.11%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">42,520.27📈 (+0.30%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Grasim's market capitalisation near Rs 2 lakh crore:</strong> <span class="data-highlight">Grasim Industries</span>, flagship of Aditya Birla Group, is close to a <span class="data-highlight">₹2 lakh crore</span> market cap, Chairman Kumar Mangalam Birla told shareholders at its 78th AGM. The company invested ₹67,000 crore over FY20-25 in growth, sustainability, and digital ventures. With record revenue of ₹1.5 lakh crore, Grasim expanded into paints and B2B e-commerce, positioning strongly in India’s building materials sector. <br><small class="context-text"><strong>The Bigger Picture:</strong> Out of this, Rs 51,000 crore was directed towards growth for its core sectors, strategic adjacencies, digital innovation, and sustainability-linked projects, reinforcing our leadership and building resilience for the future, he said. </small><a href="https://economictimes.indiatimes.com/news/company/corporate-trends/grasims-market-capitalisation-near-rs-2-lakh-crore-kumar-mangalam-birla/articleshow/123524460.cms" class="read-more-link">Read More</a></li>
+                <li><strong>PM Launches ‘Mission Manufacturing’ to Boost Domestic Industry:</strong> In response to tariff challenges, Prime Minister Modi launched <span class="data-highlight">‘Mission Manufacturing’</span>, a government initiative focused on enhancing domestic manufacturing capabilities and supply chain resilience.<br><small class="context-text"><strong>The Bigger Picture:</strong> This initiative aims to reduce import dependence, spur job creation, strengthen supply chains, and position India as a competitive manufacturing hub, counterbalancing external trade headwinds.</small><a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://timesofindia.indiatimes.com/business/india-business/exploration-missions-to-be-conducted-pm-modi-addresses-rare-earths-shortages-in-india-pushes-for-self-reliance/articleshow/123520980.cms&ved=2ahUKEwjnu8XN9KuPAxUpRmwGHddLOhAQxfQBKAB6BAgIEAE&usg=AOvVaw3SolnVgnJ47oTH3vXGbXom" class="read-more-link">Read More</a></li>
+                <li><strong>Apple to Open Fourth Indian Store in Pune:</strong> <span class="data-highlight">Apple</span> continues its India <span class="data-highlight">retail expansion</span> by opening its fourth physical store in <span class="data-highlight">Pune</span>, strengthening its direct consumer presence amid growing demand for premium gadgets in India.<br><small class="context-text"><strong>The Bigger Picture:</strong> Expanding retail presence signals growing demand for premium consumer electronics in India, boosts brand recognition, and contributes to localized retail employment and ecosystem growth. </small><a href="https://timesofindia.indiatimes.com/business/india-business/apples-fourth-india-store-to-open-in-pune/articleshow/123538351.cms" class="read-more-link">Read More</a></li>
+                <li><strong>Maruti Suzuki e-Vitara is a significant Make-In-India milestone:</strong> The <span class="data-highlight">e-Vitara</span> is <span class="data-highlight">Maruti Suzuki’s</span> first fully electric vehicle (EV) for the Indian market, set to launch officially on September 3, 2025. The vehicle is designed for both domestic and export markets, with the first production batch rolling out at the Hansalpur facility in Gujarat and plans to export to over 100 countries including the UK, Germany, France, and Japan.<br><small class="context-text"><strong>The Bigger Picture:</strong> The e-Vitara positions Maruti Suzuki as a serious player in India’s EV market, a segment expected to grow rapidly due to government incentives and rising consumer demand for cleaner vehicles. With production aimed for over 100 global markets, e-Vitara could become one of India’s largest electric vehicle exports, boosting India’s automotive export revenues. </small><a href="https://www.hindustantimes.com/business/why-the-maruti-suzuki-e-vitara-is-a-significant-make-in-india-milestone-101756270699330.html" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple Expands Global Music Radio Distribution:</strong> Apple’s partnership with TuneIn means its six human-curated radio stations (like Apple Music 1) are now available on a network of 75 million monthly TuneIn listeners worldwide, reaching beyond the Apple app ecosystem for the first time.<br><small class="context-text"><strong>The Bigger Picture:</strong> This expansion aims to drive Apple Music subscriptions, diversify revenue, and reinforce Apple’s brand as a key player in music and content. Deeper penetration in cars and homes may also strengthen Apple’s advertising platform and help recover its declining streaming share. <a href="https://www.reuters.com/business/apple-teams-up-with-tunein-boost-radio-features-amid-streaming-competition-2025-08-27/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Blackstone Invests $5 Billion in Spanish Data Centers:</strong> U.S. asset manager Blackstone is looking to expand its planned project to build data centres in Spain's Aragon, with an additional investment of 4.3 billion euros ($5.03 billion) in the region striving to become a major cloud computing hub. <br><small class="context-text"><strong>The Bigger Picture:</strong> Large-scale investment underlines demand for European cloud infrastructure and will drive digital transformation, attracting hyperscale customers and boosting local tech sectors. <a href="https://finance.yahoo.com/news/blackstone-plans-5-billion-expansion-115552347.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>China Seeks to Triple AI Chip Output, Reduce Nvidia Dependency:</strong> China’s chipmakers are working to triple the country’s artificial intelligence chip output in 2026 as part of efforts to reduce reliance on Nvidia, according to a Financial Times report on Wednesday. <br><small class="context-text"><strong>The Bigger Picture:</strong> This has geopolitical and business effects, possibly reducing Nvidia’s market hold, accelerating China’s semiconductor self-reliance, and altering global supply chains for advanced AI applications. <a href="https://www.investing.com/news/stock-market-news/chinas-chipmakers-aim-to-triple-ai-chip-output-in-2026--report-93CH-4212538" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>ByteDance Hits $330 Billion Valuation:</strong> ByteDance, TikTok’s parent, announced an employee share buyback at $200.41 per share, reflecting a company valuation above $330 billion, up 5.5% from its last round six months prior. ByteDance’s Q2 revenue surged 25% to around $48 billion, making it the world’s largest social media firm by sales, surpassing Meta, and reaffirming rapid growth even as political pressure mounts to divest its U.S. operations. <br><small class="context-text"><strong>The Bigger Picture:</strong> ByteDance’s valuation confirms robust demand for its products, strong advertising growth, and resilience despite regulatory scrutiny. With rising global competition, ByteDance can invest in new markets and innovation, but faces mounting pressures to restructure and possibly divest some assets depending on U.S.-China relations. <a href="https://americanbazaaronline.com/2025/08/27/bytedance-eyes-330-billion-valuation-amid-uncertainty-over-tiktok-in-us-466771/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Anthropic Blocks Hackers Misusing Claude AI:</strong> Anthropic’s findings, published in a report, underscore growing concerns that AI tools are increasingly being exploited for cybercrime. Anthropic’s report describes how its internal systems stopped the attacks and that it is sharing the case studies to help others understand the risks. The researchers discovered attempts to use Claude to draft targeted phishing emails, write or modify malicious code, and bypass security measures by repeatedly posing questions.<br><small class="context-text"><strong>The Bigger Picture:</strong>  Demonstrates the importance of ethical AI guardrails and cybersecurity in AI deployment; enhances user and enterprise trust, fostering further acceptance of AI tools. <a href="https://www.techzine.eu/news/security/134145/anthropic-blocks-misuse-of-claude-for-cybercrime/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Amazon Integrates Corporate Pay/Benefits Across Whole Foods:</strong> Amazon is aligning pay and benefits for U.S. Whole Foods corporate employees with Amazon’s broader corporate package. This includes perks like 10% discounts on Amazon purchases, access to exclusive online deals, and Amazon stock in place of annual bonuses. While some longstanding Whole Foods perks (like in-store discounts and flexible remote work) will eventually be phased out for corporate staff, operational systems will also be integrated. <br><small class="context-text"><strong>The Bigger Picture:</strong> Standardizing benefits and compensation fosters workforce mobility, enhances collaboration across grocery and e-commerce segments, and helps Amazon unify its brand experience. <a href="https://tech.yahoo.com/business/articles/amazon-extend-corporate-pay-structure-141958108.html" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Accenture Acquires SI&C in Japan:</strong> Accenture agreed to acquire Tokyo-based SI&C Co., aiming to boost its enterprise-wide, data-driven transformation capabilities for Japanese clients.<br><small class="context-text"><strong>The Bigger Picture:</strong> This expands Accenture's footprint in Asia and enhances its competitive edge in advanced digital technologies, helping Japanese companies transform digitally and accelerating regional growth. <a href="https://newsroom.accenture.com/news/2025/accenture-to-acquire-si-c-to-strengthen-enterprise-wide-data-driven-transformation-capabilities-in-japan" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong> Accenture Acquires NeuraFlash for AI and Salesforce Consulting:</strong> Accenture (NYSE: ACN) has agreed to acquire NeuraFlash, a leading Salesforce and gen AI consulting company that specializes in agentic solutions for sales, service, and field service operations. The acquisition will further strengthen Accenture's Salesforce gen AI and managed services capabilities and also extend its footprint to mid-market industries globally. <br><small class="context-text"><strong>The Bigger Picture:</strong> This move accelerates Accenture’s capabilities in enterprise AI and automation, strengthening its role as a global leader in digital transformation services for multinational clients.<a href="https://newsroom.accenture.com/news/2025/accenture-to-acquire-neuraflash-to-further-enhance-its-salesforce-and-ai-capabilities" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> European banks hit by rogue PayPal payments worth 'billions':</strong> European banks have seen widespread unauthorised direct debits from PayPal accounts, the German Savings Banks Association (DSGV) says.
+The German newspaper Sueddeutsche Zeitung (SZ) says payments worth in the region of 10 billion euros (£8.6bn) have had to be blocked, after PayPal's fraud-checking system failed. <br><small class="context-text"><strong>The Bigger Picture:</strong> The DSGV confirmed to the BBC there had been "incidents involving unauthorized direct debits initiated by PayPal against various credit institutions". <a href="https://www.bbc.com/news/articles/cj6y42jggdyo" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Capgemini Signs Multi-Year IT Services Deal with Aptiv:</strong> Capgemini announced a new multi-year agreement with automotive tech leader Aptiv to deliver end-to-end IT services and digital transformation support. <br><small class="context-text"><strong>The Bigger Picture:</strong> This partnership bolsters Capgemini's automotive sector presence, accelerates Aptiv’s development of next-gen mobility solutions, and demonstrates the growing importance of tech consulting in vehicle platforms. <a href="https://www.capgemini.com/news/press-releases/capgemini-selected-to-deliver-end-to-end-it-services-for-aptiv/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>U.S. Implements 50% Tariffs on Indian Goods:</strong> The United States has officially imposed a sweeping 50% tariff on a wide range of Indian goods, marking a significant escalation in trade tensions between the two democracies. The move, announced earlier by the Trump administration, is a direct response to India's continued procurement of Russian crude oil and what Washington perceives as unfair trade practices.<br><small class="context-text"><strong>The Bigger Picture:</strong> This is the most significant trade dispute between the U.S. and India in recent history and is likely to have a substantial impact on the Indian economy. It could trigger retaliatory measures from New Delhi, leading to a tit-for-tat trade war that would disrupt global supply chains and increase consumer prices in both nations. <a href="https://www.thehindu.com/news/international/us-draft-notice-to-implement-50-tariffs-on-india-from-august-27-donald-trump/article69977797.ece" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>International Pressure Mounts on Israel After Gaza Hospital Attack: </strong>The international community is continuing to exert pressure on Israel following the attack on a Gaza hospital earlier this week. Several European countries have called for an independent investigation into the incident, and there are growing calls for sanctions to be imposed on Israel. <br><small class="context-text"><strong>The Bigger Picture:</strong> The attack on the Gaza hospital has become a major diplomatic crisis for Israel. The mounting international pressure could lead to its further isolation on the world stage and could have a significant impact on its security and economic interests. <a href="https://www.aljazeera.com/news/2025/8/27/hamas-challenges-israeli-account-of-gaza-hospital-attack-that-killed-21" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Iran Vows "Reciprocal Action" After Australia Severs Diplomatic Ties:</strong> Iran has responded angrily to Australia's decision to cut diplomatic ties, vowing to take "reciprocal action." The Iranian Foreign Ministry has accused Australia of being a "puppet" of the United States and has warned of "serious consequences" for Australian interests in the region. <br><small class="context-text"><strong>The Bigger Picture:</strong> Iran's response raises the prospect of a direct confrontation with Australia, which could take the form of cyberattacks, support for proxy groups, or even direct military action. This would have a destabilizing effect on the Middle East and could draw other countries into the conflict. <a href="https://www.presstv.ir/Detail/2025/08/27/753837/Iran-foreign-ministry-condemns-Australia-decision-expel-ambassador-sever-ties-unjustified-reject-allegations" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Venezuela Deploys Military in Response to US Naval Presence:</strong> Tensions between the United States and Venezuela have escalated, with Caracas deploying naval and air assets to its Caribbean coast in response to the presence of a US naval squadron in international waters nearby.<br><small class="context-text"><strong>The Bigger Picture:</strong> This military posturing heightens the risk of a miscalculation or an unintended clash between the two nations. The situation underscores the ongoing political and ideological standoff between the US and the Venezuelan government.
+ <a href="https://www.aljazeera.com/news/2025/8/27/venezuela-deploys-warships-drones-to-coast-as-us-naval-squadron-nears#:~:text=In%20a%20video%20on%20social,as%20naval%20patrols%20along%20the" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong> Flurry of High-Level Diplomatic Meetings Across Europe and Asia:</strong> A series of key diplomatic engagements are taking place today. Notably, Turkish and Syrian ministers are meeting for bilateral talks. Japan's Foreign Minister is visiting Kazakhstan and Uzbekistan to bolster ties. Meanwhile, leaders from France, Germany, and Poland are in Moldova to discuss regional security, and the President of Ghana is on a state visit to Singapore. <br><small class="context-text"><strong>The Bigger Picture:</strong> This intense diplomatic activity highlights the shifting alliances and priorities in a multipolar world. The Turkey-Syria meeting could signal a potential thaw in their strained relationship. Japan's outreach in Central Asia is a clear move to counter Chinese and Russian influence in the region. <a href="https://www.mofa.go.jp/erp/ca_c/uz/pageite_000001_01233.html" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">$6.46 billion</div>
+            <p class="content-text">The digital marketing industry in India expanded from US$ 2.39 billion in FY20 to US$ 6.46 billion in FY24, showing a compound annual growth rate (CAGR) of about 28.5%. </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 5em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.1em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 7.5em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Thursday, September 4, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">India Approves Landmark GST Overhaul to Boost Consumption</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">175 Products</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">In a sweeping reform, India’s GST Council has approved major tax changes, cutting levies on 175 consumer products and simplifying the overall structure. Rates on everyday essentials like toiletries, shampoos, and TVs will be slashed from as high as 28% to 18% or even 5%, while health and life insurance have been made fully GST-exempt. At the same time, luxury items such as carbonated drinks and premium vehicles will now face a 40% tax slab. These changes, effective 22 September 2025, are designed to lift consumer demand, reduce compliance complexities, and provide fiscal stimulus at a time of slowing exports and rising tariff headwinds.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">18%</div>
+                        <div><strong>Auto Sector Relief Through Hybrid Vehicle Push:</strong> Small hybrid cars will now attract 18% GST instead of 28%. For a ₹12 lakh hybrid car, this translates into a price cut of nearly ₹1.2 lakh, significantly narrowing the gap with petrol models. Given hybrids account for only 2.3% of India’s car sales (FY25), the reform could potentially double market share by FY27.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">₹5.3 lakh crore</div>
+                        <div><strong>Boost to FMCG & Consumer Demand:</strong> India’s FMCG market, valued at ₹5.3 lakh crore (FY24), has seen rural demand grow only 3–4% YoY versus 8–10% in urban markets. A tax reduction from 18% to 5% on essentials like shampoo and toothpaste could lower prices by 10–13%, directly improving affordability and spurring volume growth, especially in price-sensitive rural segments.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$71 billion</div>
+                        <div><strong>Consumer Electronics Uptick:</strong> India’s electronics market, worth $71 billion in 2024, has been growing at ~9% CAGR. A 10 pp GST cut on TVs (e.g., reducing a ₹30,000 smart TV to ₹27,000) could unlock 15–20% festive sales growth, with major beneficiaries including LG, Samsung, and local players like Dixon Technologies. <a href="https://www.ndtv.com/business-news/gst-rates-revised-what-got-cheaper-9211814" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,715.05📈 (+0.55%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease"> 45,271.23📉 (-0.05%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,497.73📈 (+1.02%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,177.99📈 (+0.67%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">41,938.89📉 (-0.88%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>ITC clears ₹20,000-crore capex to scale FMCG, agri and paper:</strong> <span class="data-highlight">ITC</span> will invest about <span class="data-highlight">₹20,000 crore</span> over the medium term to expand manufacturing capacity across categories, deepen agriculture linkages, and scale paperboards/packaging, with Chairman Sanjiv Puri also voicing optimism about GST simplification that could boost demand and ease compliance. <br><small class="context-text"><strong>The Bigger Picture:</strong> A capex cycle of this size can shift ITC’s earnings mix further toward non-tobacco, creating operating leverage in foods, personal care, and packaging while knitting tighter farm-to-factory supply chains that help margin resilience. </small><a href="https://www.cnbctv18.com/market/itc-share-price-rs-20000-crore-fresh-capex-fmcg-agriculture-paper-biz-expansions-gst-reform-demand-boost-sanjiv-puri-19664175.htm" class="read-more-link">Read More</a></li>
+                <li><strong>Swiggy raises platform fee to ₹15:</strong> <span class="data-highlight">Swiggy</span> increased its platform fee to <span class="data-highlight">₹15</span> per order, up from ₹12, after briefly testing ₹14 around Independence Day; Moneycontrol estimates ~2 million daily orders translate the change into ~₹3 crore in daily fee revenue versus ~₹2.4 crore earlier, implying an extra ~<span class="data-highlight">₹54 crore</span> per quarter if sustained.<br><small class="context-text"><strong>The Bigger Picture:</strong> Tiny fee moves at hyperscale meaningfully alter unit economics, giving Swiggy more room to absorb delivery-cost volatility, fund promos selectively, and defend contribution margins without overt menu price inflation. </small><a href="https://www.moneycontrol.com/news/business/startup/swiggy-hikes-platform-fee-for-third-time-in-three-weeks-taking-it-to-rs-15-13516932.html" class="read-more-link">Read More</a></li>
+                <li><strong>Nykaa launches Korean haircare heavyweights Mise-En-Scène and RYO in India:</strong> <span class="data-highlight">Nykaa</span> expanded its <span class="data-highlight">K-beauty</span> play by bringing Amorepacific’s haircare brands Mise-En-Scène and RYO to India, available online and in select stores, deepening a partnership that already spans skincare and beauty.<br><small class="context-text"><strong>The Bigger Picture:</strong> By adding proven, mid-premium Korean haircare labels, Nykaa both widens category authority and improves basket economics in haircare, a high-repeat, regimen-driven space. </small><a href="https://www.cnbctv18.com/business/nykaa-brings-korean-haircare-brands-mise-en-scene-and-ryo-to-india-19663708.htm" class="read-more-link">Read More</a></li>
+                <li><strong>Jio celebrates 9 years and 500 mn users with unlimited-data giveaways and recharge rewards:</strong> <span class="data-highlight">Reliance Jio</span> has achieved a historic milestone by surpassing <span class="data-highlight">500 million users</span> just days before celebrating its 9th anniversary on September 5, 2025. The telecommunications giant announced this achievement on Wednesday, positioning itself as the world's largest mobile data network with a subscriber base exceeding the combined population of the United States, United Kingdom, and France.<br><small class="context-text"><strong>The Bigger Picture:</strong> Jio's achievement of 500 million users reinforces its position as a transformative force in India's digital landscape. According to recent industry data, Jio holds approximately 43% market share of India's mobile subscribers, while consuming 40.9 exabytes of data traffic in the first quarter of 2024, surpassing China Mobile's 38 exabytes. </small><a href="https://www.business-standard.com/companies/news/jio-offers-unlimited-free-data-as-it-marks-9th-year-and-500-mn-users-125090301367_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>Maruti Suzuki unveils ‘Victoris’:</strong> <span class="data-highlight">Maruti Suzuki</span> took the wraps off a new SUV, <span class="data-highlight">‘Victoris’</span>, signalling a stronger bid in the premium and mid-size crossover arena as it looks to stretch the successful SUV mix that’s underpinned its recent market-share gains.<br><small class="context-text"><strong>The Bigger Picture:</strong> A fresh SUV nameplate gives Maruti additional laddering between mainstream and premium, helping retain upgrade-minded Nexa buyers without losing them to Korean or Japanese rivals. </small><a href="https://www.republicworld.com/business/maruti-suzuki-bets-big-on-suvs-with-new-launch-victoris-eyes-premium-segment-expansion" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Google Keeps Chrome after Antitrust Ruling:</strong> U.S. stock futures turned positive with Alphabet (Google) surging after a federal court ruled it could retain its Chrome browser and existing distributor agreements. This judgment helped tech markets stabilize as investors breathed a sigh of relief.<br><small class="context-text"><strong>The Bigger Picture:</strong> The ruling reinforces Alphabet’s entrenched dominance in browsers and search, reducing immediate concerns about forced divestiture. By alleviating antitrust fears, it also boosts sentiment across the broader tech sector, lowering the regulatory overhang that had weighed on related stocks. <a href="https://apnews.com/article/stock-markets-inflation-77290e080d845f9753590aaf3679ccd4" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>ChatGPT Experiences Outage:</strong> OpenAI’s ChatGPT platform faced an outage that disrupted response delivery, though the company has isolated the root cause and is working on a fix.  <br><small class="context-text"><strong>The Bigger Picture:</strong> This incident spotlights the fragility of high-demand AI services and underscores the necessity for robust infrastructure and incident response protocols. Recurrent outages could erode trust among enterprise users and developers relying on uninterrupted uptime. <a href="https://www.techradar.com/news/live/chatgpt-down-september-3?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>EnCharge AI Wins Global Tech Trailblazer for Analog AI Innovation:</strong> EnCharge AI has been recognized by Frost & Sullivan for pioneering analog in-memory computing architectures that boost on-device AI performance and energy efficiency by up to 20x over traditional digital methods. <br><small class="context-text"><strong>The Bigger Picture:</strong> Analog compute could be the key to unlocking ubiquitous, power-efficient AI capable of operating without constant cloud reliance. This breakthrough may catalyze growth in edge AI applications across industries. <a href="https://www.prnewswire.com/news-releases/encharge-ai-receives-frost--sullivans-2025-global-technology-trailblazer-recognition-for-advancing-analog-ai-compute-innovation-302545464.html?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Instagram Launches iPad App Centered on Reels:</strong> Meta introduced a dedicated iPad app for Instagram that puts short-form Reels front and center in its redesigned interface, clearly an attempt to intensify its rivalry with TikTok. <br><small class="context-text"><strong>The Bigger Picture:</strong> Giving Reels a prominent spot may boost content creation and consumption on larger screens, expanding Instagram’s engagement footprint. The move also sharpens Meta’s competitive posture against TikTok, signaling that horizontal expansion within mobile ecosystems remains a priority. <a href="https://www.reuters.com/business/media-telecom/instagram-rolls-out-ipad-app-with-reels-center-take-tiktok-2025-09-03/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Bond Volatility Rattles Markets, BoE Urges Calm:</strong> UK and U.S. long-term bond yields surged again, with the UK’s 30-year gilts briefly touching 5.75%, their highest since 1998, before easing slightly. Bank of England Governor Andrew Bailey sought to calm nerves, attributing yield volatility to structural factors and warning against politicizing central bank independence.<br><small class="context-text"><strong>The Bigger Picture:</strong>  Market jitters over government borrowing costs could tighten financial conditions and elevate debt-servicing burdens. Bailey’s message underscores that central banks may need to tread carefully to balance credibility with flexibility during fragile times. <a href="https://www.theguardian.com/business/live/2025/sep/03/global-bond-sell-off-japan-government-debt-uk-us-eurozone-pound-falls-business-live-news-updates?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Unilever Reviews Top Roles in Turnaround Push:</strong> Unilever is evaluating its top 200 roles under a broader turnaround strategy, part of efforts to streamline operations and spur performance. <br><small class="context-text"><strong>The Bigger Picture:</strong> This restructuring may signal a shift toward leaner management, with potential ripple effects on marketing efficiency, agility, and long-term brand strategy. <a href="https://www.reuters.com/business/world-at-work/unilever-review-top-200-roles-under-turnaround-strategy-2025-09-03/" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Citi Taps Veteran Kaustubh Kulkarni for Asia-Pacific Investment Banking:</strong> Citi has appointed Kaustubh Kulkarni, previously a senior leader at JPMorgan, as co-head of Investment Banking Coverage across Japan, Asia North & Australia, and Asia South. Joining in December (pending approvals), Kulkarni will strengthen Citi’s regional dealmaking capabilities and support its expansion in Asia-Pacific, where headcount in Japan is set to grow by up to 15%.<br><small class="context-text"><strong>The Bigger Picture:</strong> This strategic hire signals Citi’s aggressive pursuit to rival rivals in high-stakes markets, enabling cross-border deals and synergies through enhanced leadership and local market insights. <a href="https://www.reuters.com/business/finance/citi-names-kaustubh-kulkarni-co-head-investment-banking-asia-pacific-2025-09-03/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>Dentsu Considers Selling Its International Business:</strong> Japan’s advertising giant Dentsu is exploring a sale of its international operations, such as Aegis and Merkle, after a steep decline in profitability. Its international arm, which posted anticipated losses amid budget cuts and fierce competition, may attract suitors as Dentsu rethinks its global strategy. <br><small class="context-text"><strong>The Bigger Picture:</strong> This could reshape global ad market dynamics, potentially triggering consolidation or repositioning among global networks seeking scale or strategic acquisitions. <a href="https://www.campaigncanada.ca/article/1931032/dentsu-ceo-responds-international-sale-speculation-no-decisions-made" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> US revokes TSMC's licence on China-bound tech:</strong> Washington has pulled Taiwan Semiconductor Manufacturing Company's (TSMC) authorisation to freely ship advanced technology from the US to China, the company said.
+The block potentially disrupts the chip giant's manufacturing capabilities in China, which produces older-generation devices. <br><small class="context-text"><strong>The Bigger Picture:</strong> The overall impact on TSMC was likely to be "limited" as its sole Chinese facility in Nanjing produces older chips that make up a small portion of its total revenue, said Mr Woo from Kyoto University Innovation Capital, the school's investment arm. <a href="https://www.bbc.com/news/articles/creve4x8drgo" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Unilever Bangladesh’s FMCG Market: A Growth Paradox: </strong> Despite Bangladesh’s economy approaching a half-trillion-dollar milestone, its FMCG market lags significantly behind peers, clocking in at just $4 billion, or less than 1% of GDP. In contrast, India and the Philippines have per capita FMCG spends of $40 and $100 respectively. <br><small class="context-text"><strong>The Bigger Picture:</strong> Bangladesh’s underdeveloped FMCG consumption reveals a compelling opportunity for brands that can navigate cultural sensitivities and price constraints. Companies like Unilever are pioneering a measured approach by retaining ultra-affordable small-pack pricing while improving supply chain efficiency and expanding reach. <a href="https://www.tbsnews.net/economy/half-trillion-dollar-economy-only-4b-fmcg-market-1227496?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>China's Grand Military Parade Signals New Power Axis:</strong> China held a massive military parade in Beijing to commemorate the 80th anniversary of the defeat of Japan in World War II. The event was attended by Russian President Vladimir Putin, North Korean leader Kim Jong Un, and a high-level representative from Iran, marking a significant public display of unity among the four nations.<br><small class="context-text"><strong>The Bigger Picture:</strong> This event is being widely interpreted as the formation of a new strategic axis to counterbalance US global dominance. The parade showcased China's advanced military technology, including hypersonic weapons and nuclear-capable missiles, sending a strong message about its growing military might. <a href="https://timesofindia.indiatimes.com/world/with-putin-kim-jong-un-in-attendance-china-showcases-military-might-in-pics/photostory/123668867.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>US Sinks Venezuelan Ship, Escalating Tensions: </strong>The US Navy attacked and sank a Venezuelan ship in international waters, resulting in the deaths of 11 sailors. The US claims the vessel was carrying drugs and was operated by a terrorist organization, a claim that Venezuela has vehemently denied. <br><small class="context-text"><strong>The Bigger Picture:</strong>  This incident marks a dangerous escalation of tensions between the US and Venezuela. It could lead to a wider conflict in the Caribbean and further destabilize the region. <a href="https://www.pbs.org/newshour/show/u-s-military-strikes-venezuelan-drug-boat-in-caribbean-killing-11#:~:text=U.S.%20military%20strikes%20Venezuelan%20drug,Caribbean%2C%20killing%2011%20%7C%20PBS%20News" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong> US-India Relations Sour as Trump Ramps Up Criticism:</strong> US President Donald Trump has intensified his criticism of India's trade policies, calling the trade relationship a "one-sided disaster." The statement comes after stalled negotiations on a new trade deal and the imposition of a 25% blanket tariff on Indian goods by the US. <br><small class="context-text"><strong>The Bigger Picture:</strong> The deteriorating relationship between the US and India, two of the world's largest democracies, could have significant economic and strategic consequences. The trade dispute could harm both economies and undermine the strategic partnership that has been developing in recent years. <a href="https://economictimes.indiatimes.com/news/international/global-trends/trump-begins-to-feel-the-heat-for-india-bullying/articleshow/123679312.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Israeli Military Operation in Gaza Intensifies:</strong>  Israeli forces have launched a new phase of their military operation in Gaza, resulting in the deaths of dozens of Palestinians. The stated goal of the operation is to capture Gaza City and dismantle Hamas's military capabilities.<br><small class="context-text"><strong>The Bigger Picture:</strong> The ongoing conflict in Gaza is a major humanitarian crisis, with a rising death toll and widespread destruction. The new phase of the operation is likely to lead to even more casualties and displacement. <a href="https://www.aljazeera.com/news/liveblog/2025/9/3/live-europes-response-on-gaza-a-failure-as-israel-continues-attacks#:~:text=Earlier%2C%20we%20reported%20that%20at,(17%3A20%20GMT)" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong> UK and Spain Launch New Strategic Partnership:</strong> The United Kingdom and Spain have announced a new "strategic bilateral framework" aimed at strengthening their cooperation on a range of issues, including security, trade, and research.<br><small class="context-text"><strong>The Bigger Picture:</strong> This new partnership is a significant development in post-Brexit European geopolitics. It signals a desire on the part of both countries to maintain close ties despite the UK's departure from the European Union. <a href="https://www.gov.uk/government/news/strategic-bilateral-framework-between-the-kingdom-of-spain-and-the-united-kingdom-of-great-britain-and-northern-ireland-3-september-2025" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">40%</div>
+            <p class="content-text">Luxury items such as carbonated drinks and premium vehicles will now face a 40% tax slab. </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

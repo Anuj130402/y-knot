@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 10em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .read-more-link { color: var(--accent-primary); text-decoration: none; font-weight: 600; }
+        .read-more-link:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Tuesday, August 12, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+<div class="card-header">
+<h2 class="card-title">The Lead Story</h2>
+<p class="card-subtitle">U.S. chipmakers agree to share 15% of China AI-chip revenue with government</p>
+</div>
+<div class="info-grid">
+<div class="hero-number">15%</div>
+<div>
+<p class="content-heading">The Development (What):</p>
+<p class="content-text">On Aug 11, Nvidia and AMD agreed to remit <strong>15%</strong> of their China AI-chip revenues to the U.S. government as part of renewed export licenses. This opens access to China’s <strong>$7.6 billion</strong> AI-chip market after prior restrictions, a relief for investors concerned about long-term market share erosion.</p>
+</div>
+</div>
+<div>
+<p class="content-heading">The Business Implication (Why it Matters):</p>
+<ul class="implication-list">
+<li><div class="implication-data">$1.14B</div><div><strong>Annual hit:</strong> Nvidia could forgo over $1.14 billion yearly to the U.S. Treasury, forcing revisions to earnings guidance.</div></li>
+<li><div class="implication-data">$420M</div><div><strong>AMD’s cost:</strong> The policy may trim $420 million from AMD’s projected China AI-chip revenues.</div></li>
+<li><div class="implication-data">7.6B</div><div><strong>Market size:</strong> China’s AI-chip market value in 2025 underscores how export policy shifts can immediately redirect global market share flows.</div></li>
+<a href="https://www.reuters.com/markets/us/wall-street-stocks-ease-chip-sector-wobbles-after-china-sales-deal-2025-08-11/" target="_blank" class="read-more">Read More</a>
+</ul>
+</div>
+</div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,585.05 (📈 +0.91%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease">43,975.09 (📉 -0.45%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,385.40 (📉 -0.30%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,129.71 (📈 +0.37%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">~41,820.48 (📈 +1.85%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Rupee outlook depends on tariffs & RBI action:</strong> Analysts say U.S. tariffs and RBI intervention will shape INR’s near-term path and bond yields.<br><small class="context-text"><strong>The Bigger Picture:</strong> Points to entwined global policy risks and local monetary strategy, crucial for debt, forex, and corporate planning.</small><a href="https://www.reuters.com/world/india/rupee-outlook-hinges-us-tariffs-rbi-action-bonds-track-inflation-data-2025-08-11/" target="_blank" class="read-more">Read More</a></li>
+      <li><strong>Himachal court denies bail in $228M crypto fraud:</strong> Respondent Abhishek Sharma accused in a scam impacting over 80,000 investors.<br><small class="context-text"><strong>The Bigger Picture:</strong> Highlights regulatory risks in crypto markets and underscores the urgency for stronger corporate governance.</small><a href="https://m.economictimes.com/crypto-news-today-live-10-aug-2025/liveblog/123209774.cms" target="_blank" class="read-more">Read More</a></li>
+      <li><strong>Havells India shares slip 2.3% amid muted sentiment:</strong> Early trade decline to ₹1,457.<br><small class="context-text"><strong>The Bigger Picture:</strong> Reflects cautious investor confidence in FMCG despite consistent financials; underscores market sensitivity to macro signals.</small><a href="https://www.tradingview.com/news/moneycontrol%3Ab64a2a1f9094b%3A0-havells-india-share-price-falls-2-32-in-early-trade/" target="_blank" class="read-more">Read More</a></li>
+      <li><strong>India’s E20 fuel blend raises performance concerns:</strong> Experts warn older cars may suffer engine damage and worsening fuel efficiency.<br><small class="context-text"><strong>The Bigger Picture:</strong> Raises questions on implementation readiness and long-term infrastructure decisions in evolving energy policy.</small><a href="https://indianexpress.com/article/business/e20-fuel-blend-backlash-brazil-template-10180458/" target="_blank" class="read-more">Read More</a></li>
+      <li><strong>India paused U.S. arms talks amid tariff pressure:</strong> Procurements of Stryker vehicles and Javelin missiles on hold.<br><small class="context-text"><strong>The Bigger Picture:</strong> A sign of trade tensions bleeding into defense diplomacy, potentially recalibrating geopolitical procurement strategies.</small><a href="https://www.reuters.com/business/aerospace-defense/india-pauses-plans-buy-us-arms-after-trumps-tariffs-2025-08-08/" target="_blank" class="read-more">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <!-- Global & Tech Watch – Expanded -->
+<ul class="global-list">
+  <li><div class="list-number">1</div><div><strong>U.S. may allow scaled-down Nvidia AI GPUs into China, plus revenue share:</strong> On August 11, President Trump hinted he might approve exports of a pared-back "Blackwell" GPU to China, while declaring Nvidia and AMD will surrender ~15 % of revenue from these shipments to the U.S. government. The move reflects a balancing act, curbing China’s most powerful AI edge while extracting economic gains. <br><small class="context-text"><strong>The Bigger Picture:</strong> This revenue-sharing precedent raises questions about the evolving use of foreign policy for tech taxation. <a href="https://www.reuters.com/world/china/nvidia-amd-pay-15-china-chip-sale-revenues-us-official-says-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">2</div><div><strong>China pushes to relax AI chip export limits for trade talks:</strong> Per the FT and Reuters on August 10, Beijing is urging the U.S. to ease export controls on high-bandwidth memory (HBM) chips as part of a pre-summit trade arrangement. Easing these limits could significantly support China's AI ambitions. <br><small class="context-text"><strong>The Bigger Picture:</strong> Tech-export policy is emerging as a critical lever in the broader strategic dialogue between the world’s two largest economies. <a href="https://www.reuters.com/world/china/china-wants-us-relax-ai-chip-export-controls-trade-deal-ft-reports-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">3</div><div><strong>SK Hynix forecasts 30 % annual growth in AI memory to 2030:</strong> In a Reuters interview on August 11, SK Hynix projected sustained 30 % yearly growth through 2030 for custom HBM chips, driven by soaring demand from hyperscalers and cloud vendors. <br><small class="context-text"><strong>The Bigger Picture:</strong> Rising demand for specialized memory chips illustrates lock-in dynamics and mounting pressure on supply chains to scale. <a href="https://www.reuters.com/world/asia-pacific/sk-hynix-expects-ai-memory-market-grow-30-year-2030-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">4</div><div><strong>CATL halts production at Chinese lithium mine amid license lapse:</strong> On August 11, CATL confirmed a production stop at its Yichun lithium operation following a license expiration on August 9, sparking a spike in lithium prices. <br><small class="context-text"><strong>The Bigger Picture:</strong> This disruption underlines vulnerabilities in EV battery supply chains amid regulatory tightening. <a href="https://www.reuters.com/business/energy/chinas-catl-suspends-operations-major-lithium-mine-seeks-new-license-2025-08-11/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">5</div><div><strong>Intel CEO to meet Trump at White House amid controversy:</strong> Sources reported on August 11 that Intel CEO Lip-Bu Tan will meet President Trump after backlash over his links to Chinese firms. Tan is expected to pitch collaboration on semiconductor strategy and U.S. economic security. <br><small class="context-text"><strong>The Bigger Picture:</strong> The meeting highlights how geopolitical concerns now directly intersect with executive leadership in strategic tech firms. <a href="https://www.reuters.com/world/us/intel-ceo-visit-white-house-monday-source-says-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">6</div><div><strong>Chinese state media flags security flaws in Nvidia H20 chips:</strong> On August 10, a Chinese state-affiliated channel raised alarms over potential backdoor vulnerabilities in Nvidia's H20 chips and criticized their environmental impact. <br><small class="context-text"><strong>The Bigger Picture:</strong> The narrative frames advanced AI exports as security risks while reinforcing domestic skepticism of foreign tech. <a href="https://www.reuters.com/world/china/chinese-state-media-says-nvidia-h20-chips-not-safe-china-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">7</div><div><strong>SoftBank taps banks for U.S. IPO of PayPay platform:</strong> On August 10, SoftBank appointed investment banks to advise on a potential U.S. IPO of PayPay, its fast-growing Japanese payments app. <br><small class="context-text"><strong>The Bigger Picture:</strong> IPO plans signal PayPay’s ascent in fintech and SoftBank’s ambition to tap global capital markets. <a href="https://www.reuters.com/business/finance/softbank-selects-banks-us-ipo-payments-app-paypay-sources-say-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">8</div><div><strong>Earthquake in Turkey disrupts infrastructure, kills one:</strong> A magnitude 6.1 quake struck northwestern Turkey on August 10, killing one person, injuring dozens, and toppling buildings near Istanbul. <br><small class="context-text"><strong>The Bigger Picture:</strong> Natural disasters like this strain regional tech infrastructure and underscore the importance of resilient system planning. <a href="https://www.reuters.com/business/environment/earthquake-magnitude-61-strikes-western-turkey-disaster-authority-says-2025-08-10/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">9</div><div><strong>BHP spearheads carbon capture initiative across Asian steelmakers:</strong> On August 11, BHP announced it’s leading a consortium of steel producers in Asia to study shared carbon capture, utilization, and storage (CCUS) hubs. <br><small class="context-text"><strong>The Bigger Picture:</strong> Cross-border CCUS projects can be game changing in lowering heavy industry emissions at scale. <a href="https://www.reuters.com/sustainability/climate-energy/bhp-leads-global-steelmakers-group-study-asian-carbon-capture-hubs-2025-08-11/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+
+  <li><div class="list-number">10</div><div><strong>Philippines central bank signals first of two upcoming rate cuts:</strong> On August 11, the BSP’s governor said a policy rate reduction is “quite likely” at the August 28 meeting, as inflation eases. <br><small class="context-text"><strong>The Bigger Picture:</strong> Lower rates could benefit tech borrowing and infrastructure projects in the region. <a href="https://www.reuters.com/markets/asia/philippine-central-bank-signals-august-rate-cut-2025-08-11/" class="read-more-link" target="_blank">Read Reuters</a></small></div></li>
+</ul>
+
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Trump–Putin meeting set for Alaska (Aug 15):</strong> U.S. President Donald Trump announced a planned meeting with Vladimir Putin in Alaska on August 15 to discuss a possible Ukraine ceasefire and other issues. Europe and Kyiv pressed for inclusion in any deal. <br><small class="context-text"><strong>The Bigger Picture:</strong> The summit could reshape sanctions and energy flows if substantive concessions are discussed. <a href="https://www.reuters.com/world/trump-says-his-meeting-with-putin-take-place-alaska-august-15-2025-08-08/" target="_blank" class="read-more-link">Read Reuters</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Israel strike kills journalists in Gaza:</strong> An Israeli strike that hit journalists in Gaza drew international condemnation and sparked fresh diplomatic tensions on August 11. <br><small class="context-text"><strong>The Bigger Picture:</strong> The incident intensifies scrutiny of civilian harm in conflict zones and may prompt additional UN/press freedom discussions. <a href="https://www.reuters.com/world/middle-east/israel-strike-kills-al-jazeera-journalists-gaza-2025-08-11/" target="_blank" class="read-more-link">Read Reuters</a></small></div></li>
+ <li><div class="list-number">3</div><div><strong>India under skewed U.S. tariff scrutiny:</strong> EU escapes same pressure.<br><small class="context-text"><strong>The Bigger Picture:</strong> Raises trade equity debates, India's strategic reliance on discounted Russian energy draws unequal enforcement, impacting global norms.</small><a href="https://europeanconservative.com/articles/news-corner/punitive-tariffs-india-russian-oil-eu-exempted/" target="_blank" class="read-more">Read More</a></div></li>
+                 <li><div class="list-number">4</div><div><strong>Trump’s tariff stance rattles Indian markets:</strong> $3B FPI outflows last month.<br><small class="context-text"><strong>The Bigger Picture:</strong> Shows how political rhetoric can directly unsettle capital flows and valuations in emerging markets.</small><a href="https://www.semafor.com/article/08/10/2025/trump-feud-rattles-india-markets-investors-as-country-tries-to-compete-with-china" target="_blank" class="read-more">Read More</a></div></li>
+                 <li><div class="list-number">5</div><div><strong>India pauses U.S. arms talks amid tariffs:</strong> Defense purchases delayed for clarity.<br><small class="context-text"><strong>The Bigger Picture:</strong> Defense diplomacy intersects with trade policy, underscoring interconnected strategic risks and procurement dependencies.</small><a href="https://www.reuters.com/business/aerospace-defense/india-pauses-plans-buy-us-arms-after-trumps-tariffs-2025-08-08/" target="_blank" class="read-more">Read More</a></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+  <h2 class="card-title">The Data Point</h2>
+  <div class="hero-number">1.76 %</div>
+  <p class="content-text">
+    India’s retail inflation likely fell to an eight-year low of <strong>1.76 %</strong> in July 2025, a sharp drop from 2.10 % in June, driven by cooling food prices and a strong spring harvest.
+  </p>
+</div>
+
+
+    </div>
+
+</body>
+</html>

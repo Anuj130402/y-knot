@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Y-Knot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz-style.css">
+    <style>
+        .tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid #374151; margin-bottom: 1.5rem; }
+        .tabs button { background-color: transparent; color: #9CA3AF; border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: 0.75rem 0.25rem; font-weight: 600; width: auto; box-shadow: none; }
+        .tabs button.active { color: #6366F1; border-bottom-color: #6366F1; }
+        .rank-list { list-style: none; padding: 0; }
+        .rank-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-radius: 0.5rem; }
+        .rank-item:nth-child(odd) { background-color: #111827; }
+        .rank-item .name { font-weight: 600; }
+        .rank-item .score { font-weight: 700; color: #A5B4FC; /* indigo-300 */ font-size: 1.1rem; }
+        .rank-item .rank { color: #9CA3AF; font-weight: 600; min-width: 30px; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html">Y-KNOT</a></div>
+            <nav>
+                <a href="quiz-selection.html">Daily Quiz</a>
+                <a href="index.html">&larr; Back to Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-container">
+            <h1>Leaderboard</h1>
+            <div class="tabs">
+                <button id="overallBtn" class="active">Overall</button>
+                <button id="qaBtn">QA</button>
+                <button id="varcBtn">VARC</button>
+                <button id="lrdiBtn">LRDI</button>
+            </div>
+            <div id="rankings-container"><p>Loading rankings...</p></div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="leaderboard.js"></script>
+</body>
+</html>

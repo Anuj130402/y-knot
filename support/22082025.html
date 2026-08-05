@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.5em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.6em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 9em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Friday, August 22, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">Global Beauty Giants Eye India as the “Last Bastion of Growth”</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">$21 billion</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">On 21 August 2025, global beauty majors such as L’Oréal, Estée Lauder, Shiseido, and Amorepacific are aggressively expanding into India’s luxury beauty sector. Driven by a digitally savvy, affluent youth cohort, India’s luxury beauty market, currently valued at $800 million, is expected to quintuple to $4 billion by 2035, according to consulting firms Kearney and LUXASIA. Despite India being the world’s largest beauty and personal care market at $21 billion, luxury products only account for 4%, well below the 25%–48% range seen in developed economies.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">4%</div>
+                        <div><strong>Market Penetration Opportunity Remains Vast:</strong> With luxury beauty’s current share at just 4%, compared to 8%–24% in Southeast Asia and 25%–48% in mature markets, global firms see a broad runway to grow penetration, especially in tier II and III cities. The luxury beauty segment is poised to grow from $800 million today to $4 billion by 2035, implying a 5× expansion in a market that’s still under-indexed.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data1">60 million women</div>
+                        <div><strong>Strategic Long-Term Investment Play:</strong> Global brands are making India a priority emerging market, positioning themselves early to capitalize on rising disposable incomes and aspirational consumption. Estee Lauder alone is targeting 60 million women in India, a sizeable demographic outreach underscoring their commitment to lasting market penetration. </div>
+                    </li>
+                    <li>
+                        <div class="implication-data">14%</div>
+                        <div><strong>Localization & Distribution as Competitive Edge:</strong> The Indian luxury beauty market is forecast to grow from $800 million to $4 billion by 2035, at a robust CAGR of 14%. Brands cannot rely on a one-size-fits-all approach. Market entry must include region-specific strategies, from Tier I metros to emerging Tier II cities, to capture diverse demand dynamics.
+ <a href="https://www.reuters.com/world/india/global-beauty-firms-look-carve-up-indian-market-last-bastion-growth-2025-08-21/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">25,083.75📈 (+0.13%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease"> 44,785.50📉 (-0.34%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value decrease">21,100.31📉 (-0.34%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,309.20📈 (+0.23%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">42,610.17📉 (-0.65%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Wipro Acquires Harman Connected Services for $375 Million:</strong> Wipro is set to acquire the digital transformation arm of Harman for <span class="data-highlight">$375 million</span>, bringing over <span class="data-highlight">5,600</span> staff globally under its fold.<br><small class="context-text"><strong>The Bigger Picture:</strong> The acquisition enhances Wipro’s AI engineering breadth and signals aggressive scaling via M&A. It positions the firm for stronger global delivery in digital services and enterprise transformation initiatives. </small><a href="https://www.reuters.com/world/india/indias-wipro-buy-harmans-digital-transformation-solutions-unit-375-million-2025-08-21/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>IKEA’s new ‘barn’ format may reshape retail in India with 100-store rollout:</strong> <span class="data-highlight">IKEA</span> is testing a new retail format called barn format, a smaller, leaner store concept designed to make the brand more accessible. Ranging from 2,500 to <span class="data-highlight">10,000 sq meters</span>, barn stores offer a limited selection of furniture and home accessories, with most items available via next-day delivery, and a simplified food menu.<br><small class="context-text"><strong>The Bigger Picture:</strong> According to Tolga Öncü, Head of Retail at Ingka Group, the goal is to extend IKEA’s reach into neighborhoods without cannibalizing existing stores. Pilots are currently running in the UK, Poland, and Texas, with a final rollout plan expected by the end of 2025. In India, barn could enable IKEA to scale rapidly, potentially launching 100 stores in the first year and transforming the brand into a mass-market player.</small><a href="https://www.cnbctv18.com/business/ikea-lada-retail-format-pilot-convenience-home-accessories-19656325.htm" class="read-more-link">Read More</a></li>
+                <li><strong>India Posts Record Expansion in Business Activity:</strong> India's composite PMI surged to <span class="data-highlight">65.2</span> in August, driven by record new orders and export growth. Manufacturing rose to 59.8, and services hit 65.6, marking the fastest pace since survey inception.<br><small class="context-text"><strong>The Bigger Picture:</strong> This explosive growth, amid the sharpest cost pass, through rates in over a decade, suggests strong economic resilience. However, it also heightens inflation concerns and could delay Reserve Bank rate cuts. </small><a href="https://www.reuters.com/world/india/indias-economic-boom-august-fuels-sharpest-price-hikes-over-decade-pmi-shows-2025-08-21/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Hindustan Unilever Appoints Niranjan Gupta as CFO:</strong> <span class="data-highlight">Hindustan Unilever Ltd. (HUL)</span> has appointed former Hero MotoCorp CEO Niranjan Gupta as its new CFO effective 1 November 2025. Gupta succeeds Ritesh Tiwari, who is moving to a global role as Unilever’s Global Head of M&A and Treasury. The appointment follows Priya Nair becoming HUL’s CEO and has been well-received by investors, with the stock up 10% on the CEO news.<br><small class="context-text"><strong>The Bigger Picture:</strong> This leadership reshuffle is aimed at reinvigorating HUL's growth as the consumer goods giant seeks to regain momentum against competitors. Gupta brings deep financial and operational experience, critical for navigating pricing pressures and tax reform opportunities. </small><a href="https://www.reuters.com/world/india/hindustan-unilever-names-ex-hero-motocorp-boss-niranjan-gupta-cfo-2025-08-21/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>Infosys gives 80% bonus payout after strong Q1FY26 performance:</strong> At the PL4 level, those rated “Outstanding” will receive <span class="data-highlight">89%</span> of their eligible bonus, while employees in the “Needs Attention” category are set at <span class="data-highlight">80%</span>. At PL6, top performers will receive <span class="data-highlight">85%</span> of their bonus entitlement, with the lowest band at <span class="data-highlight">75%</span>. <br><small class="context-text"><strong>The Bigger Picture:</strong> The development comes after Tata Consultancy Services, India’s largest IT services firm, on August 6 announced a wage hike for its staff starting September 1, days after Moneycontrol reported that the company plans to lay off 12,000 employees in the current financial year. </small><a href="https://www.cnbctv18.com/business/infosys-gives-80-bonus-payout-after-strong-q1fy26-performance-19656998.htm" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Nvidia Slips as AI Bubble Fears Mount:</strong> Nvidia faced intensified investor scrutiny, marked by a near two-week losing streak, as tech markets reeled on concerns of an AI bubble. Reports noted slipping stock performance, with investors & short sellers betting against AI-linked stocks.<br><small class="context-text"><strong>The Bigger Picture:</strong> Nvidia, a dominant force in AI hardware, has borne the brunt of AI exuberance. Recent volatility reflects concerns that AI hype may have led to overvaluation. <a href="https://www.investors.com/news/technology/nvidia-stock-sinks-on-fears-of-ai-bubble-ai-winter/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>China’s EV Price War Creates New Winners:</strong> China’s electric vehicle (EV) sector is undergoing a fierce price war, with heavy discounts and subsidies creating winners and losers in the world’s largest auto market. Traditional EV leaders like BYD and Tesla China have been pressured by shrinking margins, while new challengers such as Leapmotor, Xiaomi, and Xpeng are rapidly gaining ground.<br><small class="context-text"><strong>The Bigger Picture:</strong> These newer firms are winning market share by combining aggressive R&D investment, innovative designs, and strong branding, appealing to younger Chinese consumers who value both affordability and smart tech integration. Xiaomi, for instance, leverages its electronics ecosystem to create a seamless “smart home + smart car” experience. <a href="https://www.reuters.com/commentary/breakingviews/china-car-wars-have-surprising-winners-2025-08-21/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Commonwealth Bank Reverses AI-Driven Layoffs:</strong> Australia’s Commonwealth Bank of Australia (CBA) recently faced major backlash after it announced a plan to cut around 45 customer service jobs and replace them with AI-powered chatbots and automation tools.<br><small class="context-text"><strong>The Bigger Picture:</strong> This case highlights the social and ethical challenges of AI deployment in customer-facing industries. It shows that even if AI offers cost savings, public trust, employee morale, and regulatory scrutiny can force companies to adopt a more cautious and balanced approach. <a href="https://www.theaustralian.com.au/business/cba-saves-45-jobs-after-ai-redundancy-plan-sparks-union-battle/news-story/894b373aac1a49aefa506b58330f1e30?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Meta Freezes AI Hiring Amid Restructuring:</strong> Meta has paused hiring in its AI division while splitting operations into four separate units, superintelligence, consumer products, infrastructure, and long-term research <br><small class="context-text"><strong>The Bigger Picture:</strong> The restructure signals a more strategic, cost-conscious approach toward AI, potentially shaping the company’s future innovation trajectory. <a href="https://www.marketwatch.com/story/meta-reportedly-freezes-its-ai-hiring-spree-amid-wider-restructuring-06779695?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Wall Street Slumps as Walmart Earnings Fall Short:</strong> August 21 marked the fifth consecutive trading day of losses for major U.S. indexes. The S&P 500 dipped 0.4%, the Dow Jones lost 0.3%, and the Nasdaq declined 0.7% as investor confidence waned.<br><small class="context-text"><strong>The Bigger Picture:</strong> Walmart's Q2 profit missed expectations, with shares plunging over 4%, amplifying investor concerns. Additionally, macroeconomic pressures, like rising Treasury yields amid signs of cooling business activity, further dampened expectations for impending central bank rate cuts. <a href="https://apnews.com/article/b2f31cdeb3041255a4052e9bbe1d689f?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Sony Raises PlayStation 5 Prices in the U.S.:</strong> On August 21, 2025, Sony raised the price of all PlayStation 5 console models in the U.S. by $50—the Standard Edition now sells for $549.99, the Digital Edition for $499.99, and the PS5 Pro for $749.99. Accessory pricing remains unchanged.<br><small class="context-text"><strong>The Bigger Picture:</strong> The move is a rare reversal of console pricing norms, usually consoles get cheaper over time, but reflects mounting costs under a challenging macroeconomic environment. U.S. tariffs on imports, particularly from production hubs like China, Japan, Vietnam, and Malaysia, are a key driver. <a href="https://www.reuters.com/business/sony-hikes-playstation-5-prices-us-tariff-uncertainty-weighs-2025-08-20/?utm_source=chatgpt.com" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>McDonald's Japan postpones toy promo after Pokémon complaints:</strong> The fast-food giant said on Thursday that its collaboration with the popular pirate-themed manga title "One Piece" would now not run.<br><small class="context-text"><strong>The Bigger Picture:</strong> McDonald's Japan has postponed a child's menu toy promotion after complaints that a recent Pokémon giveaway led to piles of food being dumped, with the cards then being sold on for profit. <a href="https://www.bbc.com/news/articles/cwy0j5gjwq3o" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong> UK Business Activity Hits One-Year High, but Hiring Dips:</strong> UK business activity rose to its strongest point in a year according to August PMI data, but employment fell for the 11th straight month. Separately, WH Smith shares crashed on accounting concerns.<br><small class="context-text"><strong>The Bigger Picture:</strong> While demand, especially in services, is accelerating, weak hiring suggests firms remain cautious, possibly favoring automation or delayed expansion. For businesses, this signals a potential mismatch between demand and long-term capacity planning across sectors. <a href="https://www.theguardian.com/business/live/2025/aug/21/uk-government-borrowing-falls-july-deficit-rachel-reeves-us-fed-jackson-hole-tech-selloff-business-live?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> WH Smith Shares Plunge Due to Accounting Error:</strong> In the UK, WH Smith’s stock collapsed by roughly 40% after revealing a £30 million accounting mistake, specifically, early income recognition in its North American operations. The company downgraded its profit forecast and announced an independent audit. <br><small class="context-text"><strong>The Bigger Picture:</strong> This dramatic drop hits investor confidence hard, especially given the surprise nature of the disclosure. The mistake underscores the critical importance of accurate financial controls, particularly for multinational retailers managing diverse markets. <a href="https://www.theguardian.com/business/live/2025/aug/21/uk-government-borrowing-falls-july-deficit-rachel-reeves-us-fed-jackson-hole-tech-selloff-business-live?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Zoom Raises Forecasts Amid AI-Powered Demand:</strong> Zoom Communications updated its full-year 2026 guidance following strong Q2 performance driven by AI features and sustained hybrid-work demand. The company now expects revenue of $4.83–$4.84 billion (up from $4.80–$4.81 billion) and adjusted EPS of $5.81–$5.84, with Q3 revenue projected at $1.21–$1.22 billion. <br><small class="context-text"><strong>The Bigger Picture:</strong> Zoom’s strategic pivot toward AI-infused tools like Virtual Agent 2.0 and AI Companion is bearing fruit, reinforcing its transition from basic video conferencing to a broader, AI-driven work platform. <a href="https://www.reuters.com/business/zoom-communications-lifts-annual-forecasts-robust-demand-ai-tools-2025-08-21/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong> Major Russian Missile Attack Strikes Western Ukraine:</strong> Russia launched a significant overnight missile attack on western Ukraine, resulting in casualties and striking a major American-owned electronics manufacturing facility. Ukrainian officials condemned the attack as a deliberate targeting of civilian infrastructure and foreign investment. <br><small class="context-text"><strong>The Bigger Picture:</strong> This attack demonstrates Russia's continued capability to strike deep within Ukrainian territory, aiming to cripple its economic and industrial capacity. Targeting a US-owned facility could be a calculated move to deter Western investment and involvement in Ukraine's reconstruction. <a href="https://timesofindia.indiatimes.com/world/rest-of-world/russia-launches-574-drones-40-missiles-at-ukraine-1-dead-us-owned-flex-factory-among-targets-zelenskyy-eyes-direct-talks-with-putin-trump/articleshow/123433330.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong> US-China Tensions Simmer Over Semiconductor Competition: </strong>The Trump administration continued to emphasize the critical role of semiconductors in its industrial and geopolitical strategy. Reports on August 21st highlighted ongoing efforts to secure domestic supply chains and counter China's technological ambitions in this key sector. <br><small class="context-text"><strong>The Bigger Picture:</strong> The "chip war" remains a central front in the broader US-China rivalry. US policies aimed at restricting China's access to advanced semiconductor technology are likely to accelerate Beijing's efforts to achieve self-sufficiency, leading to a decoupling of global tech supply chains. <a href="https://www.geopoliticalmonitor.com/raising-the-stakes-semiconductors-in-the-age-of-trump/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>India and Russia Vow to Expand Trade and Defense Ties:</strong> During a high-profile visit to Moscow, Indian External Affairs Minister S. Jaishankar and his Russian counterpart Sergey Lavrov reaffirmed their commitment to strengthening bilateral trade, defense, and connectivity.<br><small class="context-text"><strong>The Bigger Picture:</strong> This meeting underscores the resilience of the India-Russia strategic partnership in the face of Western pressure, particularly US tariffs on India related to its trade with Russia. The focus on expanding trade and connectivity corridors is a clear attempt to bypass unilateral sanctions and build a more robust, alternative economic architecture. <a href="https://economictimes.indiatimes.com/news/india/eam-jaishankar-meets-russian-president-vladmir-putin/articleshow/123434588.cms" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>China, Afghanistan, and Pakistan Hold Trilateral Security and Economic Talks:</strong>  The foreign ministers of China, Afghanistan, and Pakistan convened in Kabul for a trilateral dialogue focused on enhancing cooperation on security and economic issues. The discussions reportedly centered on counter-terrorism efforts, regional stability, and the extension of the China-Pakistan Economic Corridor (CPEC) into Afghanistan. <br><small class="context-text"><strong>The Bigger Picture:</strong>   This meeting highlights China's growing influence in the region following the US withdrawal from Afghanistan. Beijing is positioning itself as a key player in ensuring regional stability, primarily to protect its own economic and security interests. <a href="https://apnews.com/article/pakistan-afghanistan-china-kabul-summit-trade-0e94ac1e4ced8f44a46ab4ae9ac1c4f8" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong> Brazil's Political Climate Remains Tense Amidst Bolsonaro Investigations:</strong> News from Brazil indicated that former President Jair Bolsonaro was being investigated for allegedly planning to seek political asylum in Argentina last year. This development adds to the ongoing political turmoil and polarization in the country. <br><small class="context-text"><strong>The Bigger Picture:</strong> The continued legal and political challenges facing Bolsonaro have the potential to destabilize Brazil's political landscape. The deep divisions between his supporters and the current government could lead to further social unrest and political instability. <a href="https://apnews.com/article/brazil-argentina-jair-bolsonaro-asylum-milei-2c1384ed453a499eb0947b19f5aa2cf9" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">3.0%</div>
+            <p class="content-text">The global economy is projected to grow by 3.0% in 2025, according to the International Monetary Fund (IMF). This forecast reflects a slight upward revision, influenced by factors such as front-loading of trade ahead of anticipated tariffs and better-than-expected financial conditions in some major economies.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

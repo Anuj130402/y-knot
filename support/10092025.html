@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: justify;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 5em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.1em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 5.8em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Wednesday, September 10, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">India Actively Engaged in U.S. Trade Negotiations Amid Tariff Pressures</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">$87 billion</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">India's Finance Minister Nirmala Sitharaman confirmed ongoing high-level trade negotiations with the U.S., aiming for completion by November 2025. The dialogue gains urgency as 50% U.S. tariffs, which apply to over half of India’s $87 billion in merchandise exports, have severely dented competitiveness. Commerce Minister Piyush Goyal expressed optimism that the deal could be finalized by November 2025.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">50%</div>
+                        <div><strong>Critical Market Access Amid Tariff Shock:</strong> U.S. tariffs of up to 50% on Indian goods are now impacting major export segments, textiles, jewelry, chemicals, and seafood, many operating with thin margins of just 3–5%. With over half of India’s $87 billion in exports to the U.S. now uncompetitive, there’s a real risk of job losses in manufacturing hubs like Tiruppur and Surat unless resolution arrives.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$132.2 billion</div>
+                        <div><strong>Trade Stability and Economic Forecast:</strong> The United States remains India’s largest trade partner, with bilateral trade hitting a record $132.2 billion in FY25, including a trade surplus of $40.8 billion in merchandise and services. A pact with the U.S. could help cushion economic growth risks, potentially preventing a 0.5–0.6 percentage point hit to GDP predicted under tariff pressure.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">₹87.95</div>
+                        <div><strong>Currency Volatility Risk and Capital Flight Potential:</strong> The rupee, after touching ₹87.95 per USD, carries renewed pressure near ₹88.10, one of the weakest in Asia this year. Commentators note that investor sentiment hinges on trade stability, with persistent tariff anxiety limiting the rupee’s rebound, even after weak U.S. jobs data triggered short-lived optimism. <a href="https://www.reuters.com/world/india/indias-diplomatic-team-engaging-with-the-us-trade-negotiations-finance-minister-2025-09-09/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,868.60📈 (+0.39%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase"> 45,711.34📈 (+0.43%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,879.49📈 (+0.37%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value increase">9,242.53📈 (+0.23%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value decrease">43,459.29📉 (-0.42%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Infosys buyback proposal fuels stock market rally:</strong> <span class="data-highlight">Infosys</span> shares surged over 4% after announcing a board meeting on September 11 to consider a buyback, giving the broader IT sector a lift and helping prop up the Nifty and Sensex. <br><small class="context-text"><strong>The Bigger Picture:</strong> This signals strong cash flow and shareholder-friendly management at Infosys. It could also set a precedent for other large-cap firms considering returns to shareholders. </small><a href="https://www.moneycontrol.com/news/business/markets/infosys-shares-jump-3-ahead-of-board-meet-to-consider-share-buyback-proposal-on-sept-11-13531359.html" class="read-more-link">Read More</a></li>
+                <li><strong>Indian footwear startup, Bersache Sports hits $15.5M without funding:</strong> A bootstrapped footwear company in India has reached a rare milestone: building a ₹130 crore ($15.5 million) business without external funding. <span class="data-highlight">Bersache Sports International Private Limited</span>, founded by husband-wife duo Pankaj Garg and Shurbhi Garg, has become one of India's largest direct-to-consumer footwear brands through self-funding and reinvested profits, according to a September 9 press release.<br><small class="context-text"><strong>The Bigger Picture:</strong> The achievement stands out in an ecosystem where startups typically measure success through funding rounds rather than profitability. According to startup lender Capchase, bootstrapped businesses are growing as fast as venture-backed startups while spending only one-quarter as much on customer acquisition.  </small><a href="https://www.business-standard.com/content/press-releases-ani/bersache-india-s-biggest-d2c-brand-without-a-single-rupee-of-funding-125090900382_1.html" class="read-more-link">Read More</a></li>
+                <li><strong>PwC India launches Navigate Tax Hub:</strong> <span class="data-highlight">PwC India</span> on Tuesday announced the launch of Navigate Tax Hub, a generative <span class="data-highlight">AI-powered</span> platform designed to transform tax and regulatory functions across enterprises. Branded as a “GenAI colleague” for the modern tax function, the platform brings together PwC’s tax expertise, artificial intelligence, and secure document integration to drive efficiency and accuracy in compliance-heavy operations.<br><small class="context-text"><strong>The Bigger Picture:</strong> The initiative forms part of PwC India’s Vision 2030 strategy, under which the firm is embedding next-generation technologies into the core of business operations. Navigate Tax Hub draws on a combination of PwC’s proprietary logic, extensive domain knowledge, and a curated repository of tax content from providers such as Taxsutra. </small><a href="https://www.cnbctv18.com/business/pwc-india-launches-navigate-tax-hub-a-genai-powered-platform-for-modern-tax-teams-19668223.htm" class="read-more-link">Read More</a></li>
+                <li><strong>Tata opens Mumbai's largest EV charging hub near airport:</strong> Tata Power and <span class="data-highlight">Tata Motors</span> inaugurated <span class="data-highlight">Mumbai's largest electric vehicle charging facility</span> on Sunday, marking World EV Day with the launch of a 16-bay fast-charging hub near the city's international airport.<br><small class="context-text"><strong>The Bigger Picture:</strong> The charging station's placement near Mumbai's busiest airport terminal positions it to capture both local and visiting EV users. According to Financial Express, the location provides "clean mobility accessible to frequent flyers, hotel guests, and professionals" in one of the city's most congested business districts. </small><a href="https://www.financialexpress.com/auto/electric-vehicles/world-ev-day-tata-motors-tata-power-join-hands-to-launch-new-charging-hub-at-mumbai-airport/3971710/" class="read-more-link">Read More</a></li>
+                <li><strong>India–EU Trade Talks Gain Momentum with Year-End Deadline in View:</strong> <span class="data-highlight">India</span> and the <span class="data-highlight">European Union</span> are intensifying efforts to close gaps in their stalled <span class="data-highlight">trade negotiations</span>, targeting a deal by the end of 2025. While progress has been made across 11 of 23 chapters, on digital trade, IP, and dispute resolution, points of contention remain, including India's stance on agriculture and dairy, and EU demands for broader access in automobiles, alcohol, and stringent standards around environment and rules of origin.<br><small class="context-text"><strong>The Bigger Picture:</strong> A successful agreement would substantially boost bilateral trade and economic integration. It could alleviate India’s reliance on more adversarial trade relationships, notably amid U.S. tariff pressures. </small><a href="https://www.reuters.com/world/india/india-eu-push-close-gaps-trade-talks-year-end-deadline-looms-2025-09-09/?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple 'Awe Dropping' Event:</strong> Apple launched the iPhone 17 series, Apple Watch 11, and AirPods Pro 3 at its major annual event. This marks a significant hardware refresh with AI-enabled features and new device form factors, positioning Apple at the center of premium mobile innovation ahead of rivals.<br><small class="context-text"><strong>The Bigger Picture:</strong> These launches set the direction for industry standards in device intelligence, design, and ecosystem integration, forcing competitors to accelerate their own AI and hardware efforts. <a href="https://indianexpress.com/article/technology/tech-news-technology/apple-awe-dropping-event-september-2025-full-list-of-products-expected-10234113/" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Google Search AI Mode Expands in India:</strong> Google’s AI-powered search expands to Hindi and four more languages, gaining traction among Indian users. <br><small class="context-text"><strong>The Bigger Picture:</strong> Enhanced local language technology increases Google’s market share and deepens engagement, pushing regional competitors to up their AI game. <a href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://indianexpress.com/article/technology/tech-news-technology/google-search-ai-mode-hindi-support-rolling-out-now-10238867/&ved=2ahUKEwjBrI_BmsyPAxXEdPUHHbMhLdoQvOMEKAB6BAgWEAE&usg=AOvVaw0WpWy2ODQ4LQqIaONWLCDx" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Google Avoids Breakup, but Must Reopen Search Dispatch:</strong> A U.S. judge ruled against breaking up Google, allowing it to maintain control over Chrome and Android. Nonetheless, Google must cease exclusive search-deal contracts and share more data with competitors. <br><small class="context-text"><strong>The Bigger Picture:</strong> This court win shields Google from existential restructuring, while new data-sharing rules may empower rivals. The conditional relief enables continued monetization of default search partnerships, but under increased scrutiny. <a href="https://www.theguardian.com/technology/2025/sep/08/google-antitrust-apocalypse?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Apple's Wearables Hit $100 Billion Revenue:</strong> Apple Watch's lifetime revenue has surpassed $100 billion as the company prepares to introduce Watch Series 11, Ultra 3, and SE 2025. <br><small class="context-text"><strong>The Bigger Picture:</strong> The milestone underscores the strategic value of wearables in Apple’s ecosystem. New models will likely enhance health and connectivity features, reinforcing customer retention and services revenue amid rising competition. <a href="https://timesofindia.indiatimes.com/technology/tech-news/apple-watch-revenue-surpass-100-billion-in-q2-2025-what-are-biggest-challenges-that-worlds-most-popular-smartwatch-faces-as-apple-is-set-to-launch-new-models-on-september-9/articleshow/123780533.cms?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Accenture acquires IAMConcepts to expand cybersecurity in Canada:</strong> Accenture has acquired IAMConcepts, a Canadian identity and access management firm, enhancing its cybersecurity capabilities in a key market.<br><small class="context-text"><strong>The Bigger Picture:</strong>  Strengthening cybersecurity offerings enables Accenture to tap growing demand for digital trust services amid rising cyber threats, reinforcing its position in the global consulting landscape. <a href="https://newsroom.accenture.com/news/2025/accenture-acquires-identity-and-access-management-company-iamconcepts-to-expand-cybersecurity-footprint-in-canada?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>M&A surge: Goldman Sachs reports “massive pick-up”:</strong> Goldman CEO David Solomon noted a resurgence in M&A activity, with broader banks like BofA projecting a 10–15% bump in investment banking revenue. <br><small class="context-text"><strong>The Bigger Picture:</strong> After a period of lull, companies are now resuming strategic moves such as acquisitions, IPOs, and capital raising, signaling renewed corporate confidence and fueling investment banking revival. <a href="https://www.fnlondon.com/articles/goldman-sachs-ceo-points-to-massive-pick-up-in-m-a-work-c820520c?utm_source=chatgpt.com" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Nebius Group Stock Surges Nearly 44% on $17.4 Billion AI Deal with Microsoft:</strong> Nebius shares climbed to record highs after clinching a $17.4 billion agreement to supply AI infrastructure to Microsoft over a multi-year period. The deal may expand to $19.4 billion if demand rises. This provides Nebius with accelerated revenue visibility and de-risks its capacity expansion strategy.<br><small class="context-text"><strong>The Bigger Picture:</strong> The agreement underscores the urgency with which hyperscalers are securing AI compute capabilities. For Nebius, the contract transforms it into a premium tier AI infrastructure player, likely driving higher valuations and attracting more hyperscaler partnerships. <a href="https://www.reuters.com/business/nebius-leaps-after-174-billion-ai-computing-deal-with-microsoft-2025-09-09/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>JPMorgan Elevates Three Senior Insiders as Global Investment Banking Chairs Amid M&A Boom:</strong> JPMorgan appointed Howard Chen, Charlie Dupree, and Fred Turpin to elevated roles leading its global investment banking division. The reshuffle aims to capitalize on a surge in M&A activity, with deal volumes reaching $2.6 trillion in the first seven months of the year. <br><small class="context-text"><strong>The Bigger Picture:</strong> These promotions signal JPMorgan's bullish stance on sustained deal flow. Stronger leadership may sharpen strategic execution and client coverage, positioning the bank to grab more advisory mandates. <a href="https://www.reuters.com/business/finance/jpmorgan-elevates-three-insiders-global-investment-banking-chairs-ma-revival-2025-09-09/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong> Godrej Consumer Expects Consumer-Level Price Drops Soon:</strong> Godrej Consumer Products’ MD stated that price reductions are expected to reach consumers by early to mid-next month, once updated MRPs work their way through distribution and retail channels. Short-term disruptions are anticipated due to legacy high-MRP inventory. <br><small class="context-text"><strong>The Bigger Picture:</strong> Gradual price normalization could soothe inflationary pressures and spark discretionary purchases. However, traders must navigate margin compression during transition and ensure pricing integrity across formats to preserve consumer trust. <a href="https://brandequity.economictimes.indiatimes.com/amp/news/marketing/consumers-to-see-reduced-prices-of-fmcg-products-by-next-month-gcpl-md/123780917" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Magnum Ice Cream Unit Charts Growth Ahead of Spin-off: </strong> Unilever’s planned November spin-off of its ice cream arm, soon to rebrand as the Magnum Ice Cream Company, revealed targets of 3–5% organic annual sales growth, outpacing its prior 3% historical average. The unit governs over a fifth of the $88 billion global ice cream market, including brands like Magnum, Ben & Jerry’s, Wall’s, and Cornetto. <br><small class="context-text"><strong>The Bigger Picture:</strong> By carving out a pure-play ice cream business, Unilever is positioning the unit for sharper operational focus and investor clarity. If Magnum meets its medium-term growth and margin targets, the spin-off could unlock value and underscore the merits of brand-focused portfolios. <a href="https://www.reuters.com/business/unilever-expects-magnum-ice-cream-sales-growth-3-5-after-spin-off-2025-09-09/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>French Government Collapses:</strong> In France, Prime Minister François Bayrou was ousted in a parliamentary confidence vote, ushering in the collapse of yet another government. President Emmanuel Macron is now seeking his fifth prime minister in under two years.<br><small class="context-text"><strong>The Bigger Picture:</strong> The political instability undermines investor confidence and hampers economic momentum just as France grapples with rising public debt and deficit concerns. Macron’s search for a new prime minister may offer an opportunity to recalibrate policies, but a fragmented parliament makes governance and consensus-building increasingly challenging. <a href="https://www.reuters.com/world/europe/frances-macron-seeks-new-prime-minister-after-governments-collapse-2025-09-09/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>Political Upheaval in Nepal Amid Youth-Led Protests: </strong>On September 9, 2025, Nepal was rocked by unprecedented unrest as Prime Minister K.P. Sharma Oli resigned, bowing to pressure from Gen Z protesters who defied an indefinite curfew amid nationwide anti-corruption demonstrations. <br><small class="context-text"><strong>The Bigger Picture:</strong>  This marks one of the most severe crises Nepal has faced in decades, driven by youthful disillusionment with corruption, unemployment, and limited freedoms. Regional powers like India, with deep economic and strategic ties to Nepal, are watching closely as the situation could impact bilateral relations and border stability. <a href="https://www.reuters.com/world/asia-pacific/young-anti-corruption-protests-force-nepal-pm-oli-quit-2025-09-09/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong> Israel's Airstrike on Hamas Leadership in Doha:</strong> The Israeli military claimed responsibility for an assassination-style airstrike targeting Hamas political leaders in Doha, Qatar, conducted during a U.S.-facilitated ceasefire negotiation. Qatar condemned the action as a breach of international law. <br><small class="context-text"><strong>The Bigger Picture:</strong> The airstrike caused a sharp deterioration in Israel–Qatar diplomatic relations, undermining trust in conflict mediation processes. Investor anxiety was reflected in surging gold prices and spiking oil, signaling financial markets’ sensitivity to regional instability. <a href="https://www.specialeurasia.com/2025/09/09/israel-hamas-strike-doha/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>South African President Ramaphosa Urges BRICS-Led Multilateralism:</strong>  President Cyril Ramaphosa called upon BRICS nations to spearhead a push for strengthened multilateralism and fairer global trade systems.<br><small class="context-text"><strong>The Bigger Picture:</strong> This signals growing geopolitical traction for non-Western economic blocs as alternatives to Western-led institutions. This adds momentum to debates over global governance legitimacy and equitable economic frameworks. <a href="https://www.eurasiareview.com/09092025-south-africas-president-ramaphosa-calls-for-strengthened-multilateralism-equitable-global-trade/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong> China’s SCO Summit Underscores Shift in Global Order:</strong> The Shanghai Cooperation Organization Summit in Tianjin showcased China’s evolving strategy to create coalitions of “aggrieved” states, challenging the Western-led global order.<br><small class="context-text"><strong>The Bigger Picture:</strong> Multilateralism may redefine itself, not as Western-aligned, but as multipolar, with China steering new regional norms. Countries outside Western spheres may find strategic slack to align or hedge, especially in Asia, Eurasia, and emerging markets. <a href="https://asiatimes.com/2025/09/chinas-grand-global-plan-on-full-display-at-sco-summit/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">₹1.35 lakh crore</div>
+            <p class="content-text">The total advertising expenditure (AdEx) is projected to see a significant 14% growth in 2025, reaching an estimated ₹1.35 lakh crore. </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

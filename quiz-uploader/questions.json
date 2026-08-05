@@ -1,0 +1,90 @@
+{
+"varc": [
+   {
+  "passage": {
+    "source": "Synthesized from anthropology, cultural history, and environmental philosophy (Claude Lévi-Strauss, Bruno Latour, Dipesh Chakrabarty, contemporary Anthropocene studies)",
+    "has_appeared": false,
+    "passage_text": "Few ideas have shaped modern consciousness more deeply than that of progress. From the Enlightenment onward, progress has been imagined as humanity’s ascent from ignorance to knowledge, scarcity to abundance, superstition to reason. This narrative binds science, economics, and morality into a single temporal arc: the future will surpass the past. Yet recent decades have strained this conviction. Climate change, mass extinction, and technological risk suggest that the very forces once hailed as engines of progress—industrialization, rationalization, and expansion—may now imperil the planet that sustains them. The Anthropocene, the epoch in which human activity becomes a geological force, renders the story of progress morally ambiguous.\n\nFor classical anthropologists such as Lewis Henry Morgan, cultures were ranked along a linear scale from 'savagery' to 'civilization,' with the West representing the apex of development. Twentieth-century anthropology, led by figures like Franz Boas and Claude Lévi-Strauss, dismantled this hierarchy, arguing for cultural relativism: societies differ, but none can claim universal superiority. Yet even relativism was haunted by the ghost of progress. The very act of rejecting hierarchy presupposed that intellectual tolerance was itself an advance. Thus, progress reasserted itself as a meta-narrative of liberation from ethnocentrism.\n\nBruno Latour and other contemporary theorists argue that modernity’s separation of 'nature' and 'society' is the core of its crisis. By imagining nature as external to human history, modern progress positioned humanity as master rather than participant in ecological systems. The Anthropocene collapses this divide: humans and nonhumans now co-produce planetary conditions. Technological optimism—belief in innovation as perpetual remedy—falters when innovation itself drives instability. The moral tension lies in the paradox that human ingenuity, once source of emancipation, has become agent of vulnerability.\n\nThis paradox complicates ethics. If every act of improvement carries potential harm at planetary scale, how can moral judgment proceed? Dipesh Chakrabarty observes that the Anthropocene forces a double perspective: humans as political agents within history and as biological species beyond it. Justice, once confined to inter-human relations, must now include nonhuman life and future generations. Yet such expansion dilutes responsibility. The diffusion of agency—billions of small actions aggregating into global consequence—renders accountability opaque. Progress, once moralized as intentional benevolence, becomes ambiguous when harm emerges from collective success.\n\nStill, the idea of progress cannot simply be abandoned. It organizes hope, motivates reform, and underwrites the very critique of its excesses. The challenge is to reconceive progress without teleology—to see it not as a linear ascent but as an ethical practice of maintenance, repair, and coexistence. Instead of measuring advancement by domination over nature or others, progress might be redefined as sustaining the conditions of shared flourishing. In this sense, ecological restraint and technological humility could mark a higher form of progress than conquest or growth.\n\nWhat follows is that the Anthropocene does not abolish progress but demands its transformation. The future can no longer be imagined as automatic improvement but as moral task: to reconcile human creativity with planetary limits, knowledge with care, power with responsibility. The myth of endless ascent yields to a humbler narrative of continuity—progress as stewardship rather than supremacy."
+},
+    "questions": [
+      {
+        "question_text": "Which of the following best summarizes the author’s central argument?",
+        "options": [
+          "That the idea of progress has been entirely discredited by environmental crises and should be abandoned as a relic of modern hubris.",
+          "That progress, though historically associated with domination and hierarchy, can be reimagined as an ethical practice of coexistence and stewardship in the Anthropocene.",
+          "That modernity’s belief in scientific and technological advancement remains fully justified, since innovation continues to guarantee human improvement.",
+          "That relativism in anthropology proves that no culture has ever advanced morally or materially beyond any other."
+        ],
+        "answer": "That progress, though historically associated with domination and hierarchy, can be reimagined as an ethical practice of coexistence and stewardship in the Anthropocene.",
+        "solution": "Option B is correct: the passage concludes that progress must be redefined ethically, not abandoned. \\n- Option A is wrong: author rejects nihilism. \\n- Option C is wrong: technological optimism is critiqued. \\n- Option D is wrong: relativism is discussed but transcended. \\nThus, B captures the central argument.",
+        "question_format": "mcq"
+      },
+      {
+        "question_text": "According to the passage, all of the following contribute to the moral crisis of progress EXCEPT:",
+        "options": [
+          "That industrial and technological expansion now threatens ecological stability.",
+          "That the diffusion of agency in global systems obscures individual accountability for harm.",
+          "That relativism in anthropology permanently eliminated belief in progress as a guiding value.",
+          "That the separation of nature and society has led to domination rather than coexistence."
+        ],
+        "answer": "That relativism in anthropology permanently eliminated belief in progress as a guiding value.",
+        "solution": "Option C is correct as the EXCEPT: relativism did not eliminate progress; it reintroduced it as tolerance’s meta-narrative. \\n- Option A is true: ecological threat discussed. \\n- Option B is true: diffusion of agency obscures responsibility. \\n- Option D is true: Latour’s critique of nature/society divide. \\nThus, C is unsupported.",
+        "question_format": "mcq"
+      },
+      {
+        "question_text": "The passage implies which of the following about moral responsibility in the Anthropocene?",
+        "options": [
+          "That it must expand beyond human societies to include nonhuman life and future generations, even if doing so complicates accountability.",
+          "That it should retreat to local and individual concerns, since global harms cannot be traced or mitigated effectively.",
+          "That it depends primarily on technological innovation to repair environmental damage caused by human progress.",
+          "That it can be adequately managed through traditional legal frameworks confined to nation-states."
+        ],
+        "answer": "That it must expand beyond human societies to include nonhuman life and future generations, even if doing so complicates accountability.",
+        "solution": "Option A is correct: explicitly derived from Chakrabarty’s dual perspective and discussion of expanding justice. \\n- Option B is wrong: retreat to localism rejected. \\n- Option C is wrong: technological optimism questioned. \\n- Option D is wrong: national law deemed inadequate. \\nThus, A is the right inference.",
+        "question_format": "mcq"
+      },
+      {
+        "question_text": "Which of the following, if true, would most weaken the author’s claim that progress can be redefined as ethical stewardship rather than domination?",
+        "options": [
+          "Empirical evidence shows that economic growth and environmental degradation have remained inseparable across all models of development despite attempts at 'green' innovation.",
+          "Studies find that sustainable technologies reduce emissions while maintaining living standards across multiple regions.",
+          "Public opinion surveys reveal growing support for ecological restraint and responsibility as indicators of progress.",
+          "Historical data demonstrate that societies prioritizing repair and maintenance over expansion still achieve significant cultural flourishing."
+        ],
+        "answer": "Empirical evidence shows that economic growth and environmental degradation have remained inseparable across all models of development despite attempts at 'green' innovation.",
+        "solution": "Option A is correct: if growth and harm are inseparable, redefining progress as stewardship becomes infeasible, weakening the claim. \\n- Option B is wrong: supports redefinition’s viability. \\n- Option C is wrong: indicates acceptance of ethical stewardship. \\n- Option D is wrong: provides precedent consistent with author’s proposal. \\nThus, A most weakens the author’s position.",
+        "question_format": "mcq"
+      }
+  ]
+}
+],
+
+  "qa": [
+  {
+    "question_format": "mcq",
+    "difficulty": "Very-Hard",
+    "question_text": "How many integers between 1 and 1000 (inclusive) are divisible by exactly one of 3 or 5?",
+    "options": ["$466$", "$467$", "$468$", "$469$"],
+    "answer": "$467$",
+    "solution": "Divisible by 3: $\\lfloor1000/3\\rfloor=333$.\\nDivisible by 5: $\\lfloor1000/5\\rfloor=200$.\\nDivisible by both (15): $\\lfloor1000/15\\rfloor=66$.\\nExactly one of 3 or 5 = $333 + 200 - 2(66) = 467$.\\nHence, $$\\boxed{467.}$$"
+  }
+
+],
+"va": [
+    
+    
+    {
+      "question_format": "mcq",
+      "difficulty": "Hard",
+      "question_text": "The sentence given below is to be placed in one of the four blanks in the paragraph. Choose the option that indicates the most logical placement.\n\n**Sentence:** Both are concerned with the allocation of scarce resources, but they operate through different mechanisms.\n\n**Paragraph:** In public policy, there is often a debate between the merits of markets and hierarchies as coordinating mechanisms for economic activity. __(1)__ Markets coordinate behavior through the price mechanism, using voluntary exchange and competition. __(2)__ Hierarchies, such as firms or government bureaucracies, coordinate behavior through authority, planning, and command. __(3)__ Transaction cost economics, as developed by Oliver Williamson, argues that the choice between them is determined by which structure can govern a given transaction more efficiently. __(4)__ For simple, non-repetitive transactions, markets are often superior, but for complex transactions involving specific investments, hierarchies may be more efficient at mitigating opportunism.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "1",
+      "solution": "The paragraph compares markets and hierarchies as coordinating mechanisms. The sentence to be placed serves as a bridge, linking the general statement of the debate to the specific definitions of the two concepts.\n- The first sentence of the paragraph introduces the two subjects of comparison: 'markets and hierarchies.'\n- **Placement at (1) is the correct choice.** The placed sentence perfectly follows the introduction. 'Both' refers to markets and hierarchies. It states their shared concern ('allocation of scarce resources') and then provides the axis of comparison ('they operate through different mechanisms'). The sentences immediately following blank (1) then execute this comparison perfectly, first explaining the market's mechanism and then the hierarchy's mechanism.\n- Placing the sentence later would be illogical, as the definitions of the two mechanisms would appear before the reader is told that the difference in mechanism is the key point of comparison."
+    }
+  ]
+}

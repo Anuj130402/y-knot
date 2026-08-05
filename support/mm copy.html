@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 6em; /* Adjusted for longer text */
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+
+        .implication-data1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2em;
+            font-weight: 750;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 10em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Saturday, August 9, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">U.S. Imposes Steep Tariffs on Indian Goods, Disrupting Growth and Trade Outlook</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">50%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">On August 7, the U.S. announced an additional 25-percentage-point tariff on Indian-origin goods,bringing the total to 50%, one of the highest for any trading partner,citing India’s continued imports of discounted Russian oil. This effective hike, to be phased in over the next three weeks, marks a sharp escalation in trade tensions.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">0.3 ppt</div>
+                        <div><strong>Sector Impact:</strong> Growth Hit: Moody’s warns that India’s real GDP growth forecast of <strong>6.3%</strong> for FY 2025–26 could be trimmed by <strong>0.3 percentage points</strong> due to export headwinds, undermining macroeconomic momentum.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$900 million</div>
+                        <div><strong>Investment Outflows and Fiscal Strain:</strong> Foreign portfolio investors have pulled $900 million in August alone, after <strong>$2 billion</strong> in July. The government may face pressure to support exporters or adjust deficit targets, risking fiscal discipline.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">$101 B</div>
+                        <div><strong>Targeted Value:</strong> Indian Electronics and high-value manufacturing ($101 B),critical to India’s industrial ambitions, may see investment pullback and lost competitiveness due to this elevated tariff differential versus other Asia-Pacific producers. <a href="https://www.reuters.com/world/india/moodys-warns-us-tariffs-may-hurt-indias-manufacturing-push-slow-growth-2025-08-08/?utm_source=chatgpt.com" class="read-more-link">Read More</a></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value decrease">24,363.30 (📉 -0.95%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value increase">44,175.61 (📈 +0.47%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,450.02 (📈 +0.98%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value decrease">9,095.73 (📉 -0.06%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">41,820.48 (📈 +1.85%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>SBI Q1 Profit:</strong> SBI reported a robust <span class="data-highlight">12.5%</span> YoY rise in standalone Q1 profit, crossing <span class="data-highlight">₹19,160 crore</span>.<br><small class="context-text"><strong>The Bigger Picture:</strong> Strong loan growth and interest margins showcase banking sector resilience, reinforcing confidence in India’s credit cycle.</small></li>
+                <li><strong>Nestlé India:</strong> Declared a record date for its inaugural <span class="data-highlight">1:1</span> bonus share issue, doubling equity for shareholders at no cost.<br><small class="context-text"><strong>The Bigger Picture:</strong> Exhibits strong balance sheet and amplifies investor engagement,especially appealing amid retail liquidity hunting.</small></li>
+                <li><strong>Bajaj Auto:</strong> Goldman Sachs retained a “buy” rating and <span class="data-highlight">₹9,500</span> target, despite rare-earth shortages restricting EV production.<br><small class="context-text"><strong>The Bigger Picture:</strong> Reflects optimism in long-term demand for EVs, and belief in Bajaj’s resilient margins and portfolio strength.</small></li>
+                <li><strong>Forex Reserves Slide:</strong> RBI intervention led to sharp weekly fall in forex reserves, the steepest drop of 2025, to stabilize the rupee.<br><small class="context-text"><strong>The Bigger Picture:</strong> Reveals proactive central bank defense in turbulent trade climate, keeping currency volatility in check. </small><a href="https://economictimes.indiatimes.com/industry/cons-products/electronics/us-tariffs-force-indian-electronics-makers-to-explore-new-markets-amidst-pricing-challenges/articleshow/123195819.cms?utm_source=chatgpt.com" class="read-more-link">Read More</a></li>
+                <li><strong>TCS Layoffs:</strong> TCS announced layoffs affecting over 12,000 staff, citing AI transformation in outsourcing.<br><small class="context-text"><strong>The Bigger Picture:</strong> Signals structural shifts in India’s IT staffing model; automation and AI replacing traditional delivery models, compelling reskilling.</small></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple’s $600 billion U.S. manufacturing spree:</strong> Apple is launching a massive $600 billion investment over four years to revitalize U.S. production,with partners like TSMC, Samsung, Corning, and TI.<br><small class="context-text"><strong>The Bigger Picture:</strong> Reinforces a strategic pivot toward reshoring tech supply chains amid geopolitical risks, potentially reshaping global production dynamics. </small><a href="https://technologymagazine.com/news/this-weeks-top-five-stories-in-technology-08-august-2025?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></div></li>
+                <li><div class="list-number">2</div><div><strong>Salesforce & ServiceNow invest $1.5B in Genesys:</strong> The two enterprise giants have jointly funneled $1.5 billion into AI-powered customer experience firm Genesys.<br><small class="context-text"><strong>The Bigger Picture:</strong> Marks a consolidation of AI tools into enterprise platforms, positioning AI as a core differentiator in customer engagement globally. <a href="https://technologymagazine.com/news/this-weeks-top-five-stories-in-technology-08-august-2025?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">3</div><div><strong>Nasdaq hits record high as tech momentum surges:</strong> The Nasdaq hit a record closing high for the second consecutive day, led by strong tech stocks and rate-cut optimism.<br><small class="context-text"><strong>The Bigger Picture:</strong> Signals renewed confidence in technology sector growth and investor appetite, even amid broader macroeconomic uncertainty. <a href="https://www.reuters.com/business/nasdaq-posts-record-closing-high-with-tech-gains-rate-cut-optimism-2025-08-08/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">4</div><div><strong>Tech labor cuts surge globally:</strong> Major firms,including Intel, Meta, Microsoft, and BlackRock, are laying off thousands as AI automation reshapes the labor landscape.<br><small class="context-text"><strong>The Bigger Picture:</strong> Highlights a painful pivot: while short-term layoffs shake economies, long-term gains may come from deeper AI-driven value creation. <a href="https://www.businessinsider.com/recent-company-layoffs-laying-off-workers-2025?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">5</div><div><strong>Wells Fargo rolls out AI agents via Google Cloud:</strong> Wells Fargo extended its tie-up with Google Cloud to deploy AI agents for workflow automation and decision support.<br><small class="context-text"><strong>The Bigger Picture:</strong> Illustrates how financial services are embedding AI into core operations, fast-tracking enterprise digitalization. <a href="https://www.fintechfutures.com/fintech/fintech-futures-top-five-news-stories-of-the-week-8-august-2025?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">6</div><div><strong>Apple scouts AI acquisitions to supercharge Siri:</strong> Apple is exploring M&A options—especially with Thinking Machines Lab, to reinvent Siri via AI capabilities.<br><small class="context-text"><strong>The Bigger Picture:</strong> A targeting of AI talent underscores the high stakes in voice UI and personal assistant dominance. <a href="https://www.businessinsider.com/tech-memo-apple-ai-shopping-list-job-offer-meta-openai-2025-8?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">7</div><div><strong>Cybersecurity firms cautious amid macro pressures:</strong> Despite solid revenues, names like Check Point and Rapid7 cited macroeconomic jitters and tariff-induced budget delays in their forward guidance.<br><small class="context-text"><strong>The Bigger Picture:</strong> Even mission-critical tech sectors like security aren’t insulated from cost-constrained decision-making. <a href="https://www.wsj.com/articles/cyber-companies-wary-of-broader-economic-challenges-8e4418bd?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">8</div><div><strong>TSMC posts 22.5% MoM revenue jump; AI chips drive demand:</strong> Taiwan’s chipmaker saw July revenue climb 22.5% MoM, thanks to surging AI chip volume.<br><small class="context-text"><strong>The Bigger Picture:</strong> Underscores entrenched AI infrastructure demand, while chipmakers benefit from rapid deployment at hyperscale. <a href="https://www.investopedia.com/5-things-to-know-before-the-stock-market-opens-august-8-2025-11787404?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">9</div><div><strong>Gold futures rally on tech-market optimism and tariffs:</strong> Gold futures set fresh highs as investors rotate into safe havens amid tech rallies and tension from new tariffs.<br><small class="context-text"><strong>The Bigger Picture:</strong> Reflects market bifurcation: bullish sentiment for tech equities, yet hedging via traditional assets. <a href="https://www.theguardian.com/business/live/2025/aug/08/gold-spike-trump-tariffs-on-bars-ftse-stock-market-news-business-live?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">10</div><div><strong>Oil dives, steepest weekly drop since June:</strong> Crude markets tumbled over 4–5% weekly, with WTI and Brent slipping amid global demand fears tied to tariffs.<br><small class="context-text"><strong>The Bigger Picture:</strong> Highlights interconnected fragility: trade policy shocks ripple across commodity markets and energy security. <a href="https://www.reuters.com/business/energy/oil-set-steepest-weekly-losses-since-june-tariffs-cloud-demand-outlook-2025-08-08/?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Poland hints at “frozen” Russia–Ukraine conflict:</strong> PM Tusk said the war could transition into a “frozen” state, as leaders explore dialogue and a Trump–Putin summit looms.<br><small class="context-text"><strong>The Bigger Picture:</strong> Suggests shift toward de-escalation, even if temporary, amid EU pressure and shifting U.S. diplomacy. <a href="https://www.theguardian.com/world/live/2025/aug/08/trump-putin-deadline-day-russia-ukraine-wildfires-azerbaijan-armenia-latest-updates?utm_source=chatgpt.com" target="_blank" class="read-more-link">Read More</a></small></div></li>
+                <li><div class="list-number">2</div><div><strong>China Launches WTO Complaint Against US Tariffs:</strong> Following the US action against India, China has filed its own formal complaint at the WTO, condemning the US tariffs as a violation of international trade law.<br><small class="context-text"><strong>The Bigger Picture:</strong> This could align two of the world's largest economies against US trade policy, potentially leading to a more organized challenge to American protectionism.</small></div></li>
+                <li><div class="list-number">3</div><div><strong>US Crypto Regulation:</strong> The proposed "GENIUS Act" in the US aims to create a clear federal regulatory framework for stablecoins, a move that could significantly boost the corporate adoption of cryptocurrencies.<br><small class="context-text"><strong>The Bigger Picture:</strong> Regulatory clarity is the single biggest catalyst needed for the mainstreaming of digital assets, and this act could set a global precedent.</small></div></li>
+                <li><div class="list-number">4</div><div><strong>Missile Proliferation in Indo-Pacific:</strong> A new report warns that escalating missile proliferation in the Indo-Pacific is dangerously shifting regional security dynamics, increasing the risk of miscalculation and conflict.<br><small class="context-text"><strong>The Bigger Picture:</strong> This arms race is a direct consequence of rising US-China tensions and is forcing countries like Japan, South Korea, and Australia to significantly ramp up their defense capabilities.</small></div</li>
+                <li><div class="list-number">5</div><div><strong>Global Food Prices Spike on Black Sea Tensions:</strong> The FAO Food Price Index saw its sharpest monthly jump in over a year, driven by uncertainty over grain shipments from the Black Sea region.<br><small class="context-text"><strong>The Bigger Picture:</strong> This underscores the fragility of global food supply chains and how localized geopolitical conflicts can impact food security and inflation worldwide.</small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">6.4%</div>
+            <p class="content-text">India's projected real GDP growth for the financial year 2025-26, according to the Survey of Professional Forecasters released by the Reserve Bank of India.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

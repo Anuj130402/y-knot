@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y-Knot | B-School Prep</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #111827; }
+        .glass-effect { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .nav-shadow { box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2); }
+        .button-shadow { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- App Container -->
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="w-full sticky top-0 z-50 glass-effect nav-shadow">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="text-2xl font-bold tracking-wider"><a href="#">Y-KNOT</a></div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                    <a href="login.html" class="text-gray-300 hover:text-white transition duration-300">Daily Quiz</a>
+                    <a href="quant-hub.html" class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-all duration-300 button-shadow">Quant Cheatsheet</a>
+                </nav>
+                <div class="md:hidden"><button id="mobile-menu-button" class="focus:outline-none"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button></div>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+                <a href="#" class="block py-2 text-gray-300 hover:text-white">Home</a>
+                <a href="login.html" class="block py-2 text-gray-300 hover:text-white">Daily Quiz</a>
+                <a href="quant-hub.html" class="mt-2 block w-full text-center bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600">Quant Cheatsheet</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow">
+            <!-- Hero Section -->
+            <section class="relative text-center py-20 md:py-32 px-6 flex items-center justify-center" style="min-height: 70vh;">
+                <div class="absolute inset-0 z-0">
+                    <img src="/images/my-ghibli-image.jpg" onerror="this.onerror=null;this.src='https://placehold.co/1200x800/111827/667eea?text=Image+Not+Found';" alt="IIM Ahmedabad Ghibli Style" class="w-full h-full object-cover opacity-40">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-transparent to-transparent"></div>
+                </div>
+                <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">Daily Insights for MBA GDPIs</h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-10">Get curated newsletters and essential quant formulas delivered straight to your inbox. Ace your GDPI.</p>
+                    <button id="open-modal-button" class="glass-effect text-xl font-bold px-10 py-4 rounded-xl border-2 border-indigo-400 hover:bg-indigo-500 hover:border-indigo-500 transition-all duration-300 transform hover:scale-105 button-shadow">Subscribe Now</button>
+                </div>
+            </section>
+
+            <!-- Sample Newsletter Link Section -->
+            <section class="bg-gray-900 py-6">
+                <div class="container mx-auto text-center">
+                    <p class="text-gray-300 text-lg">
+                        <a href="mm.html" class="font-bold underline hover:text-indigo-400 transition-colors duration-300">Click here</a> to view a sample newsletter.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Four Cards Section -->
+            <section class="py-20 bg-gray-900">
+                <div class="container mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 text-center transform hover:-translate-y-2 transition-transform duration-300"><h3 class="text-xl font-bold mb-2">Daily Newsletters</h3><p class="text-gray-400">Curated news and analysis relevant for your interviews.</p></div>
+                        <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 text-center transform hover:-translate-y-2 transition-transform duration-300"><h3 class="text-xl font-bold mb-2">B-school Focus</h3><p class="text-gray-400">Specially designed for B-school students and people appearing in GDPI.</p></div>
+                        <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 text-center transform hover:-translate-y-2 transition-transform duration-300"><h3 class="text-xl font-bold mb-2">Data Pointers</h3><p class="text-gray-400">Summarized into key data points with no unnecessary info.</p></div>
+                        <div class="bg-gray-800 p-8 rounded-xl border border-gray-700 text-center transform hover:-translate-y-2 transition-transform duration-300"><h3 class="text-xl font-bold mb-2">Quant Cheatsheets</h3><p class="text-gray-400">All essential formulas for quick revision on the go.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KEY FEATURES SECTION -->
+            <section class="py-20 bg-gray-900">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-16">Key Features</h2>
+                    
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-12 mb-24">
+                        <div class="md:w-1/2"><img src="/images/img1.png" alt="Data-centric feature" class="rounded-xl shadow-lg w-full"></div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-3xl font-bold mb-4 text-indigo-400">Data-Centric & Fact-Driven:</h3>
+                            <p class="text-lg text-gray-300">The Newsletter goes beyond headlines, providing you with key statistics, economic indicators, and crucial data points that will give depth to your arguments in group discussions and interviews. Understand the 'why' behind the 'what.'</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-12 mb-24">
+                        <div class="md:w-1/2"><img src="/images/img2.png" alt="Easy to digest feature" class="rounded-xl shadow-lg w-full"></div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-3xl font-bold mb-4 text-indigo-400">Easy to Scan & Digest:</h3>
+                            <p class="text-lg text-gray-300">The newsletter is designed for maximum readability, featuring bullet points, clear headings, and concise summaries so you can absorb critical information in minutes. Get the gist without the fluff.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                        <div class="md:w-1/2"><img src="/images/img3.png" alt="Relevant insights feature" class="rounded-xl shadow-lg w-full"></div>
+                        <div class="md:w-1/2">
+                            <h3 class="text-3xl font-bold mb-4 text-indigo-400">No Redundant Info, Just Relevant Insights:</h3>
+                            <p class="text-lg text-gray-300">Filters out the noise and delivers only the most pertinent information for your GDPIs. Each piece of news and analysis is handpicked to equip you with powerful talking points and a strong knowledge base.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-800 py-6">
+            <div class="container mx-auto text-center text-gray-400">
+                <p>&copy; 2025 Y-Knot. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Subscription Modal -->
+    <div id="subscription-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 hidden">
+        <div class="glass-effect rounded-xl p-8 m-4 max-w-md w-full relative">
+            <button id="close-modal-button" class="absolute top-4 right-4 text-gray-300 hover:text-white text-3xl leading-none">&times;</button>
+            <h2 class="text-2xl font-bold text-center mb-6">Subscribe to Y-Knot</h2>
+            <form id="subscription-form">
+                <div class="mb-4"><label for="name" class="block text-gray-300 mb-2">Full Name</label><input type="text" id="name" name="name" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                <div class="mb-6"><label for="email" class="block text-gray-300 mb-2">Email Address</label><input type="email" id="email" name="email" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                <button type="submit" id="submit-button" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 transition-all duration-300 button-shadow">Join Now</button>
+            </form>
+            <div id="form-message" class="mt-4 text-center h-5"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Scripts -->
+    <script type="module">
+        // Import functions from the Firebase SDKs
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- Your web app's Firebase configuration ---
+        const firebaseConfig = {
+          apiKey: "AIzaSyDtGVfLDevQ38N4E1WoT2QCSplgdEvcGAE",
+          authDomain: "yknot-website.firebaseapp.com",
+          projectId: "yknot-website",
+          storageBucket: "yknot-website.firebasestorage.app",
+          messagingSenderId: "486662805555",
+          appId: "1:486662805555:web:6007869a132aedf0922b46"
+        };
+
+        // --- Initialize Firebase ---
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // --- Modal Toggle ---
+        const modal = document.getElementById('subscription-modal');
+        const openModalButton = document.getElementById('open-modal-button');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const body = document.body;
+        openModalButton.addEventListener('click', () => { modal.classList.remove('hidden'); body.classList.add('modal-open'); });
+        closeModalButton.addEventListener('click', () => { modal.classList.add('hidden'); body.classList.remove('modal-open'); });
+        modal.addEventListener('click', (e) => { if (e.target === modal) { modal.classList.add('hidden'); body.classList.remove('modal-open'); } });
+
+        // --- Form Submission with Firebase ---
+        const subscriptionForm = document.getElementById('subscription-form');
+        const formMessage = document.getElementById('form-message');
+        const submitButton = document.getElementById('submit-button');
+
+        subscriptionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value.toLowerCase();
+            
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            formMessage.innerHTML = '';
+
+            try {
+                // Use the email as the document ID and attempt to set the document
+                const subscriberRef = doc(db, "subscribers", email);
+                
+                // setDoc will create the document if it doesn't exist.
+                // Our security rule will block this if the document *does* already exist.
+                await setDoc(subscriberRef, {
+                    name: name,
+                    email: email,
+                    subscribedAt: new Date()
+                });
+                
+                formMessage.innerHTML = `<p class="text-green-400">Success! Thank you for subscribing.</p>`;
+                subscriptionForm.reset();
+                
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    body.classList.remove('modal-open');
+                    formMessage.innerHTML = '';
+                }, 2000);
+
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                // If the error code is 'permission-denied', it's because our rule blocked a duplicate.
+                if (error.code === 'permission-denied') {
+                    formMessage.innerHTML = `<p class="text-yellow-400">This email is already subscribed!</p>`;
+                } else {
+                    formMessage.innerHTML = `<p class="text-red-400">Error: Could not subscribe. Please try again.</p>`;
+                }
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Join Now';
+            }
+        });
+    </script>
+</body>
+</html>
+

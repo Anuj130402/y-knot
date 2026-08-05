@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The B-School Daily</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-color: #F4F4F7; /* Light Grey Background */
+            --card-color: #FFFFFF; /* White Card */
+            --border-color: #E2E8F0; /* Light Grey Border */
+            --text-primary: #1A202C; /* Almost Black */
+            --text-secondary: #4A5568; /* Dark Grey */
+            --accent-primary: #0A3D62; /* Dark Cerulean Blue */
+            --accent-secondary: #F97316; /* Vibrant Orange */
+            --color-increase: #22C55E;
+            --color-decrease: #EF4444;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newsletter-container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 35px;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-family: 'Lora', serif;
+            font-size: 4.5em;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-family: 'Lora', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin: 0;
+        }
+
+        .card-subtitle {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 7em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .content-heading {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .content-text, .context-text {
+            font-size: 1em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .context-text strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .implication-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .implication-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .implication-data {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            text-align: right;
+            min-width: 140px; /* Increased width to prevent overlap */
+        }
+        
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .market-item {
+            background: #F9FAFB;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .market-item .index { font-weight: 700; font-size: 1.1em; }
+        .market-item .value { font-size: 1.5em; font-family: 'Inter', sans-serif; }
+        .increase { color: var(--color-increase); }
+        .decrease { color: var(--color-decrease); }
+        
+        .news-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .news-list li {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .news-list .data-highlight {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.3em;
+            color: var(--accent-primary);
+            font-weight: 700;
+            <!--background-color: #FFFBEB;-->
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .global-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .global-list li {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .global-list li:last-child { border-bottom: none; }
+        
+        .global-list .list-number {
+            font-family: 'Lora', serif;
+            font-size: 3em;
+            color: var(--accent-primary);
+            text-align: center;
+        }
+        
+        .final-datapoint-card {
+            background: var(--accent-primary);
+            text-align: center;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .card-title {
+            color: #fff;
+        }
+        
+        .final-datapoint-card .hero-number {
+            font-size: 10em;
+            color: #fff;
+        }
+        
+        .final-datapoint-card .content-text {
+            font-size: 1.3em;
+            color: #E0F2FE;
+            max-width: 80%;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="newsletter-container">
+
+        <div class="header">
+            <h1>The B-School Daily</h1>
+            <p>Your Edge in Business & Beyond | Friday, August 8, 2025</p>
+        </div>
+
+        <!-- CARD 1: THE LEAD STORY -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">The Lead Story</h2>
+                <p class="card-subtitle">RBI Holds Repo Rate at 6.5%, Maintains "Withdrawal of Accommodation" Stance</p>
+            </div>
+            <div class="info-grid">
+                <div class="hero-number">6.5%</div>
+                <div>
+                    <p class="content-heading">The Development (What):</p>
+                    <p class="content-text">The RBI's Monetary Policy Committee (MPC) kept the benchmark repo rate unchanged at <strong>6.5%</strong> for the ninth consecutive time. The committee also voted by a 4:2 majority to retain its policy stance of "withdrawal of accommodation" to ensure inflation aligns with the target.</p>
+                </div>
+            </div>
+            <div>
+                <p class="content-heading">The Business Implication (Why it Matters):</p>
+                <ul class="implication-list">
+                    <li>
+                        <div class="implication-data">4.5%</div>
+                        <div><strong>Inflation Focus:</strong> The RBI maintained its CPI inflation forecast for FY26 at <strong>4.5%</strong>. The decision to hold rates underscores the central bank's unwavering focus on taming inflation, even as it acknowledges strong domestic growth momentum.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">7.2%</div>
+                        <div><strong>Growth Confidence:</strong> The MPC raised its real GDP growth projection for FY26 to <strong>7.2%</strong> from 7.0% earlier. This upward revision signals the RBI's confidence in the Indian economy's resilience and domestic demand drivers, reducing the immediate need for a rate cut to spur growth.</div>
+                    </li>
+                    <li>
+                        <div class="implication-data">4:2</div>
+                        <div><strong>Dissenting Voices:</strong> The <strong>4:2 vote</strong> on the policy stance (with two members voting for a change to "neutral") is a significant signal. It indicates a growing debate within the MPC about the future direction of monetary policy, hinting that a pivot in stance could be considered in upcoming meetings if inflation remains benign.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CARD 2: MARKET & CORPORATE PULSE -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Market & Corporate Pulse</h2>
+            </div>
+            <div class="market-grid">
+                <div class="market-item"><span class="index">NIFTY 50 🇮🇳</span><br><span class="value increase">24,596.15 (📈 +0.09%)</span></div>
+                <div class="market-item"><span class="index">DOW JONES 🇺🇸</span><br><span class="value decrease">43,968.64 (📉 -0.51%)</span></div>
+                <div class="market-item"><span class="index">NASDAQ 🇺🇸</span><br><span class="value increase">21,242.70 (📈 +0.35%)</span></div>
+                <div class="market-item"><span class="index">FTSE 100 🇬🇧</span><br><span class="value decrease">9,100.77 (📉 -0.69%)</span></div>
+                <div class="market-item"><span class="index">NIKKEI 225 🇯🇵</span><br><span class="value increase">41,059.15 (📈 +0.65%)</span></div>
+            </div>
+            <ul class="news-list">
+                <li><strong>Reliance Industries:</strong> Announced that its subsidiary, Reliance Retail, has entered into a master franchise agreement to bring the UK-based premium supermarket chain, Waitrose, to India.<br><small class="context-text"><strong>The Bigger Picture:</strong> This move intensifies competition in India's premium grocery segment, pitting Reliance directly against players like Tata's Star Bazaar and Nature's Basket.</small></li>
+                <li><strong>Tata Motors:</strong> Reported a robust <span class="data-highlight">15% YoY growth</span> in its global wholesales for July 2025, including Jaguar Land Rover, driven by strong demand for its passenger vehicle lineup.<br><small class="context-text"><strong>The Bigger Picture:</strong> The consistent growth in wholesales, especially for JLR, is a positive sign for the company's turnaround strategy and its focus on premiumization.</small></li>
+                <li><strong>HDFC Bank:</strong> The bank announced plans to raise up to <span class="data-highlight">₹50,000 Cr</span> through the issuance of bonds in the next 12 months to fund business growth and credit expansion.<br><small class="context-text"><strong>The Bigger Picture:</strong> This large-scale capital raise underscores the bank's aggressive growth plans post-merger and its confidence in the continued demand for credit in the Indian economy.</small></li>
+                <li><strong>Infosys:</strong> The company inaugurated its new state-of-the-art campus in Mihan, Nagpur, with an initial investment of <span class="data-highlight">₹1,200 Cr</span> and a seating capacity for 5,000 employees.<br><small class="context-text"><strong>The Bigger Picture:</strong> This investment in a Tier-II city is part of a broader industry trend to de-risk operations and tap into talent pools beyond the traditional metro hubs.</small></li>
+                <li><strong>Adani Green Energy:</strong> Commissioned a new <span class="data-highlight">250 MW</span> solar power project in Rajasthan, further solidifying its position as one of the world's largest renewable energy companies.<br><small class="context-text"><strong>The Bigger Picture:</strong> This rapid expansion is in line with India's ambitious renewable energy targets and the Adani Group's strategic focus on green energy as a core growth pillar.</small></li>
+            </ul>
+        </div>
+        
+        <!-- CARD 3: GLOBAL & TECH WATCH -->
+        <div class="card">
+             <div class="card-header">
+                <h2 class="card-title">Global & Tech Watch</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>Apple:</strong> The company is reportedly facing a new antitrust probe from the US Department of Justice, focusing on its App Store policies and its control over the mobile software ecosystem.<br><small class="context-text"><strong>The Bigger Picture:</strong> This adds to the mounting regulatory pressure on Apple globally, which could force significant changes to its highly profitable services business model.</small></div></li>
+                <li><div class="list-number">2</div><div><strong>Google:</strong> Unveiled "Project Astra," its vision for a universal AI agent that can see, hear, and understand the world in real-time, showcasing its next-generation multimodal AI capabilities.<br><small class="context-text"><strong>The Bigger Picture:</strong> This is Google's direct answer to OpenAI's GPT-4o, signaling that the future of AI assistants will be based on seamless, real-time interaction with the physical world.</small></div></li>
+                <li><div class="list-number">3</div><div><strong>NVIDIA:</strong> The stock continued its upward trend after several major investment banks raised their price targets, citing unabated demand for its AI chips from cloud service providers.<br><small class="context-text"><strong>The Bigger Picture:</strong> The sustained demand for NVIDIA's hardware is the clearest indicator of the massive, ongoing capital investment in building out the world's AI infrastructure.</small></div></li>
+                <li><div class="list-number">4</div><div><strong>Tesla:</strong> The company received approval from Chinese regulators to test its Full Self-Driving (FSD) software in Shanghai, a major step towards a wider rollout in its second-largest market.<br><small class="context-text"><strong>The Bigger Picture:</strong> A successful FSD launch in China would create a significant new high-margin revenue stream for Tesla and give it a competitive edge in the world's largest EV market.</small></div></li>
+                <li><div class="list-number">5</div><div><strong>Microsoft:</strong> Announced a new partnership with the London Stock Exchange Group to develop custom AI models for the financial services industry, aiming to create new data analytics tools.<br><small class="context-text"><strong>The Bigger Picture:</strong> This is a key example of a major tech company moving beyond general-purpose AI to create specialized, high-value models for specific industries like finance.</small></div></li>
+                <li><div class="list-number">6</div><div><strong>TikTok:</strong> The company is reportedly exploring the launch of a new photo-sharing app to compete directly with Instagram, signaling its ambition to expand beyond short-form video.<br><small class="context-text"><strong>The Bigger Picture:</strong> This move is a strategic attempt to capture more user time and ad revenue, but it also represents a significant challenge to Meta's dominance in social media.</small></div></li>
+                <li><div class="list-number">7</div><div><strong>Amazon Web Services (AWS):</strong> Announced a new <span class="data-highlight">$11 Billion</span> investment to build a new data center cluster in Germany to meet the growing demand for cloud services in Europe.<br><small class="context-text"><strong>The Bigger Picture:</strong> This highlights the ongoing "cloud race," where major providers are investing billions to expand their global infrastructure footprint and comply with data sovereignty regulations.</small></div></li>
+                <li><div class="list-number">8</div><div><strong>Intel:</strong> The company's stock faced pressure after a competitor, AMD, announced a new server chip that analysts believe could outperform Intel's offerings in both performance and power efficiency.<br><small class="context-text"><strong>The Bigger Picture:</strong> This reflects the intense competition in the data center chip market, where Intel's historical dominance is being challenged by rivals on multiple fronts.</small></div></li>
+                <li><div class="list-number">9</div><div><strong>SpaceX:</strong> Successfully launched and landed its Starship rocket for the fifth time, a critical milestone in its quest to develop a fully reusable launch system for missions to the Moon and Mars.<br><small class="context-text"><strong>The Bigger Picture:</strong> The development of a reusable Starship is poised to dramatically lower the cost of access to space, potentially enabling a new era of space exploration and commerce.</small></div></li>
+                <li><div class="list-number">10</div><div><strong>SoftBank:</strong> The Japanese investment giant reported a return to profitability in its latest quarterly earnings, driven by the strong performance of its portfolio company, Arm Holdings.<br><small class="context-text"><strong>The Bigger Picture:</strong> SoftBank's performance is often seen as a proxy for the health of the global tech startup ecosystem, and its return to profit signals a potential recovery in venture capital markets.</small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 4: GLOBAL OUTLOOK -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Geopolitical Outlook</h2>
+            </div>
+            <ul class="global-list">
+                <li><div class="list-number">1</div><div><strong>China-Taiwan Tensions:</strong> China's military conducted large-scale military drills encircling Taiwan, simulating a "joint blockade" in response to recent political developments in Taipei.<br><small class="context-text"><strong>The Bigger Picture:</strong> These drills are a form of "grey-zone" warfare, designed to intimidate and exhaust Taiwan's defenses without firing a shot, and they significantly raise the risk of miscalculation in the region.</small></div></li>
+                <li><div class="list-number">2</div><div><strong>US Inflation Data:</strong> The latest US Consumer Price Index (CPI) data showed a slight cooling of inflation, raising market hopes that the Federal Reserve may be able to begin cutting interest rates later this year.<br><small class="context-text"><strong>The Bigger Picture:</strong> The US Federal Reserve's interest rate decisions have a major impact on global capital flows, and a potential rate cut could lead to increased investment in emerging markets like India.</small></div></li>
+                <li><div class="list-number">3</div><div><strong>Russia-North Korea Pact:</strong> The two countries signed a new comprehensive strategic partnership agreement, which includes a mutual defense clause, deepening their alignment against the West.<br><small class="context-text"><strong>The Bigger Picture:</strong> This formalizes a growing alliance that is a major concern for the US and its allies, as it could involve North Korea supplying Russia with munitions for its war in Ukraine.</small></div></li>
+                <li><div class="list-number">4</div><div><strong>Brazil's Fiscal Policy:</strong> The Brazilian government announced a new set of fiscal measures aimed at controlling its budget deficit, a move praised by the IMF but which could face political opposition.<br><small class="context-text"><strong>The Bigger Picture:</strong> As a key emerging market, Brazil's fiscal health is closely watched by international investors, and these measures are crucial for maintaining market confidence.</small></div></li>
+                <li><div class="list-number">5</div><div><strong>Germany's Industrial Output:</strong> New data showed a surprising decline in German industrial production, raising concerns about the health of Europe's largest economy and the potential for a regional slowdown.<br><small class="context-text"><strong>The Bigger Picture:</strong> Germany's export-oriented economy is a bellwether for global trade, and its weakness could have ripple effects across the European Union and its trading partners.</small></div></li>
+            </ul>
+        </div>
+
+        <!-- CARD 5: THE DATA POINT -->
+        <div class="card final-datapoint-card">
+            <h2 class="card-title">The Data Point</h2>
+            <div class="hero-number">4.9%</div>
+            <p class="content-text">India's services PMI for July 2025. While still in expansionary territory, the reading moderated from the previous month, indicating a slight slowdown in the pace of growth for the dominant services sector.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
