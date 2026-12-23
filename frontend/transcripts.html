@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Interview Vault | Y-Knot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .vault-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.55) 0%, rgba(15, 23, 42, 0.78) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .vault-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(99, 102, 241, 0.65);
+            box-shadow: 0 12px 32px -10px rgba(99, 102, 241, 0.25);
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.45); border-radius: 9999px; }
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.65rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            padding-right: 2.25rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .mic-recording {
+            animation: pulse-ring 1.4s infinite;
+            background-color: #dc2626 !important;
+            border-color: #f87171 !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="text-indigo-400 hover:text-indigo-300 text-sm font-bold tracking-wide flex items-center gap-2 transition">
+                <span>&larr; Return to Headquarters</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
+                <a href="playbook.html" class="text-slate-300 hover:text-white transition">Guesstimates</a>
+                <a href="guesstimator_v4.html" class="text-slate-300 hover:text-white transition">AI Guesstimator</a>
+                <a href="quant-hub.html" class="text-slate-300 hover:text-white transition hidden sm:inline">Quant Hub</a>
+                <button id="open-profile-matcher-btn" type="button" class="px-3 py-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/20 transition flex items-center gap-1.5">
+                    <span>🎯 Match My Profile</span>
+                </button>
+                <button id="open-submit-modal-btn" type="button" class="px-3 py-1.5 rounded-full border border-indigo-400/40 bg-indigo-600/25 text-indigo-200 text-xs font-semibold hover:bg-indigo-600/40 transition">
+                    + Submit Transcript
+                </button>
+                <button id="saved-toggle-btn" type="button" class="px-3 py-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-300 text-xs font-semibold hover:bg-amber-500/20 transition flex items-center gap-1.5">
+                    <span>★ Saved</span>
+                    <span id="saved-count" class="bg-amber-400/20 px-1.5 py-0.5 rounded-full text-[11px]">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <!-- Hero -->
+        <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-widest mb-3">
+                GDPI Preparation Archive
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+                The Interview Vault
+            </h1>
+            <p class="text-slate-400 text-base sm:text-lg">
+                100+ Real-world transcripts from IIMs, XLRI, SPJIMR (SP Jain), and Top B-Schools — with Profile Matching, Analytics &amp; Mock PI Mode.
+            </p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <section class="glass-panel rounded-2xl p-5 sm:p-6 mb-6 shadow-2xl">
+            <div class="relative mb-4">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                    </svg>
+                </div>
+                <input
+                    id="search-input"
+                    type="text"
+                    placeholder="Search B-school (e.g. SP Jain, SPJIMR, BLACKI, IIMA), role, topic, or question..."
+                    class="w-full bg-slate-950/80 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 rounded-xl pl-12 pr-24 py-3.5 text-sm sm:text-base text-white placeholder-slate-500 outline-none transition"
+                >
+                <button
+                    id="clear-search-btn"
+                    type="button"
+                    class="hidden absolute inset-y-2 right-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition"
+                >
+                    Clear
+                </button>
+            </div>
+
+            <!-- Quick Search Suggestions -->
+            <div class="flex flex-wrap items-center gap-2 mb-5 text-xs">
+                <span class="text-slate-500 font-semibold uppercase tracking-wider mr-1">Quick Try:</span>
+                <button type="button" data-quick="SP Jain" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">SP Jain / SPJIMR</button>
+                <button type="button" data-quick="BLACKI" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">BLACKI IIMs</button>
+                <button type="button" data-quick="Guesstimate" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">Guesstimate</button>
+                <button type="button" data-quick="Fresher" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">Fresher</button>
+                <button type="button" data-quick="CFA" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">CFA</button>
+                <button type="button" data-quick="Stress" class="quick-chip px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-slate-300 transition">Stress Interview</button>
+            </div>
+
+            <!-- 4-Column Filter Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                    <label for="school-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">B-School</label>
+                    <select id="school-filter" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:border-indigo-500 outline-none">
+                        <option value="ALL">All B-Schools</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="verdict-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Verdict</label>
+                    <select id="verdict-filter" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:border-indigo-500 outline-none">
+                        <option value="ALL">All Verdicts</option>
+                        <option value="CONVERTED">Converted / Selected</option>
+                        <option value="WAITLISTED">Waitlisted</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="UNKNOWN">Not Mentioned</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="workex-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Work Experience</label>
+                    <select id="workex-filter" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:border-indigo-500 outline-none">
+                        <option value="ALL">All Experience Levels</option>
+                        <option value="FRESHER">Fresher (0 Months)</option>
+                        <option value="LT12">&lt; 1 Year (1–11 Months)</option>
+                        <option value="12TO24">1–2 Years (12–24 Months)</option>
+                        <option value="GT24">2+ Years (25+ Months)</option>
+                        <option value="OTHER">Entrepreneur / NGO / Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="topic-filter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Round / Focus Area</label>
+                    <select id="topic-filter" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:border-indigo-500 outline-none">
+                        <option value="ALL">All Rounds &amp; Topics</option>
+                        <option value="WAT">WAT (Written Ability Test)</option>
+                        <option value="GD_GE">GD / Group Exercise</option>
+                        <option value="EXTEMPORE">Extempore</option>
+                        <option value="GUESSTIMATE">Guesstimate / Case</option>
+                        <option value="FINANCE">Finance &amp; Economics</option>
+                        <option value="GK">Current Affairs &amp; GK</option>
+                        <option value="STRESS">Stress / Grilling</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- IDEA #1: Collapsible "Find Profiles Like Mine" Matcher Drawer -->
+            <div id="profile-matcher-panel" class="hidden mt-5 pt-5 border-t border-emerald-500/25">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wider flex items-center gap-2">
+                            <span>🎯 Find Profiles Like Mine</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Rank transcripts by similarity to your academics, percentile, background, and work experience.</p>
+                    </div>
+                    <button id="clear-profile-match-btn" type="button" class="text-xs font-semibold text-slate-400 hover:text-white underline">
+                        Clear Matcher
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                    <div>
+                        <label for="pm-acads" class="block text-[11px] font-semibold text-slate-400 mb-1">10th / 12th / Grad</label>
+                        <input id="pm-acads" type="text" placeholder="e.g. 9/8/7 or 92/88/79" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="pm-percentile" class="block text-[11px] font-semibold text-slate-400 mb-1">CAT / XAT / SNAP %ile</label>
+                        <input id="pm-percentile" type="number" step="0.01" min="50" max="100" placeholder="e.g. 98.5" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="pm-bg" class="block text-[11px] font-semibold text-slate-400 mb-1">Background</label>
+                        <select id="pm-bg" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:border-emerald-500 outline-none">
+                            <option value="ANY">Any Background</option>
+                            <option value="ENG">Engineering (GEM / GEF / B.Tech)</option>
+                            <option value="FIN">Commerce / CA / CFA / Finance</option>
+                            <option value="NON_ENG">Arts / Economics / Non-Eng</option>
+                            <option value="FEMALE">Female Candidate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pm-workex" class="block text-[11px] font-semibold text-slate-400 mb-1">Work-Ex (Months)</label>
+                        <input id="pm-workex" type="number" min="0" max="120" placeholder="0 for Fresher" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 outline-none">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                            <input id="pm-boost-converts" type="checkbox" checked class="rounded border-slate-600 text-emerald-500 focus:ring-emerald-500">
+                            <span>Prioritize Converts</span>
+                        </label>
+                        <button id="apply-profile-match-btn" type="button" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                            Match Profiles
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Status & Reset Row -->
+            <div class="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                <div class="flex flex-wrap items-center gap-2 text-slate-400">
+                    <span id="results-count" class="font-semibold text-white">Loading transcripts...</span>
+                    <span id="alias-hint" class="hidden px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs"></span>
+                    <span id="matcher-active-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold"></span>
+                </div>
+                <button id="reset-filters-btn" type="button" class="text-indigo-400 hover:text-indigo-300 font-semibold transition hidden">
+                    Reset all filters
+                </button>
+            </div>
+        </section>
+
+        <!-- IDEA #3: B-School Analytics Snapshot Cards -->
+        <section id="analytics-snapshot" class="hidden mb-8">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="analytics-heading" class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-indigo-300">
+                    Vault Analytics Snapshot
+                </h2>
+                <span id="analytics-sublabel" class="text-xs text-slate-500">Live insights from filtered transcripts</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Card 1: Top Repeated Topics -->
+                <div class="glass-panel rounded-2xl p-4">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-2">Top Repeated Themes (Click to Filter)</span>
+                    <div id="stat-top-themes" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Card 2: Recent WAT / GD / Extempore Prompts -->
+                <div class="glass-panel rounded-2xl p-4">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-2">WAT / GD / Extempore Prompts</span>
+                    <ul id="stat-sample-prompts" class="space-y-1.5 text-xs text-slate-300"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Grid -->
+        <section id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden glass-panel rounded-2xl p-12 text-center max-w-lg mx-auto my-8">
+            <p class="text-xl font-bold text-white mb-2">No matching transcripts found</p>
+            <p class="text-slate-400 text-sm mb-6">Try broadening your filters or searching by another B-school alias or topic.</p>
+            <button id="empty-reset-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
+                Clear Search &amp; Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Transcript Reader Modal -->
+    <div id="transcript-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+        <div class="glass-panel bg-slate-900/95 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap items-start justify-between gap-3 bg-slate-950/60">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modal-school" class="text-lg sm:text-xl font-extrabold text-white"></span>
+                        <span id="modal-verdict" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                    </div>
+                    <p id="modal-meta" class="text-xs sm:text-sm text-slate-400"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- IDEA #2 Trigger -->
+                    <button id="modal-practice-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold tracking-wide transition shadow-lg shadow-indigo-600/20">
+                        🎙️ Practice This Interview
+                    </button>
+                    <button id="modal-save-btn" type="button" title="Save transcript" class="px-3 py-1.5 rounded-lg border border-slate-700 hover:border-amber-400/50 text-xs font-semibold text-slate-300 hover:text-amber-300 transition">
+                        ☆ Save
+                    </button>
+                    <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-2xl leading-none flex items-center justify-center transition">&times;</button>
+                </div>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-sm sm:text-base">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Candidate Profile</span>
+                        <p id="modal-profile" class="text-slate-200 text-sm whitespace-pre-line"></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Work Experience</span>
+                        <p id="modal-workex" class="text-slate-200 text-sm whitespace-pre-line"></p>
+                    </div>
+                </div>
+
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+                <div class="border-t border-slate-800 pt-4">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-indigo-400 mb-3">Full Interview Transcript</span>
+                    <div id="modal-transcript" class="space-y-3 text-slate-200 leading-relaxed"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-xs sm:text-sm">
+                <button id="prev-transcript-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold transition">
+                    &larr; Previous
+                </button>
+                <span id="modal-position" class="text-slate-500 font-medium"></span>
+                <button id="next-transcript-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold transition">
+                    Next &rarr;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IDEA #2: "Practice This Interview" Mock PI Modal -->
+    <div id="mock-pi-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+        <div class="glass-panel bg-slate-900 border border-indigo-500/40 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 block">Interactive Mock PI Simulator</span>
+                    <h3 id="mock-school-title" class="text-lg font-extrabold text-white">Mock Interview</h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="mock-timer" class="px-3 py-1 rounded-lg bg-slate-800 text-indigo-300 font-mono text-sm font-bold">00:00</span>
+                    <button id="close-mock-btn" type="button" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-2xl leading-none flex items-center justify-center">&times;</button>
+                </div>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-5">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span id="mock-progress-label" class="font-bold text-indigo-300">Question 1 of 5</span>
+                    <span id="mock-speaker-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 font-semibold">Panelist</span>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                    <p id="mock-question-text" class="text-lg sm:text-xl font-bold text-white leading-snug"></p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="mock-answer-input" class="text-xs font-bold uppercase tracking-wider text-slate-400">Your Answer (Speak or Type)</label>
+                        <button id="mock-mic-btn" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-400/40 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 text-xs font-bold flex items-center gap-1.5 transition">
+                            <span>🎤</span>
+                            <span id="mock-mic-label">Dictate Answer</span>
+                        </button>
+                    </div>
+                    <textarea id="mock-answer-input" rows="5" placeholder="Click 'Dictate Answer' to speak aloud like a real PI, or type your response here..." class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl p-4 text-sm text-slate-200 outline-none"></textarea>
+                    <p id="mock-mic-status" class="text-[11px] text-slate-500 mt-1 hidden"></p>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <button id="mock-ai-eval-btn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                        ✨ Get AI Panelist Feedback
+                    </button>
+                    <button id="mock-reveal-btn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold transition">
+                        👁️ Compare Candidate's Actual Answer
+                    </button>
+                </div>
+
+                <!-- Candidate's Actual Answer Reveal -->
+                <div id="mock-actual-answer-box" class="hidden p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-sm">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Original Candidate's Response</span>
+                    <p id="mock-actual-answer-text" class="text-slate-200"></p>
+                </div>
+
+                <!-- AI Panelist Feedback Box -->
+                <div id="mock-feedback-box" class="hidden p-4 rounded-xl bg-slate-950 border border-indigo-500/30 space-y-2.5 text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300">Panelist Evaluation</span>
+                        <span id="mock-feedback-score" class="px-2.5 py-0.5 rounded-full bg-indigo-600/30 text-indigo-200 font-extrabold text-xs"></span>
+                    </div>
+                    <p id="mock-feedback-body" class="text-slate-300 leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between">
+                <button id="mock-prev-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-bold text-slate-200">&larr; Prev Question</button>
+                <button id="mock-next-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Next Question &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IDEA #4: Community "Submit Your Transcript" Modal (Auto-Redaction + Firestore) -->
+    <div id="submit-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
+        <div class="glass-panel bg-slate-900 border border-indigo-500/30 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/80">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 block">Community Vault Contribution</span>
+                    <h3 class="text-lg font-extrabold text-white">Submit Your Interview Experience</h3>
+                </div>
+                <button id="close-submit-btn" type="button" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-2xl leading-none flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="submit-transcript-form" class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="sub-school" class="block text-xs font-bold text-slate-300 mb-1">B-School *</label>
+                        <select id="sub-school" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-200 focus:border-indigo-500 outline-none">
+                            <option value="IIM Ahmedabad">IIM Ahmedabad</option>
+                            <option value="IIM Bangalore">IIM Bangalore</option>
+                            <option value="IIM Calcutta">IIM Calcutta</option>
+                            <option value="IIM Lucknow">IIM Lucknow</option>
+                            <option value="IIM Kozhikode">IIM Kozhikode</option>
+                            <option value="IIM Indore">IIM Indore</option>
+                            <option value="IIM Shillong">IIM Shillong</option>
+                            <option value="IIM Mumbai">IIM Mumbai</option>
+                            <option value="IIM CAP">IIM CAP</option>
+                            <option value="SPJIMR">SPJIMR (SP Jain)</option>
+                            <option value="XLRI BM">XLRI BM</option>
+                            <option value="XLRI HRM">XLRI HRM</option>
+                            <option value="MDI Gurgaon">MDI Gurgaon</option>
+                            <option value="IIFT Delhi">IIFT Delhi</option>
+                            <option value="SIBM Pune">SIBM Pune</option>
+                            <option value="FMS Delhi">FMS Delhi</option>
+                            <option value="ISB">ISB</option>
+                            <option value="OTHER">Other B-School...</option>
+                        </select>
+                        <input id="sub-school-other" type="text" placeholder="Enter B-School name" class="hidden mt-2 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none">
+                    </div>
+
+                    <div>
+                        <label for="sub-verdict" class="block text-xs font-bold text-slate-300 mb-1">Final Verdict</label>
+                        <select id="sub-verdict" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-slate-200 focus:border-indigo-500 outline-none">
+                            <option value="Not Mentioned">Awaited / Not Mentioned</option>
+                            <option value="Converted">Converted / Selected</option>
+                            <option value="Waitlisted">Waitlisted</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="sub-profile" class="block text-xs font-bold text-slate-300 mb-1">Academic &amp; Exam Profile *</label>
+                        <input id="sub-profile" type="text" required placeholder="e.g. 9/8/7, CAT 98.9%ile, GEM / CA" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:border-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="sub-workex" class="block text-xs font-bold text-slate-300 mb-1">Work Experience *</label>
+                        <input id="sub-workex" type="text" required placeholder="e.g. Fresher or 18 Months (Analytics)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:border-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="sub-transcript" class="text-xs font-bold text-slate-300">Interview Transcript (WAT / GD / Extempore / PI) *</label>
+                        <button id="sub-redact-btn" type="button" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">
+                            🛡️ Preview Auto-Redaction
+                        </button>
+                    </div>
+                    <textarea id="sub-transcript" rows="7" required placeholder="WAT Topic: ...&#10;P1: Tell me about yourself.&#10;Candidate: ...&#10;P2: ..." class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-xl p-3.5 text-slate-200 placeholder-slate-500 outline-none"></textarea>
+                    <p id="sub-redact-note" class="text-[11px] text-slate-400 mt-1">
+                        Privacy shield: Emails, phone numbers, handles, and explicit name mentions are automatically scrubbed before saving.
+                    </p>
+                </div>
+
+                <div id="sub-status-msg" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                    <button id="sub-copy-json-btn" type="button" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+                        Copy Redacted JSON
+                    </button>
+                    <button id="sub-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold uppercase tracking-wider transition">
+                        Submit Anonymously for Review
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="border-t border-white/10 py-6 text-center text-slate-500 text-xs">
+        <p>&copy; 2026 Y-Knot Interview Vault. Built for MBA GDPI Prep.</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Same Firebase project used by index.html newsletter signup
+        const firebaseConfig = {
+            apiKey: "AIzaSyDtGVfLDevQ38N4E1WoT2QCSplgdEvcGAE",
+            authDomain: "yknot-website.firebaseapp.com",
+            projectId: "yknot-website",
+            storageBucket: "yknot-website.firebasestorage.app",
+            messagingSenderId: "486662805555",
+            appId: "1:486662805555:web:6007869a132aedf0922b46"
+        };
+        const fbApp = initializeApp(firebaseConfig);
+        const fbDb = getFirestore(fbApp);
+
+        // Expose lightweight Firestore submit helper to main vault script
+        window.__submitPendingTranscript = async (record) => {
+            await addDoc(collection(fbDb, "pendingTranscripts"), {
+                ...record,
+                status: "pending_review",
+                submittedAt: serverTimestamp()
+            });
+        };
+    </script>
+
+    <script>
+        // Backend URL (automatically uses localhost if testing locally via 127.0.0.1/localhost)
+        const API_BASE_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+            ? "http://localhost:8000"
+            : "https://yknot-backend.onrender.com";
+
+        // =====================================================================
+        // 1. B-SCHOOL ALIAS & SYNONYM ENGINE
+        // =====================================================================
+        const SCHOOL_ALIASES = {
+            "SPJIMR": ["spjimr", "sp jain", "s p jain", "spjain", "s.p. jain", "s. p. jain", "sp jain mumbai", "spjimr mumbai", "bhavan", "bharatiya vidya bhavan"],
+            "IIM Ahmedabad": ["iim ahmedabad", "iima", "iim a", "iim-a", "ahmedabad", "wimwi"],
+            "IIM Bangalore": ["iim bangalore", "iimb", "iim b", "iim-b", "bangalore", "bengaluru", "iim bengaluru"],
+            "IIM Calcutta": ["iim calcutta", "iimc", "iim c", "iim-c", "calcutta", "iim kolkata", "kolkata", "joka"],
+            "IIM Lucknow": ["iim lucknow", "iiml", "iim l", "iim-l", "lucknow"],
+            "IIM Kozhikode": ["iim kozhikode", "iimk", "iim k", "iim-k", "kozhikode", "calicut", "iim calicut"],
+            "IIM Indore": ["iim indore", "iimi", "iim i", "iim-i", "indore", "planet i"],
+            "IIM Shillong": ["iim shillong", "iims", "iim s", "iim-s", "shillong"],
+            "IIM CAP": ["iim cap", "cap iim", "cap iims", "cap round", "new iims", "baby iims", "iim udaipur", "iim trichy", "iim tiruchirappalli", "iim ranchi", "iim raipur", "iim kashipur", "iim nagpur", "iim bodh gaya", "iim jammu", "iim sirmaur", "iim sambalpur"],
+            "XLRI BM": ["xlri bm", "xlri", "xlri jamshedpur", "jamshedpur", "xlri business management"],
+            "XLRI HRM": ["xlri hrm", "xlri hr", "xlri", "xlri jamshedpur", "jamshedpur", "xlri human resource"],
+            "MDI Gurgaon": ["mdi gurgaon", "mdi", "mdi gurugram", "management development institute", "gurgaon", "gurugram"],
+            "IIFT Delhi": ["iift delhi", "iift", "iift kolkata", "indian institute of foreign trade"],
+            "SIBM Pune": ["sibm pune", "sibm", "symbiosis", "symbiosis pune"],
+            "FMS Delhi": ["fms", "fms delhi", "faculty of management studies"],
+            "ISB": ["isb", "indian school of business", "isb hyderabad", "isb mohali"],
+            "IIM Mumbai": ["iim mumbai", "nitie", "nitie mumbai"],
+            "NMIMS Mumbai": ["nmims", "nmims mumbai", "narsee monjee"],
+            "JBIMS Mumbai": ["jbims", "jamnalal bajaj", "jbims mumbai"],
+            "SJMSOM IIT Bombay": ["sjmsom", "iit bombay", "iitb", "som iit bombay"],
+            "DMS IIT Delhi": ["dms iit delhi", "iit delhi", "iitd"],
+            "TISS Mumbai": ["tiss", "tiss mumbai", "tata institute of social sciences"]
+        };
+
+        const META_SCHOOL_GROUPS = {
+            "blacki": ["IIM Ahmedabad", "IIM Bangalore", "IIM Calcutta", "IIM Lucknow", "IIM Kozhikode", "IIM Indore"],
+            "iim abc": ["IIM Ahmedabad", "IIM Bangalore", "IIM Calcutta"],
+            "abc": ["IIM Ahmedabad", "IIM Bangalore", "IIM Calcutta"]
+        };
+
+        const SCHOOL_DISPLAY_LABELS = {
+            "SPJIMR": "SPJIMR (SP Jain)"
+        };
+
+        function normalizeText(str) {
+            return (str || "").toLowerCase().replace(/\./g, "").replace(/[-_/]+/g, " ").replace(/\s+/g, " ").trim();
+        }
+
+        function canonicalizeSchool(rawSchool) {
+            const trimmed = (rawSchool || "Unknown School").trim();
+            if (SCHOOL_ALIASES[trimmed]) return trimmed;
+            const norm = normalizeText(trimmed);
+            for (const [canonical, aliases] of Object.entries(SCHOOL_ALIASES)) {
+                if (normalizeText(canonical) === norm || aliases.some(a => normalizeText(a) === norm)) return canonical;
+            }
+            return trimmed;
+        }
+
+        const PHRASE_TO_SCHOOLS = (() => {
+            const map = new Map();
+            for (const [canonical, aliases] of Object.entries(SCHOOL_ALIASES)) {
+                for (const form of [canonical, ...aliases]) {
+                    const norm = normalizeText(form);
+                    if (!norm) continue;
+                    if (!map.has(norm)) map.set(norm, new Set());
+                    map.get(norm).add(canonical);
+                }
+            }
+            for (const [groupPhrase, schools] of Object.entries(META_SCHOOL_GROUPS)) {
+                const norm = normalizeText(groupPhrase);
+                if (!map.has(norm)) map.set(norm, new Set());
+                schools.forEach(s => map.get(norm).add(s));
+            }
+            return Array.from(map.entries()).sort((a, b) => b[0].length - a[0].length);
+        })();
+
+        function parseSearchQuery(rawQuery) {
+            let remaining = normalizeText(rawQuery);
+            if (!remaining) return { matchedSchools: null, tokens: [], matchedAliasLabel: null };
+            let matchedSchools = null;
+            let matchedAliasLabel = null;
+            for (const [phrase, schoolsSet] of PHRASE_TO_SCHOOLS) {
+                const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                const regex = new RegExp(`(?:^|\\s)${escaped}(?=\\s|$)`, "i");
+                if (regex.test(remaining)) {
+                    matchedSchools = new Set([...(matchedSchools || []), ...schoolsSet]);
+                    if (!matchedAliasLabel) {
+                        const list = Array.from(schoolsSet);
+                        matchedAliasLabel = list.length <= 2 ? list.join(" / ") : `${list.length} B-Schools (${phrase.toUpperCase()})`;
+                    }
+                    remaining = remaining.replace(regex, " ").replace(/\s+/g, " ").trim();
+                }
+            }
+            const tokens = remaining ? remaining.split(" ").filter(Boolean) : [];
+            return { matchedSchools, tokens, matchedAliasLabel };
+        }
+
+        // =====================================================================
+        // 2. DATA CLEANING, ENRICHMENT & PROFILE PARSING
+        // =====================================================================
+        function cleanField(val, fallback = "Not Specified") {
+            if (val === null || val === undefined) return fallback;
+            let s = String(val).trim();
+            if (!s || s.toLowerCase() === "nan" || s.toLowerCase() === "n/a") return fallback;
+            s = s.replace(/\b(\d{1,2})\/(\d{1,2})\/200(\d)\b/g, "$1/$2/$3");
+            s = s.replace(/\n{2,}/g, "\n");
+            return s;
+        }
+
+        function classifyVerdict(rawVerdict) {
+            const v = (rawVerdict || "").trim().toLowerCase();
+            if (!v || v === "not mentioned" || v === "nan" || v === "unknown") {
+                return { bucket: "UNKNOWN", label: "Verdict N/A", badgeClass: "bg-slate-800 text-slate-400 border border-slate-700" };
+            }
+            if (v.includes("waitlist") && v.includes("reject")) {
+                return { bucket: "WAITLISTED", secondaryBucket: "REJECTED", label: "Waitlisted / Rejected", badgeClass: "bg-amber-500/15 text-amber-300 border border-amber-400/30" };
+            }
+            if (v.includes("convert") || v.includes("select")) {
+                const cleanLabel = rawVerdict.trim().replace(/^COnvert$/i, "Converted");
+                return { bucket: "CONVERTED", label: cleanLabel === "Convert" ? "Converted" : cleanLabel, badgeClass: "bg-emerald-500/15 text-emerald-300 border border-emerald-400/30" };
+            }
+            if (v.includes("waitlist")) {
+                return { bucket: "WAITLISTED", label: "Waitlisted", badgeClass: "bg-amber-500/15 text-amber-300 border border-amber-400/30" };
+            }
+            if (v.includes("reject")) {
+                return { bucket: "REJECTED", label: "Rejected", badgeClass: "bg-rose-500/15 text-rose-300 border border-rose-400/30" };
+            }
+            return { bucket: "UNKNOWN", label: rawVerdict.trim(), badgeClass: "bg-slate-800 text-slate-300 border border-slate-700" };
+        }
+
+        function parseWorkexMonths(rawWorkex) {
+            const low = cleanField(rawWorkex, "").toLowerCase();
+            if (!low) return null;
+            if (low.includes("fresher") || /\b0\s*months?\b/.test(low)) return 0;
+            const mMatch = low.match(/(\d+(?:\.\d+)?)\s*(?:months?|mos?\b)/);
+            if (mMatch) return Math.round(parseFloat(mMatch[1]));
+            const yMatch = low.match(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?\b)/);
+            if (yMatch) return Math.round(parseFloat(yMatch[1]) * 12);
+            return null;
+        }
+
+        function classifyWorkex(rawWorkex) {
+            const w = cleanField(rawWorkex, "");
+            if (!w) return "UNKNOWN";
+            const months = parseWorkexMonths(w);
+            if (months === 0) return "FRESHER";
+            if (months !== null) {
+                if (months < 12) return "LT12";
+                if (months <= 24) return "12TO24";
+                return "GT24";
+            }
+            return "OTHER";
+        }
+
+        function parseAcadTuple(text) {
+            const s = cleanField(text, "");
+            // Matches "9/8/7" or "95.0 / 96.8 / 9.01" or "9.7/93.7/9.05"
+            const triple = s.match(/(\d{1,2}(?:\.\d+)?)\s*\/\s*(\d{1,2}(?:\.\d+)?)\s*\/\s*(\d{1,2}(?:\.\d+)?)/);
+            if (!triple) return null;
+            const toTier = (v) => {
+                const n = parseFloat(v);
+                if (n <= 10) return Math.min(10, Math.floor(n));
+                return Math.min(10, Math.floor(n / 10));
+            };
+            return [toTier(triple[1]), toTier(triple[2]), toTier(triple[3])];
+        }
+
+        function parsePercentile(text) {
+            const m = (text || "").match(/(?:cat|xat|snap|iift|nmat)[^0-9]{0,12}(\d{2}(?:\.\d+)?)/i);
+            if (m) return parseFloat(m[1]);
+            const pct = (text || "").match(/\b(9\d(?:\.\d+)?|8\d(?:\.\d+)?)\s*%(?:ile)?/i);
+            return pct ? parseFloat(pct[1]) : null;
+        }
+
+        function detectBackgroundFlags(item) {
+            const blob = `${item.profile || ""} ${item.workex || ""} ${item.transcript || ""}`.toLowerCase();
+            return {
+                isEng: /\bgem\b|\bgef\b|b\.?tech|b\.?e\b|engineer|iit\b|nit\b|computer science|mechanical|electronics/.test(blob),
+                isFin: /\bca\b|chartered accountant|\bcfa\b|commerce|b\.?com|finance|investment bank|audit|cma\b|\bcs\b|economics/.test(blob),
+                isFemale: /\bfemale\b|\bgef\b|\bgnef\b/.test(blob),
+                isNonEng: /non[- ]?eng|commerce|b\.?com|arts|humanities|economics|bba\b|bms\b|law|mbbs|ca\b/.test(blob)
+            };
+        }
+
+        function detectTopics(item) {
+            const text = `${item.summary || ""} ${item.transcript || ""} ${item.profile || ""}`.toLowerCase();
+            const tags = [];
+            if (/\bwat\b|written ability/.test(text)) tags.push({ code: "WAT", label: "WAT" });
+            if (/\bgd\b|group discussion|group exercise|\bge\b/.test(text)) tags.push({ code: "GD_GE", label: "GD / GE" });
+            if (/extempore/.test(text)) tags.push({ code: "EXTEMPORE", label: "Extempore" });
+            if (/guesstimate|case study|estimate the|market size/.test(text)) tags.push({ code: "GUESSTIMATE", label: "Guesstimate / Case" });
+            if (/\bdcf\b|repo rate|inflation|gdp|balance sheet|sebi|sensex|capital budgeting|valuation|\bcfa\b|\bca\b/.test(text)) tags.push({ code: "FINANCE", label: "Finance / Econ" });
+            if (/rapid fire|gk|minister|budget|war|geopolit|scheme|election/.test(text)) tags.push({ code: "GK", label: "GK / Current Affairs" });
+            if (/stress interview|bloodbath|grilling|interrupted|fumbled/.test(text)) tags.push({ code: "STRESS", label: "Stress / Grilling" });
+            return tags;
+        }
+
+        function extractAnalyticsThemes(item) {
+            const t = `${item.summary || ""} ${item.transcript || ""}`.toLowerCase();
+            const map = [
+                ["Why MBA / Goals", /why mba|why [a-z]+|long term|short term|career goal/],
+                ["Finance & Valuation", /\bdcf\b|valuation|balance sheet|sebi|sensex|repo rate|capital budgeting|microfinance|stock market/],
+                ["Macro & Indian Economy", /\bgdp\b|inflation|budget|fiscal|trade|tariff|china|economy|unemployment/],
+                ["Geopolitics & Current Affairs", /war|ukraine|russia|zelenskyy|bri|china|defense|minister|election|policy/],
+                ["Undergrad / Academics", /undergrad|subject|calculus|statistics|mean|median|engineering|coding|casting|algorithm/],
+                ["Work-Ex & Leadership", /work ex|company|role|conflict|project|client|startup|consulting|manager/],
+                ["Guesstimate / Case Study", /guesstimate|case study|estimate|strategy for selling/],
+                ["Hobbies & Ethics", /hobbies|book|cricket|music|sports|ethics|strength|weakness|regret/]
+            ];
+            return map.filter(([, rx]) => rx.test(t)).map(([label]) => label);
+        }
+
+        function extractRoundPrompts(item) {
+            const text = item.transcript || "";
+            const prompts = [];
+            const regex = /(?:WAT\s*Topic|GD\s*Topic|Extempore(?:\s*Topic)?|Group\s*Exercise(?:\s*\([^)]*\))?)\s*:\s*([^\n]{8,140})/gi;
+            let m;
+            while ((m = regex.exec(text)) !== null) {
+                const raw = m[0].replace(/\s+/g, " ").trim();
+                prompts.push(raw.length > 110 ? raw.slice(0, 107) + "..." : raw);
+            }
+            return prompts;
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function formatTranscriptHtml(rawTranscript) {
+            const cleaned = (rawTranscript || "")
+                .replace(/\r\n/g, "\n")
+                .replace(/\n{2,}/g, "\n")
+                .replace(/\s{2,}(?=(?:P\d|M\d|F\d|Q\d|Candidate|Ans|Panel|Personal Interview|Group Exercise|Extempore|WAT Topic|GD Topic)\b)/g, "\n");
+            const lines = cleaned.split("\n").map(l => l.trim()).filter(Boolean);
+            return lines.map(line => {
+                const safe = escapeHtml(line);
+                const speakerFormatted = safe.replace(
+                    /^((?:P\d+|M\d+|F\d+|Q\d+|Interviewer|Panel|Candidate|Ans|Answer|WAT Topic|GD Topic|Group Exercise|Extempore(?:\s*Topic)?|Personal Interview|Venue(?:\/Mode)?|Vibe|Closing|Note)(?:\s*\([^)]*\))?\s*:)/i,
+                    '<strong class="text-indigo-300 font-bold">$1</strong>'
+                );
+                if (/^(WAT Topic|GD Topic|Group Exercise|Extempore|Personal Interview|Phase \d)/i.test(line)) {
+                    return `<div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/25 text-indigo-100 text-sm">${speakerFormatted}</div>`;
+                }
+                if (/^(Candidate|Ans|Answer)\b/i.test(line)) {
+                    return `<p class="pl-3.5 border-l-2 border-emerald-500/50 text-slate-300">${speakerFormatted}</p>`;
+                }
+                return `<p class="text-slate-200">${speakerFormatted}</p>`;
+            }).join("");
+        }
+
+        // =====================================================================
+        // 3. IDEA #1 — PROFILE SIMILARITY ENGINE
+        // =====================================================================
+        function computeProfileSimilarity(item, userProfile) {
+            if (!userProfile) return null;
+            let score = 0;
+            let maxPossible = 0;
+            const reasons = [];
+
+            // 1. Work-Ex match (35 pts)
+            if (userProfile.workexMonths !== null) {
+                maxPossible += 35;
+                if (item.workexMonths !== null) {
+                    const diff = Math.abs(item.workexMonths - userProfile.workexMonths);
+                    if (userProfile.workexMonths === 0 && item.workexMonths === 0) {
+                        score += 35;
+                        reasons.push("Both Freshers");
+                    } else if (diff <= 6) {
+                        score += 32;
+                        reasons.push(`Similar Work-Ex (${item.workexMonths}m)`);
+                    } else if (diff <= 14) {
+                        score += 20;
+                        reasons.push(`Close Work-Ex (${item.workexMonths}m)`);
+                    } else if (diff <= 24) {
+                        score += 10;
+                    }
+                }
+            }
+
+            // 2. Academics match (25 pts)
+            if (userProfile.acads) {
+                maxPossible += 25;
+                if (item.acads) {
+                    const delta = Math.abs(item.acads[0] - userProfile.acads[0])
+                        + Math.abs(item.acads[1] - userProfile.acads[1])
+                        + Math.abs(item.acads[2] - userProfile.acads[2]);
+                    if (delta <= 1) {
+                        score += 25;
+                        reasons.push("Very Similar Acads");
+                    } else if (delta <= 3) {
+                        score += 18;
+                        reasons.push("Close Acads");
+                    } else if (delta <= 5) {
+                        score += 9;
+                    }
+                }
+            }
+
+            // 3. Exam Percentile match (20 pts)
+            if (userProfile.percentile !== null) {
+                maxPossible += 20;
+                if (item.percentile !== null) {
+                    const diff = Math.abs(item.percentile - userProfile.percentile);
+                    if (diff <= 1.0) {
+                        score += 20;
+                        reasons.push(`~${item.percentile}%ile`);
+                    } else if (diff <= 2.5) {
+                        score += 13;
+                    } else if (diff <= 5.0) {
+                        score += 6;
+                    }
+                }
+            }
+
+            // 4. Background match (20 pts)
+            if (userProfile.bg && userProfile.bg !== "ANY") {
+                maxPossible += 20;
+                const f = item.bgFlags;
+                const hit = (userProfile.bg === "ENG" && f.isEng)
+                    || (userProfile.bg === "FIN" && f.isFin)
+                    || (userProfile.bg === "NON_ENG" && f.isNonEng)
+                    || (userProfile.bg === "FEMALE" && f.isFemale);
+                if (hit) {
+                    score += 20;
+                    const labels = { ENG: "Engineering BG", FIN: "Finance/CA/CFA", NON_ENG: "Non-Eng BG", FEMALE: "Female Candidate" };
+                    reasons.push(labels[userProfile.bg]);
+                }
+            }
+
+            if (maxPossible === 0) return null;
+            let pct = Math.round((score / maxPossible) * 100);
+            if (userProfile.boostConverts && item.verdictInfo.bucket === "CONVERTED") {
+                pct = Math.min(100, pct + 12);
+                reasons.push("Converted");
+            }
+            return { pct, reasons: reasons.slice(0, 3) };
+        }
+
+        // =====================================================================
+        // 4. IDEA #2 — QUESTION EXTRACTOR FOR MOCK PI MODE
+        // =====================================================================
+        function extractInterviewQuestions(item) {
+            const raw = (item.transcript || "")
+                .replace(/\r\n/g, "\n")
+                .replace(/\s{2,}(?=(?:P\d|M\d|F\d|Q\d|Candidate|Ans|Extempore|WAT Topic|GD Topic)\b)/g, "\n");
+            const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+            const questions = [];
+            let currentSpeaker = "Panelist";
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (/^(Venue|Panel|Date|Vibe|Closing|Note|Phase \d|Personal Interview|Interview Questions)/i.test(line)) {
+                    continue;
+                }
+                const speakerOnly = line.match(/^(P\d+|M\d+|F\d+)\s*:$/i);
+                if (speakerOnly) {
+                    currentSpeaker = speakerOnly[1].toUpperCase();
+                    continue;
+                }
+                if (/^(Ans|Answer|Candidate|Response)\s*:/i.test(line)) {
+                    if (questions.length > 0) {
+                        const ansText = line.replace(/^(Ans|Answer|Candidate|Response)\s*:\s*/i, "").trim();
+                        questions[questions.length - 1].actualAnswer = questions[questions.length - 1].actualAnswer
+                            ? `${questions[questions.length - 1].actualAnswer} ${ansText}`
+                            : ansText;
+                    }
+                    continue;
+                }
+
+                const topicMatch = line.match(/^(WAT\s*Topic|GD\s*Topic|Extempore(?:\s*Topic)?|Group\s*Exercise)\s*:\s*(.+)/i);
+                if (topicMatch) {
+                    questions.push({
+                        speaker: topicMatch[1].trim(),
+                        question: `Prepare a 90-second structured response on: ${topicMatch[2].trim()}`,
+                        actualAnswer: ""
+                    });
+                    continue;
+                }
+
+                const qMatch = line.match(/^(?:[–\-•]\s*)?(?:(P\d+|M\d+|F\d+|Q\d+|\d+\.)\s*(?:\([^)]*\))?\s*:?\s*)(.+)/i);
+                if (qMatch && qMatch[2].length >= 12) {
+                    const tag = qMatch[1];
+                    const speaker = /^[PMF]\d+$/i.test(tag) ? tag.toUpperCase() : currentSpeaker;
+                    // Split inline "Ans:" if on same line
+                    const parts = qMatch[2].split(/\s+(?:Ans|Candidate)\s*:\s*/i);
+                    questions.push({
+                        speaker,
+                        question: parts[0].trim(),
+                        actualAnswer: parts[1] ? parts[1].trim() : ""
+                    });
+                } else if (line.includes("?") && line.length >= 15) {
+                    questions.push({ speaker: currentSpeaker, question: line, actualAnswer: "" });
+                }
+            }
+
+            if (questions.length === 0) {
+                questions.push(
+                    { speaker: "P1", question: "Tell me about yourself and walk us through your key achievements.", actualAnswer: "" },
+                    { speaker: "P2", question: `Why MBA right now, and why ${item.displaySchool} specifically?`, actualAnswer: "" }
+                );
+            }
+            return questions.slice(0, 12);
+        }
+
+        // =====================================================================
+        // 5. IDEA #4 — CLIENT-SIDE PII REDACTOR FOR COMMUNITY SUBMISSIONS
+        // =====================================================================
+        function scrubPiiText(text) {
+            let count = 0;
+            const track = (str, rx, repl) => str.replace(rx, (...args) => { count++; return typeof repl === "function" ? repl(...args) : repl; });
+            let out = String(text || "");
+            out = track(out, /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, "[REDACTED_EMAIL]");
+            out = track(out, /(?:\+91[\s-]?|(?<!\d)91[\s-])?[6-9]\d{4}[\s-]?\d{5}\b/g, "[REDACTED_PHONE]");
+            out = track(out, /(?<!\w)\/?u\/[A-Za-z0-9_-]+/g, "[REDACTED_USER]");
+            out = track(out, /https?:\/\/(?:www\.)?(?:linkedin\.com\/in|instagram\.com|twitter\.com|x\.com)\/[^\s)]+/gi, "[REDACTED_SOCIAL_URL]");
+            out = track(out, /\b([Mm]y name is|[Mm]yself|[Cc]andidate [Nn]ame\s*:)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}/g, (_, p1) => `${p1} [Candidate]`);
+            out = track(out, /\b([Hh]ello|[Hh]i|[Ww]elcome|[Gg]ood morning|[Gg]ood afternoon)\s+(Mr\.?|Ms\.?|Mrs\.?|Miss)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?/g, (_, p1) => `${p1} [Candidate]`);
+            out = track(out, /\b(Roll\s*No\.?|Registration\s*No\.?|App(?:lication)?\s*ID)\s*[:#-]?\s*[A-Za-z0-9-]{5,}\b/gi, (_, p1) => `${p1}: [REDACTED_ID]`);
+            return { scrubbed: out, count };
+        }
+
+        // =====================================================================
+        // 6. STATE & DOM REFERENCES
+        // =====================================================================
+        let allTranscripts = [];
+        let filteredTranscripts = [];
+        let activeModalIndex = -1;
+        let showSavedOnly = false;
+        let activeProfileQuery = null;
+        let savedIds = new Set(JSON.parse(localStorage.getItem("yknot_saved_transcripts") || "[]"));
+
+        // Mock PI State
+        let mockSession = { item: null, questions: [], index: 0, answers: {}, timerSec: 0, timerId: null, recognition: null, isRecording: false };
+
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search-btn");
+        const schoolFilter = document.getElementById("school-filter");
+        const verdictFilter = document.getElementById("verdict-filter");
+        const workexFilter = document.getElementById("workex-filter");
+        const topicFilter = document.getElementById("topic-filter");
+        const resultsCount = document.getElementById("results-count");
+        const aliasHint = document.getElementById("alias-hint");
+        const matcherActiveBadge = document.getElementById("matcher-active-badge");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        const emptyResetBtn = document.getElementById("empty-reset-btn");
+        const cardsGrid = document.getElementById("cards-grid");
+        const emptyState = document.getElementById("empty-state");
+        const savedToggleBtn = document.getElementById("saved-toggle-btn");
+        const savedCountEl = document.getElementById("saved-count");
+
+        // Profile matcher DOM
+        const profileMatcherBtn = document.getElementById("open-profile-matcher-btn");
+        const profileMatcherPanel = document.getElementById("profile-matcher-panel");
+
+        // Reader modal DOM
+        const modal = document.getElementById("transcript-modal");
+        const modalSchool = document.getElementById("modal-school");
+        const modalVerdict = document.getElementById("modal-verdict");
+        const modalMeta = document.getElementById("modal-meta");
+        const modalProfile = document.getElementById("modal-profile");
+        const modalWorkex = document.getElementById("modal-workex");
+        const modalTags = document.getElementById("modal-tags");
+        const modalTranscript = document.getElementById("modal-transcript");
+        const modalPosition = document.getElementById("modal-position");
+        const modalSaveBtn = document.getElementById("modal-save-btn");
+        const modalPracticeBtn = document.getElementById("modal-practice-btn");
+        const prevBtn = document.getElementById("prev-transcript-btn");
+        const nextBtn = document.getElementById("next-transcript-btn");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+
+        function persistSaved() {
+            localStorage.setItem("yknot_saved_transcripts", JSON.stringify(Array.from(savedIds)));
+            savedCountEl.textContent = savedIds.size;
+        }
+
+        async function initVault() {
+            persistSaved();
+            try {
+                const res = await fetch("transcripts.json");
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rawData = await res.json();
+
+                allTranscripts = rawData.map((item, idx) => {
+                    const canonicalSchool = canonicalizeSchool(item.school);
+                    const aliases = SCHOOL_ALIASES[canonicalSchool] || [];
+                    const cleanedProfile = cleanField(item.profile);
+                    const cleanedWorkex = cleanField(item.workex);
+                    const verdictInfo = classifyVerdict(item.verdict);
+                    const workexBucket = classifyWorkex(item.workex);
+                    const workexMonths = parseWorkexMonths(item.workex);
+                    const acads = parseAcadTuple(cleanedProfile);
+                    const percentile = parsePercentile(cleanedProfile);
+                    const bgFlags = detectBackgroundFlags(item);
+                    const topics = detectTopics(item);
+                    const themes = extractAnalyticsThemes(item);
+                    const roundPrompts = extractRoundPrompts(item);
+                    const cleanSummary = cleanField(item.summary || item.transcript, "").replace(/\s+/g, " ").slice(0, 190);
+
+                    const searchBlob = normalizeText([
+                        canonicalSchool, item.school, ...aliases,
+                        cleanedProfile, cleanedWorkex, verdictInfo.label,
+                        item.summary, item.transcript, ...topics.map(t => t.label), ...themes
+                    ].join(" "));
+
+                    return {
+                        ...item,
+                        _uid: item.id ?? (idx + 1),
+                        canonicalSchool,
+                        displaySchool: SCHOOL_DISPLAY_LABELS[canonicalSchool] || canonicalSchool,
+                        cleanedProfile,
+                        cleanedWorkex,
+                        verdictInfo,
+                        workexBucket,
+                        workexMonths,
+                        acads,
+                        percentile,
+                        bgFlags,
+                        topics,
+                        themes,
+                        roundPrompts,
+                        cleanSummary,
+                        searchBlob
+                    };
+                });
+
+                populateSchoolDropdown();
+                applyFilters();
+            } catch (err) {
+                console.error("Failed to load transcripts.json:", err);
+                resultsCount.textContent = "Could not load transcripts.json";
+                cardsGrid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-rose-300">Failed to load <code>transcripts.json</code>. Serve via Netlify or <code>python3 -m http.server</code>.</div>`;
+            }
+        }
+
+        function populateSchoolDropdown() {
+            const counts = {};
+            allTranscripts.forEach(t => { counts[t.canonicalSchool] = (counts[t.canonicalSchool] || 0) + 1; });
+            Object.keys(counts).sort((a, b) => a.localeCompare(b)).forEach(school => {
+                const opt = document.createElement("option");
+                opt.value = school;
+                opt.textContent = `${SCHOOL_DISPLAY_LABELS[school] || school} (${counts[school]})`;
+                schoolFilter.appendChild(opt);
+            });
+        }
+
+        // =====================================================================
+        // 7. IDEA #3 — B-SCHOOL ANALYTICS SNAPSHOT RENDERER
+        // =====================================================================
+        function renderAnalyticsSnapshot(items, activeLabel) {
+            const container = document.getElementById("analytics-snapshot");
+            if (!items || items.length === 0) {
+                container.classList.add("hidden");
+                return;
+            }
+            container.classList.remove("hidden");
+            document.getElementById("analytics-heading").textContent = activeLabel
+                ? `${activeLabel} — Analytics Snapshot`
+                : `Full Vault Analytics Snapshot (${items.length} Transcripts)`;
+
+            // Top 5 Themes
+            const themeCounts = {};
+            items.forEach(i => i.themes.forEach(th => { themeCounts[th] = (themeCounts[th] || 0) + 1; }));
+            const topThemes = Object.entries(themeCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const themesEl = document.getElementById("stat-top-themes");
+            themesEl.innerHTML = topThemes.length
+                ? topThemes.map(([theme, cnt]) => {
+                    const kw = theme.split(" ")[0];
+                    return `<button type="button" data-theme-kw="${escapeHtml(kw)}" class="analytics-theme-chip px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600/40 border border-slate-700 hover:border-indigo-400/50 text-[11px] text-slate-200 transition">${escapeHtml(theme)} <span class="text-indigo-300 font-bold">(${cnt})</span></button>`;
+                }).join("")
+                : `<span class="text-xs text-slate-500">Not enough signal yet</span>`;
+
+            // Sample WAT / GD / Extempore Prompts
+            const prompts = [];
+            for (const i of items) {
+                for (const p of i.roundPrompts) {
+                    if (!prompts.includes(p)) prompts.push(p);
+                    if (prompts.length >= 3) break;
+                }
+                if (prompts.length >= 3) break;
+            }
+            const promptsEl = document.getElementById("stat-sample-prompts");
+            promptsEl.innerHTML = prompts.length
+                ? prompts.map(p => `<li class="pl-2.5 border-l-2 border-indigo-500/60 line-clamp-2 text-slate-300">${escapeHtml(p)}</li>`).join("")
+                : `<li class="text-slate-500 italic">Direct PI-focused transcripts (no WAT/GD topics logged in this filter).</li>`;
+        }
+
+        // =====================================================================
+        // 8. FILTERING, PROFILE MATCHING & CARD RENDERING
+        // =====================================================================
+        function applyFilters() {
+            const rawQuery = searchInput.value.trim();
+            clearSearchBtn.classList.toggle("hidden", !rawQuery);
+
+            const { matchedSchools, tokens, matchedAliasLabel } = parseSearchQuery(rawQuery);
+            const selectedSchool = schoolFilter.value;
+            const selectedVerdict = verdictFilter.value;
+            const selectedWorkex = workexFilter.value;
+            const selectedTopic = topicFilter.value;
+
+            if (matchedAliasLabel) {
+                aliasHint.textContent = `Matched B-School: ${matchedAliasLabel}`;
+                aliasHint.classList.remove("hidden");
+            } else {
+                aliasHint.classList.add("hidden");
+            }
+
+            const hasActiveFilter = Boolean(
+                rawQuery || selectedSchool !== "ALL" || selectedVerdict !== "ALL" ||
+                selectedWorkex !== "ALL" || selectedTopic !== "ALL" || showSavedOnly || activeProfileQuery
+            );
+            resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
+
+            let matches = allTranscripts.filter(item => {
+                if (showSavedOnly && !savedIds.has(item._uid)) return false;
+                if (selectedSchool !== "ALL" && item.canonicalSchool !== selectedSchool) return false;
+                if (selectedVerdict !== "ALL") {
+                    if (item.verdictInfo.bucket !== selectedVerdict && item.verdictInfo.secondaryBucket !== selectedVerdict) return false;
+                }
+                if (selectedWorkex !== "ALL" && item.workexBucket !== selectedWorkex) return false;
+                if (selectedTopic !== "ALL" && !item.topics.some(t => t.code === selectedTopic)) return false;
+                if (matchedSchools && !matchedSchools.has(item.canonicalSchool)) return false;
+                if (tokens.length > 0 && !tokens.every(tok => item.searchBlob.includes(tok))) return false;
+                return true;
+            });
+
+            // Apply Profile Similarity Ranking if active
+            if (activeProfileQuery) {
+                matches = matches.map(item => ({
+                    ...item,
+                    _matchInfo: computeProfileSimilarity(item, activeProfileQuery)
+                })).sort((a, b) => (b._matchInfo?.pct || 0) - (a._matchInfo?.pct || 0));
+                matcherActiveBadge.textContent = "Sorted by Profile Similarity";
+                matcherActiveBadge.classList.remove("hidden");
+            } else {
+                matches = matches.map(item => ({ ...item, _matchInfo: null }));
+                matcherActiveBadge.classList.add("hidden");
+            }
+
+            filteredTranscripts = matches;
+
+            const analyticsLabel = selectedSchool !== "ALL"
+                ? (SCHOOL_DISPLAY_LABELS[selectedSchool] || selectedSchool)
+                : (matchedAliasLabel || "");
+            renderAnalyticsSnapshot(filteredTranscripts, analyticsLabel);
+            renderCards();
+        }
+
+        function renderCards() {
+            resultsCount.textContent = `Showing ${filteredTranscripts.length} of ${allTranscripts.length} transcripts`;
+            if (filteredTranscripts.length === 0) {
+                cardsGrid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            cardsGrid.innerHTML = filteredTranscripts.map((item, idx) => {
+                const isSaved = savedIds.has(item._uid);
+                const topicPills = item.topics.slice(0, 3).map(t =>
+                    `<span class="px-2 py-0.5 rounded-md bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-[11px] font-medium">${escapeHtml(t.label)}</span>`
+                ).join("");
+
+                const matchRibbon = item._matchInfo && item._matchInfo.pct > 0
+                    ? `<div class="mb-3 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-between gap-2 text-[11px]">
+                           <span class="font-extrabold text-emerald-300">🎯 ${item._matchInfo.pct}% Profile Match</span>
+                           <span class="text-emerald-200/80 truncate">${escapeHtml(item._matchInfo.reasons.join(" • "))}</span>
+                       </div>`
+                    : "";
+
+                return `
+                    <article data-idx="${idx}" class="vault-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            ${matchRibbon}
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold tracking-wide">
+                                    ${escapeHtml(item.displaySchool)}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.verdictInfo.badgeClass}">
+                                        ${escapeHtml(item.verdictInfo.label)}
+                                    </span>
+                                    <button type="button" data-save-id="${item._uid}" title="Save transcript"
+                                        class="card-save-btn w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-sm flex items-center justify-center ${isSaved ? 'text-amber-400' : 'text-slate-400'}">
+                                        ${isSaved ? "★" : "☆"}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 mb-3 text-xs text-slate-300">
+                                <p class="line-clamp-2"><span class="text-slate-500 font-semibold">Profile:</span> ${escapeHtml(item.cleanedProfile)}</p>
+                                <p class="line-clamp-1"><span class="text-slate-500 font-semibold">Work-Ex:</span> ${escapeHtml(item.cleanedWorkex)}</p>
+                            </div>
+
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-4">
+                                ${escapeHtml(item.cleanSummary)}${item.cleanSummary.length >= 185 ? "..." : ""}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${topicPills || '<span class="text-[11px] text-slate-500">Personal Interview</span>'}
+                            </div>
+                            <span class="text-xs font-bold text-indigo-400 whitespace-nowrap">Read &rarr;</span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // =====================================================================
+        // 9. MODAL READER & MOCK PI RUNNER
+        // =====================================================================
+        function openModalAt(index) {
+            if (index < 0 || index >= filteredTranscripts.length) return;
+            activeModalIndex = index;
+            const item = filteredTranscripts[index];
+
+            modalSchool.textContent = item.displaySchool;
+            modalVerdict.textContent = item.verdictInfo.label;
+            modalVerdict.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${item.verdictInfo.badgeClass}`;
+            modalMeta.textContent = `Transcript #${item._uid}`;
+            modalProfile.textContent = item.cleanedProfile;
+            modalWorkex.textContent = item.cleanedWorkex;
+            modalTags.innerHTML = item.topics.map(t =>
+                `<span class="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">${escapeHtml(t.label)}</span>`
+            ).join("");
+            modalTranscript.innerHTML = formatTranscriptHtml(item.transcript);
+            modalPosition.textContent = `${index + 1} of ${filteredTranscripts.length}`;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === filteredTranscripts.length - 1;
+            updateModalSaveButton(item._uid);
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+            activeModalIndex = -1;
+        }
+
+        function updateModalSaveButton(uid) {
+            const isSaved = savedIds.has(uid);
+            modalSaveBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+            modalSaveBtn.className = isSaved
+                ? "px-3 py-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 text-xs font-semibold text-amber-300 transition"
+                : "px-3 py-1.5 rounded-lg border border-slate-700 hover:border-amber-400/50 text-xs font-semibold text-slate-300 hover:text-amber-300 transition";
+        }
+
+        function toggleSave(uid) {
+            if (savedIds.has(uid)) savedIds.delete(uid);
+            else savedIds.add(uid);
+            persistSaved();
+            if (activeModalIndex >= 0 && filteredTranscripts[activeModalIndex]?._uid === uid) {
+                updateModalSaveButton(uid);
+            }
+            applyFilters();
+        }
+
+        // --- Mock PI Simulator Controls ---
+        const mockModal = document.getElementById("mock-pi-modal");
+        const mockAnswerInput = document.getElementById("mock-answer-input");
+        const mockMicBtn = document.getElementById("mock-mic-btn");
+        const mockMicLabel = document.getElementById("mock-mic-label");
+        const mockMicStatus = document.getElementById("mock-mic-status");
+
+        function startMockPI(item) {
+            mockSession.item = item;
+            mockSession.questions = extractInterviewQuestions(item);
+            mockSession.index = 0;
+            mockSession.answers = {};
+            mockSession.timerSec = 0;
+            if (mockSession.timerId) clearInterval(mockSession.timerId);
+
+            document.getElementById("mock-school-title").textContent = `${item.displaySchool} — Mock PI Practice`;
+            mockModal.classList.remove("hidden");
+            mockModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+
+            mockSession.timerId = setInterval(() => {
+                mockSession.timerSec++;
+                const m = String(Math.floor(mockSession.timerSec / 60)).padStart(2, "0");
+                const s = String(mockSession.timerSec % 60).padStart(2, "0");
+                document.getElementById("mock-timer").textContent = `${m}:${s}`;
+            }, 1000);
+
+            renderMockQuestion();
+        }
+
+        function stopMockRecording() {
+            if (mockSession.recognition && mockSession.isRecording) {
+                mockSession.recognition.stop();
+            }
+            mockSession.isRecording = false;
+            mockMicBtn.classList.remove("mic-recording");
+            mockMicLabel.textContent = "Dictate Answer";
+        }
+
+        function closeMockPI() {
+            stopMockRecording();
+            if (mockSession.timerId) clearInterval(mockSession.timerId);
+            mockModal.classList.add("hidden");
+            mockModal.classList.remove("flex");
+            if (activeModalIndex === -1) document.body.style.overflow = "";
+        }
+
+        function renderMockQuestion() {
+            stopMockRecording();
+            const q = mockSession.questions[mockSession.index];
+            document.getElementById("mock-progress-label").textContent = `Question ${mockSession.index + 1} of ${mockSession.questions.length}`;
+            document.getElementById("mock-speaker-badge").textContent = q.speaker;
+            document.getElementById("mock-question-text").textContent = q.question;
+            mockAnswerInput.value = mockSession.answers[mockSession.index] || "";
+
+            const revealBtn = document.getElementById("mock-reveal-btn");
+            const actualBox = document.getElementById("mock-actual-answer-box");
+            actualBox.classList.add("hidden");
+            if (q.actualAnswer) {
+                revealBtn.classList.remove("hidden");
+                document.getElementById("mock-actual-answer-text").textContent = q.actualAnswer;
+            } else {
+                revealBtn.classList.add("hidden");
+            }
+
+            document.getElementById("mock-feedback-box").classList.add("hidden");
+            document.getElementById("mock-prev-btn").disabled = mockSession.index === 0;
+            document.getElementById("mock-next-btn").textContent =
+                mockSession.index === mockSession.questions.length - 1 ? "Finish Session ✓" : "Next Question →";
+        }
+
+        // Web Speech API for Mock PI
+        mockMicBtn.addEventListener("click", () => {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                mockMicStatus.textContent = "Voice dictation requires Chrome, Edge, or Safari. You can type your answer above.";
+                mockMicStatus.classList.remove("hidden");
+                return;
+            }
+            if (mockSession.isRecording) {
+                stopMockRecording();
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = "en-IN";
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            const baseText = mockAnswerInput.value.trim();
+
+            recognition.onstart = () => {
+                mockSession.isRecording = true;
+                mockMicBtn.classList.add("mic-recording");
+                mockMicLabel.textContent = "Listening... (Stop)";
+                mockMicStatus.textContent = "Speak clearly into your microphone (en-IN).";
+                mockMicStatus.classList.remove("hidden");
+            };
+            recognition.onresult = (event) => {
+                let transcript = "";
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                mockAnswerInput.value = baseText ? `${baseText} ${transcript}` : transcript;
+                mockSession.answers[mockSession.index] = mockAnswerInput.value;
+            };
+            recognition.onerror = (e) => {
+                mockMicStatus.textContent = `Mic error: ${e.error}. Check browser microphone permissions.`;
+                stopMockRecording();
+            };
+            recognition.onend = () => stopMockRecording();
+
+            mockSession.recognition = recognition;
+            recognition.start();
+        });
+
+        mockAnswerInput.addEventListener("input", () => {
+            mockSession.answers[mockSession.index] = mockAnswerInput.value;
+        });
+
+        document.getElementById("mock-reveal-btn").addEventListener("click", () => {
+            document.getElementById("mock-actual-answer-box").classList.toggle("hidden");
+        });
+
+        document.getElementById("mock-ai-eval-btn").addEventListener("click", async () => {
+            const ans = mockAnswerInput.value.trim();
+            if (!ans) return alert("Speak or type your answer first!");
+
+            const btn = document.getElementById("mock-ai-eval-btn");
+            const fbBox = document.getElementById("mock-feedback-box");
+            const fbScore = document.getElementById("mock-feedback-score");
+            const fbBody = document.getElementById("mock-feedback-body");
+            const q = mockSession.questions[mockSession.index];
+
+            btn.disabled = true;
+            btn.textContent = "Panelist Evaluating...";
+            fbBox.classList.remove("hidden");
+            fbScore.textContent = "...";
+            fbBody.textContent = "Reviewing structure, clarity, and likely follow-up traps...";
+
+            try {
+                const resp = await fetch(`${API_BASE_URL}/mock-interview-feedback`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        school: mockSession.item.displaySchool,
+                        question: q.question,
+                        user_answer: ans,
+                        candidate_profile: mockSession.item.cleanedProfile
+                    })
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                fbScore.textContent = `Score: ${data.score}/10`;
+                fbBody.textContent =
+                    `Strengths: ${data.strengths}\n\n` +
+                    `Gaps / Red Flags: ${data.gaps}\n\n` +
+                    `Likely Follow-Up Trap: ${data.likely_followup}\n\n` +
+                    `Model Improvement: ${data.improved_answer}`;
+            } catch (err) {
+                // Graceful offline heuristic self-check fallback
+                const words = ans.split(/\s+/).filter(Boolean).length;
+                const hasNumbers = /\d/.test(ans);
+                const hasStructure = /first|second|because|therefore|example|impact|however/i.test(ans);
+                const estScore = Math.min(9, 4 + (words >= 35 ? 2 : 0) + (hasNumbers ? 1.5 : 0) + (hasStructure ? 1.5 : 0));
+                fbScore.textContent = `Self-Check: ${estScore}/10 (Offline Mode)`;
+                fbBody.textContent =
+                    `Note: AI backend is currently offline/waking up, so here is an instant structural check:\n` +
+                    `• Word Count: ${words} words (${words < 30 ? "Too brief — aim for 45–90s spoken depth" : words > 220 ? "Long — tighten your headline first" : "Good interview length"}).\n` +
+                    `• Data/Examples: ${hasNumbers ? "Good — you anchored your point with numbers/facts." : "Tip: Anchor claims with 1–2 concrete numbers or real examples."}\n` +
+                    `• Signposting: ${hasStructure ? "Good logical flow detected." : "Tip: Structure answers as Headline → 2-3 Supporting Points → Conclusion."}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "✨ Get AI Panelist Feedback";
+            }
+        });
+
+        document.getElementById("mock-prev-btn").addEventListener("click", () => {
+            if (mockSession.index > 0) { mockSession.index--; renderMockQuestion(); }
+        });
+        document.getElementById("mock-next-btn").addEventListener("click", () => {
+            if (mockSession.index < mockSession.questions.length - 1) {
+                mockSession.index++;
+                renderMockQuestion();
+            } else {
+                closeMockPI();
+            }
+        });
+        document.getElementById("close-mock-btn").addEventListener("click", closeMockPI);
+
+        // =====================================================================
+        // 10. IDEA #4 — COMMUNITY SUBMISSION MODAL EVENTS
+        // =====================================================================
+        const submitModal = document.getElementById("submit-modal");
+        const subSchool = document.getElementById("sub-school");
+        const subSchoolOther = document.getElementById("sub-school-other");
+        const subTranscript = document.getElementById("sub-transcript");
+        const subRedactNote = document.getElementById("sub-redact-note");
+        const subStatusMsg = document.getElementById("sub-status-msg");
+        const subCopyJsonBtn = document.getElementById("sub-copy-json-btn");
+        let lastPreparedRecord = null;
+
+        document.getElementById("open-submit-modal-btn").addEventListener("click", () => {
+            submitModal.classList.remove("hidden");
+            submitModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        });
+        function closeSubmitModal() {
+            submitModal.classList.add("hidden");
+            submitModal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+        document.getElementById("close-submit-btn").addEventListener("click", closeSubmitModal);
+        submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeSubmitModal(); });
+
+        subSchool.addEventListener("change", () => {
+            subSchoolOther.classList.toggle("hidden", subSchool.value !== "OTHER");
+            subSchoolOther.required = subSchool.value === "OTHER";
+        });
+
+        document.getElementById("sub-redact-btn").addEventListener("click", () => {
+            const { scrubbed, count } = scrubPiiText(subTranscript.value);
+            subTranscript.value = scrubbed;
+            subRedactNote.textContent = count > 0
+                ? `🛡️ Redacted ${count} personal detail(s) (emails/phones/handles/names). Please double-check before submitting.`
+                : "🛡️ No obvious emails, phone numbers, or explicit name introductions detected.";
+            subRedactNote.className = "text-[11px] text-emerald-400 mt-1 font-semibold";
+        });
+
+        subCopyJsonBtn.addEventListener("click", async () => {
+            if (!lastPreparedRecord) return;
+            await navigator.clipboard.writeText(JSON.stringify(lastPreparedRecord, null, 2));
+            subCopyJsonBtn.textContent = "Copied JSON ✓";
+            setTimeout(() => { subCopyJsonBtn.textContent = "Copy Redacted JSON"; }, 2000);
+        });
+
+        document.getElementById("submit-transcript-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById("sub-submit-btn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Scrubbing & Saving...";
+            subStatusMsg.classList.add("hidden");
+            subCopyJsonBtn.classList.add("hidden");
+
+            const rawSchool = subSchool.value === "OTHER" ? subSchoolOther.value.trim() : subSchool.value;
+            const school = canonicalizeSchool(rawSchool);
+            const profile = scrubPiiText(document.getElementById("sub-profile").value.trim()).scrubbed;
+            const workex = scrubPiiText(document.getElementById("sub-workex").value.trim()).scrubbed;
+            const verdict = document.getElementById("sub-verdict").value;
+            const { scrubbed: transcript, count: piiCount } = scrubPiiText(subTranscript.value.trim());
+            subTranscript.value = transcript;
+
+            const record = {
+                school,
+                profile,
+                workex,
+                verdict,
+                summary: transcript.replace(/\s+/g, " ").slice(0, 170) + (transcript.length > 170 ? "..." : ""),
+                transcript
+            };
+            lastPreparedRecord = record;
+
+            try {
+                if (typeof window.__submitPendingTranscript !== "function") {
+                    throw new Error("Firestore not ready");
+                }
+                await window.__submitPendingTranscript(record);
+                subStatusMsg.className = "p-3.5 rounded-xl text-xs bg-emerald-500/15 border border-emerald-400/30 text-emerald-300";
+                subStatusMsg.textContent = `Thank you! Your anonymized transcript (${piiCount} PII item(s) auto-redacted) has been submitted for Y-Knot admin review.`;
+                subStatusMsg.classList.remove("hidden");
+                e.target.reset();
+                subSchoolOther.classList.add("hidden");
+            } catch (err) {
+                console.error("Transcript submission error:", err);
+                subStatusMsg.className = "p-3.5 rounded-xl text-xs bg-amber-500/15 border border-amber-400/30 text-amber-200";
+                subStatusMsg.textContent = "Direct Firestore upload is waiting on a security rule for 'pendingTranscripts'. You can click 'Copy Redacted JSON' below to share it directly with the Y-Knot team!";
+                subStatusMsg.classList.remove("hidden");
+                subCopyJsonBtn.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit Anonymously for Review";
+            }
+        });
+
+        // =====================================================================
+        // 11. GENERAL UI EVENT LISTENERS
+        // =====================================================================
+        function resetAllFilters() {
+            searchInput.value = "";
+            schoolFilter.value = "ALL";
+            verdictFilter.value = "ALL";
+            workexFilter.value = "ALL";
+            topicFilter.value = "ALL";
+            showSavedOnly = false;
+            activeProfileQuery = null;
+            document.getElementById("pm-acads").value = "";
+            document.getElementById("pm-percentile").value = "";
+            document.getElementById("pm-bg").value = "ANY";
+            document.getElementById("pm-workex").value = "";
+            savedToggleBtn.classList.remove("ring-2", "ring-amber-400");
+            applyFilters();
+        }
+
+        profileMatcherBtn.addEventListener("click", () => {
+            profileMatcherPanel.classList.toggle("hidden");
+        });
+
+        document.getElementById("apply-profile-match-btn").addEventListener("click", () => {
+            const acadsRaw = document.getElementById("pm-acads").value.trim();
+            const pctRaw = document.getElementById("pm-percentile").value.trim();
+            const bg = document.getElementById("pm-bg").value;
+            const workexRaw = document.getElementById("pm-workex").value.trim();
+            const boostConverts = document.getElementById("pm-boost-converts").checked;
+
+            const acads = acadsRaw ? parseAcadTuple(acadsRaw) : null;
+            const percentile = pctRaw !== "" ? parseFloat(pctRaw) : null;
+            const workexMonths = workexRaw !== "" ? parseInt(workexRaw, 10) : null;
+
+            if (!acads && percentile === null && bg === "ANY" && workexMonths === null) {
+                alert("Enter at least one profile field (e.g. Acads, %ile, Background, or Work-Ex) to match!");
+                return;
+            }
+            activeProfileQuery = { acads, percentile, bg, workexMonths, boostConverts };
+            applyFilters();
+        });
+
+        document.getElementById("clear-profile-match-btn").addEventListener("click", () => {
+            activeProfileQuery = null;
+            document.getElementById("pm-acads").value = "";
+            document.getElementById("pm-percentile").value = "";
+            document.getElementById("pm-bg").value = "ANY";
+            document.getElementById("pm-workex").value = "";
+            applyFilters();
+        });
+
+        searchInput.addEventListener("input", applyFilters);
+        clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); applyFilters(); });
+        [schoolFilter, verdictFilter, workexFilter, topicFilter].forEach(sel => sel.addEventListener("change", applyFilters));
+        resetFiltersBtn.addEventListener("click", resetAllFilters);
+        emptyResetBtn.addEventListener("click", resetAllFilters);
+
+        document.querySelectorAll(".quick-chip").forEach(chip => {
+            chip.addEventListener("click", () => { searchInput.value = chip.dataset.quick; applyFilters(); });
+        });
+
+        document.getElementById("stat-top-themes").addEventListener("click", (e) => {
+            const btn = e.target.closest(".analytics-theme-chip");
+            if (!btn) return;
+            searchInput.value = btn.dataset.themeKw;
+            applyFilters();
+        });
+
+        savedToggleBtn.addEventListener("click", () => {
+            showSavedOnly = !showSavedOnly;
+            savedToggleBtn.classList.toggle("ring-2", showSavedOnly);
+            savedToggleBtn.classList.toggle("ring-amber-400", showSavedOnly);
+            applyFilters();
+        });
+
+        cardsGrid.addEventListener("click", (e) => {
+            const saveBtn = e.target.closest(".card-save-btn");
+            if (saveBtn) { e.stopPropagation(); toggleSave(Number(saveBtn.dataset.saveId)); return; }
+            const card = e.target.closest("article[data-idx]");
+            if (card) openModalAt(Number(card.dataset.idx));
+        });
+
+        modalSaveBtn.addEventListener("click", () => {
+            if (activeModalIndex >= 0) toggleSave(filteredTranscripts[activeModalIndex]._uid);
+        });
+        modalPracticeBtn.addEventListener("click", () => {
+            if (activeModalIndex >= 0) startMockPI(filteredTranscripts[activeModalIndex]);
+        });
+        closeModalBtn.addEventListener("click", closeModal);
+        modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+        prevBtn.addEventListener("click", () => openModalAt(activeModalIndex - 1));
+        nextBtn.addEventListener("click", () => openModalAt(activeModalIndex + 1));
+
+        document.addEventListener("keydown", (e) => {
+            if (!mockModal.classList.contains("hidden")) {
+                if (e.key === "Escape") closeMockPI();
+                return;
+            }
+            if (!submitModal.classList.contains("hidden")) {
+                if (e.key === "Escape") closeSubmitModal();
+                return;
+            }
+            if (activeModalIndex === -1) return;
+            if (e.key === "Escape") closeModal();
+            if (e.key === "ArrowLeft" && activeModalIndex > 0) openModalAt(activeModalIndex - 1);
+            if (e.key === "ArrowRight" && activeModalIndex < filteredTranscripts.length - 1) openModalAt(activeModalIndex + 1);
+        });
+
+        initVault();
+    </script>
+</body>
+</html>

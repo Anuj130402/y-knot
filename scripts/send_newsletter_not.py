@@ -7,15 +7,14 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 from datetime import datetime
 
-# --- 1. CONFIGURATION - FILL THESE VALUES ---
-# Path to your Firebase service account key JSON file
-SERVICE_ACCOUNT_KEY_PATH = 'serviceAccountKey.json' 
+# --- 1. CONFIGURATION (Loaded from Environment Variables for Security) ---
+SERVICE_ACCOUNT_KEY_PATH = os.environ.get('FIREBASE_SERVICE_ACCOUNT_KEY', 'serviceAccountKey.json')
 
 # Your Gmail address from which you want to send the email
-SENDER_EMAIL = 'yknot2212@gmail.com' 
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'yknot2212@gmail.com')
 
-# The 16-character App Password you generated from Google
-SENDER_APP_PASSWORD = 'zztn ourw eotl mdxr' 
+# The 16-character App Password you generated from Google (set via env var!)
+SENDER_APP_PASSWORD = os.environ.get('SENDER_APP_PASSWORD', '')
 # ---------------------------------------------
 
 
@@ -105,6 +104,10 @@ def main():
     print(f"--- Starting Newsletter Script for {today.strftime('%Y-%m-%d')} ---")
     print(f"Attempting to send file: {PDF_PATH}")
     
+    if not SENDER_APP_PASSWORD:
+        print("ERROR: SENDER_APP_PASSWORD environment variable is not set. Exiting.")
+        return
+
     db = initialize_firebase()
     if not db:
         return

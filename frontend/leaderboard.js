@@ -6,8 +6,7 @@ const rankingsContainer = document.getElementById('rankings-container');
 const overallBtn = document.getElementById('overallBtn');
 const qaBtn = document.getElementById('qaBtn');
 const varcBtn = document.getElementById('varcBtn');
-const lrdiBtn = document.getElementById('lrdiBtn');
-const tabButtons = [overallBtn, qaBtn, varcBtn, lrdiBtn];
+const tabButtons = [overallBtn, qaBtn, varcBtn];
 
 // --- Tab Switching Logic ---
 overallBtn.addEventListener('click', () => loadLeaderboard('overall_score', overallBtn));

@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Guesstimator AI | Y-Knot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 22px;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+            70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .mic-live {
+            animation: pulse-ring 1.3s infinite;
+            background-color: #dc2626 !important;
+            border-color: #f87171 !important;
+            color: #ffffff !important;
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.7rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+            padding-right: 2.3rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-xl font-extrabold tracking-wider text-white hover:text-indigo-400 transition">Y-KNOT</a>
+                <span class="hidden sm:inline text-slate-700">|</span>
+                <a href="playbook.html" class="text-xs sm:text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition">&larr; Playbook</a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <a href="guesstimate-cheatsheet.html" class="text-slate-300 hover:text-white transition">Data Vault</a>
+                <a href="transcripts.html" class="text-slate-300 hover:text-white transition">Interview Vault</a>
+                <span id="backend-status-pill" class="px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-semibold text-slate-300 flex items-center gap-1.5">
+                    <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="backend-status-text">Warming AI Agent...</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <!-- Title Row -->
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-extrabold uppercase tracking-widest mb-2">
+                    LangGraph Consulting Partner Agent • One-Shot Rubric Audit
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-white">
+                    The Guesstimator <span class="text-indigo-400">AI</span>
+                </h1>
+            </div>
+
+            <!-- Practice Timer + Quick Anchors Toggle -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="glass-card px-4 py-2 flex items-center gap-3 rounded-xl">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Timer</span>
+                    <span id="case-timer" class="font-mono text-base font-extrabold text-indigo-300">05:00</span>
+                    <button id="timer-toggle-btn" type="button" class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-2.5 py-1 rounded-lg transition">Start</button>
+                    <button id="timer-reset-btn" type="button" class="text-xs font-semibold text-slate-400 hover:text-white transition">Reset</button>
+                </div>
+                <button id="toggle-anchors-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-indigo-400/60 text-xs font-bold text-indigo-300 transition">
+                    📊 Quick India Anchors
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Quick Anchor Numbers Strip -->
+        <section id="anchors-drawer" class="hidden glass-card p-5 mb-7 border-indigo-500/30">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-indigo-300">Y-Knot India Anchor Numbers (Used by AI to Sanity-Check Your Assumptions)</h2>
+                <a href="guesstimate-cheatsheet.html" class="text-xs font-bold text-indigo-400 hover:underline">Open Full Data Vault &rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">India Pop.</span><strong class="text-white">1.45B (145 Cr)</strong></div>
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">Urban / Rural</span><strong class="text-white">35% / 65%</strong></div>
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">Households</span><strong class="text-white">~32 Cr (4.5/hh)</strong></div>
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">Upper + U-Mid</span><strong class="text-white">2% + 10% (12%)</strong></div>
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">Delhi / Mumbai / Blr</span><strong class="text-white">33M / 21M / 14M</strong></div>
+                <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800"><span class="text-slate-500 block">Smartphones / Cars</span><strong class="text-white">750M (~71%) / 8%</strong></div>
+            </div>
+        </section>
+
+        <!-- Main Two-Column Workspace -->
+        <div class="grid lg:grid-cols-12 gap-7 items-start">
+            <!-- LEFT COLUMN: Problem Selector + Voice/Text Reasoning Input -->
+            <div class="lg:col-span-7 space-y-5">
+                <!-- Case Selector Card -->
+                <div class="glass-card p-6 border-l-4 border-l-indigo-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-[10px] font-extrabold text-indigo-400 uppercase tracking-widest">Active Case</span>
+                            <span id="problem-category-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 text-[11px] font-bold">Revenue Estimation</span>
+                            <span id="problem-diff-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">Easy</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="shuffle-problem-btn" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">🎲 Shuffle</button>
+                            <button id="custom-problem-toggle" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-indigo-300 transition">✏️ Custom</button>
+                        </div>
+                    </div>
+
+                    <select id="problem-select" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-200 focus:border-indigo-500 outline-none mb-4"></select>
+
+                    <div id="custom-problem-wrap" class="hidden mb-4">
+                        <label for="custom-problem-input" class="block text-xs font-bold text-slate-400 mb-1.5">Enter Your Own Guesstimate Problem</label>
+                        <input id="custom-problem-input" type="text" placeholder="e.g. Estimate the annual revenue of Zepto dark stores in Pune." class="w-full bg-slate-950 border border-indigo-500/60 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+
+                    <p id="problem-display" class="text-xl sm:text-2xl font-extrabold text-white leading-snug"></p>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                        <button id="hint-toggle-btn" type="button" class="text-xs font-bold text-slate-400 hover:text-indigo-300 transition">
+                            💡 Show Framework Hint
+                        </button>
+                        <p id="approach-hint-text" class="hidden text-xs text-indigo-300 bg-indigo-950/60 border border-indigo-500/30 px-3 py-1.5 rounded-lg"></p>
+                    </div>
+                </div>
+
+                <!-- Voice Dictation + Reasoning Input Card -->
+                <div class="glass-card p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div>
+                            <label for="user-logic" class="text-xs font-extrabold uppercase tracking-widest text-slate-400 block">
+                                Your Structured Reasoning &amp; Final Number
+                            </label>
+                            <p class="text-[11px] text-slate-500">State scoping boundaries, MECE filters, assumptions, step-by-step math, and your final estimate.</p>
+                        </div>
+
+                        <!-- Recommended Speech Recognition Controls (Web Speech API) -->
+                        <div class="flex items-center gap-2">
+                            <select id="speech-lang" title="Dictation Accent" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-300 outline-none">
+                                <option value="en-IN" selected>🇮🇳 English (India)</option>
+                                <option value="en-US">🇺🇸 English (US)</option>
+                            </select>
+                            <button id="mic-btn" type="button" class="px-4 py-2 rounded-xl border border-indigo-400/50 bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-200 text-xs font-extrabold flex items-center gap-2 transition">
+                                <span id="mic-icon">🎤</span>
+                                <span id="mic-label">Speak Logic</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Speech Status / Interim Preview -->
+                    <div id="speech-banner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs flex items-center justify-between gap-2">
+                        <span id="speech-status-text" class="text-slate-300"></span>
+                        <span id="speech-interim-text" class="text-indigo-400 italic truncate max-w-[60%]"></span>
+                    </div>
+
+                    <textarea
+                        id="user-logic"
+                        rows="11"
+                        class="w-full bg-slate-950 border border-slate-700/80 rounded-2xl p-5 text-slate-200 text-sm sm:text-base leading-relaxed outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition"
+                        placeholder="Example:&#10;1. Scope: Busy Mumbai Starbucks outlet, daily revenue (dine-in + takeaway, excluding merchandise).&#10;2. Operating hours: 8 AM – 11 PM (15 hrs): 6 Peak hrs & 9 Off-Peak hrs.&#10;3. Peak velocity: 1 customer every 2 mins = 30/hr × 6 = 180 customers.&#10;4. Off-Peak velocity: 1 customer every 6 mins = 10/hr × 9 = 90 customers.&#10;5. Total daily customers = 270. Assuming Avg Order Value (AOV) = ₹400.&#10;6. Final Estimate: 270 × ₹400 = ₹1,08,000 per day."
+                    ></textarea>
+
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 text-xs text-slate-500">
+                            <span id="word-count">0 words</span>
+                            <button id="clear-logic-btn" type="button" class="text-slate-400 hover:text-rose-400 font-semibold transition">Clear text</button>
+                        </div>
+                        <button
+                            id="submit-btn"
+                            type="button"
+                            class="px-7 py-3.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 rounded-2xl text-sm font-black uppercase tracking-wider text-white shadow-xl shadow-indigo-600/25 transition"
+                        >
+                            Submit for Partner Audit &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: One-Shot 4-Pillar Consulting Scorecard -->
+            <div class="lg:col-span-5 space-y-5">
+                <!-- Idle Placeholder -->
+                <div id="idle-card" class="glass-card p-8 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-2xl mx-auto mb-4">
+                        🧠
+                    </div>
+                    <h2 class="text-lg font-extrabold text-white mb-2">Ready for Your Partner Audit</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+                        Click <strong class="text-indigo-300">🎤 Speak Logic</strong> to dictate your approach just like a real consulting interview, or type your breakdown and submit.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5 text-left text-xs text-slate-400">
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800"><strong class="text-white block">1. Scoping (25)</strong>Boundaries &amp; units</div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800"><strong class="text-white block">2. MECE (35)</strong>Structure &amp; logic</div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800"><strong class="text-white block">3. Anchors (20)</strong>Realistic India stats</div>
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800"><strong class="text-white block">4. Math (20)</strong>Verified calculations</div>
+                    </div>
+                </div>
+
+                <!-- Loading Pipeline Indicator -->
+                <div id="loading" class="hidden glass-card p-8 text-center space-y-4 border-indigo-500/40">
+                    <div class="w-12 h-12 rounded-full border-4 border-indigo-500/30 border-t-indigo-400 animate-spin mx-auto"></div>
+                    <h3 class="text-base font-extrabold text-white">LangGraph Partner Agent Running...</h3>
+                    <div class="space-y-1.5 text-xs text-slate-400">
+                        <p id="step-1-ind" class="text-indigo-300 font-semibold">1. Extracting assumptions &amp; MECE tree...</p>
+                        <p id="step-2-ind">2. Verifying arithmetic in Python &amp; India Anchor Vault...</p>
+                        <p id="step-3-ind">3. Generating Consulting Partner 4-Pillar Scorecard...</p>
+                    </div>
+                </div>
+
+                <!-- Error Card -->
+                <div id="error-card" class="hidden glass-card p-6 border-rose-500/40 bg-rose-950/20">
+                    <h3 class="text-sm font-extrabold text-rose-300 mb-1">Could Not Complete Audit</h3>
+                    <p id="error-text" class="text-xs text-rose-200/80 leading-relaxed"></p>
+                </div>
+
+                <!-- Scorecard Results -->
+                <div id="results" class="hidden space-y-5">
+                    <!-- Hero Overall Score -->
+                    <div class="glass-card p-6 border-l-4 border-l-indigo-500">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Partner Score</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span id="score-100" class="text-6xl font-black text-white">0</span>
+                                    <span class="text-xl font-bold text-slate-500">/100</span>
+                                </div>
+                                <span id="score-10" class="text-xs font-semibold text-indigo-300">Logic Score: 0/10</span>
+                            </div>
+                            <div class="text-right space-y-2">
+                                <span id="approach-badge" class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-bold">Top-Down</span>
+                                <div>
+                                    <span id="closeness-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4-Pillar Sub-Scores -->
+                        <div class="mt-5 pt-5 border-t border-slate-800 space-y-3 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-slate-300 font-semibold">Scoping &amp; Clarification</span><span id="sub-scoping-val" class="font-bold text-white">0/25</span></div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="sub-scoping-bar" class="bg-sky-400 h-2 rounded-full transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-slate-300 font-semibold">MECE Structure &amp; Logic</span><span id="sub-mece-val" class="font-bold text-white">0/35</span></div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="sub-mece-bar" class="bg-indigo-500 h-2 rounded-full transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-slate-300 font-semibold">Realism of Assumptions</span><span id="sub-assump-val" class="font-bold text-white">0/20</span></div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="sub-assump-bar" class="bg-violet-400 h-2 rounded-full transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="text-slate-300 font-semibold">Math Accuracy &amp; Closeness</span><span id="sub-math-val" class="font-bold text-white">0/20</span></div>
+                                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden"><div id="sub-math-bar" class="bg-emerald-400 h-2 rounded-full transition-all duration-500" style="width:0%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Numbers Comparison -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="glass-card p-4">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase block">Your Answer</span>
+                            <p id="user-val" class="text-sm font-extrabold text-white mt-1"></p>
+                        </div>
+                        <div class="glass-card p-4">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase block">Target Range</span>
+                            <p id="range" class="text-sm font-extrabold text-indigo-400 mt-1"></p>
+                        </div>
+                        <div class="glass-card p-4">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase block">Real-World Ref</span>
+                            <p id="real-value" class="text-sm font-extrabold text-emerald-400 mt-1"></p>
+                        </div>
+                    </div>
+
+                    <!-- Partner Critique -->
+                    <div class="glass-card p-5">
+                        <span class="text-[10px] font-extrabold text-indigo-400 uppercase tracking-widest block mb-2">Partner Executive Critique</span>
+                        <p id="critique" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Strengths & Gaps -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-5 border-emerald-500/20">
+                            <span class="text-[10px] font-extrabold text-emerald-400 uppercase tracking-widest block mb-2.5">✅ What Worked</span>
+                            <ul id="strengths-list" class="space-y-2 text-xs text-slate-300 list-disc pl-4"></ul>
+                        </div>
+                        <div class="glass-card p-5 border-amber-500/20">
+                            <span class="text-[10px] font-extrabold text-amber-400 uppercase tracking-widest block mb-2.5">⚠️ Gaps &amp; Blindspots</span>
+                            <ul id="gaps-list" class="space-y-2 text-xs text-slate-300 list-disc pl-4"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Python Math Audit Notes -->
+                    <div class="glass-card p-5">
+                        <span class="text-[10px] font-extrabold text-sky-400 uppercase tracking-widest block mb-2.5">🧮 Deterministic Math Audit</span>
+                        <ul id="math-audit-list" class="space-y-1.5 text-xs text-slate-300 font-mono"></ul>
+                    </div>
+
+                    <!-- Expandable Ideal Partner Solution Tree -->
+                    <details class="glass-card p-5 group">
+                        <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-indigo-300">
+                            <span>📐 View Benchmark Partner Solution Tree</span>
+                            <span class="group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <ol id="model-solution-list" class="mt-4 space-y-2 text-xs text-slate-300 list-decimal pl-4 leading-relaxed"></ol>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 py-6 text-center text-slate-500 text-xs">
+        <p>&copy; 2026 Y-Knot Guesstimator Lab • Powered by LangGraph &amp; Gemini</p>
+    </footer>
+
+    <script>
+        // Automatically routes to localhost FastAPI when testing locally, else Render production
+        const API_BASE_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+            ? "http://localhost:8000"
+            : "https://yknot-backend.onrender.com";
+
+        // Built-in Problem Bank (synced with backend/guesstimate_data.py for instant load)
+        let PROBLEMS = [
+            { id: "starbucks-mumbai-rev", title: "Estimate the daily revenue of a busy Starbucks outlet in Mumbai.", category: "Revenue Estimation", difficulty: "Easy", approach_hint: "Bottom-Up (Peak/Off-Peak Footfall × AOV)" },
+            { id: "premium-smartphones-india", title: "Estimate the annual market (units sold) for premium smartphones (priced >₹50,000) in India.", category: "Market Sizing", difficulty: "Easy", approach_hint: "Top-Down (Population Funnel + Replacement Cycle)" },
+            { id: "ev-scooters-bangalore", title: "Estimate the annual unit sales of electric two-wheelers in Bangalore.", category: "Market Sizing", difficulty: "Medium", approach_hint: "Top-Down (Households -> 2W Ownership -> New + Replacement -> EV %)" },
+            { id: "zomato-orders-delhi", title: "Estimate the number of food delivery orders placed daily in Delhi NCR.", category: "Market Sizing", difficulty: "Medium", approach_hint: "Top-Down (Delhi Pop -> Income/Age -> Frequency Segments)" },
+            { id: "flights-igi-delhi", title: "Estimate the number of flights taking off from Delhi Airport (IGI) in a single day.", category: "Operations & Capacity", difficulty: "Medium", approach_hint: "Bottom-Up (Active Runways × Peak/Off-Peak Slots)" },
+            { id: "petrol-pumps-mumbai", title: "Estimate the number of petrol pumps (fuel stations) in Mumbai.", category: "Operations & Capacity", difficulty: "Medium", approach_hint: "Bottom-Up (Vehicle Refuel Demand / Station Throughput)" },
+            { id: "tea-cups-india-daily", title: "Estimate the number of cups of tea (chai) consumed in India every day.", category: "Market Sizing", difficulty: "Easy", approach_hint: "Top-Down (Pop -> Age 15+ -> Tea Drinkers -> Cups/Day)" },
+            { id: "red-light-bulbs-delhi", title: "Estimate the number of red traffic light bulbs currently installed in Delhi.", category: "Unconventional / Classic", difficulty: "Hard", approach_hint: "Clarify Scope + Delhi Area Grid -> Intersections × Signal Heads" },
+            { id: "cinema-revenue-pvr", title: "Estimate the weekend (Sat + Sun) revenue of a 6-screen multiplex in a Tier-1 mall.", category: "Revenue Estimation", difficulty: "Easy", approach_hint: "Bottom-Up (Screens × Seats × Shows × Occupancy × Ticket + F&B)" },
+            { id: "ac-market-india", title: "Estimate the annual revenue of the residential Air Conditioner (AC) market in India.", category: "Market Sizing", difficulty: "Medium", approach_hint: "Top-Down (Households -> Replacement + New Adoption × ASP)" },
+            { id: "gurudwara-economy", title: "Estimate the monthly operating cost & langar meals served by a major city Gurudwara (e.g. Bangla Sahib, Delhi).", category: "Unconventional / Classic", difficulty: "Hard", approach_hint: "Bottom-Up (Langar Hall Batches × Peak/Off-Peak × Cost/Meal)" },
+            { id: "cricket-balls-india", title: "Estimate the number of leather and tennis cricket balls sold annually in India.", category: "Market Sizing", difficulty: "Medium", approach_hint: "Top-Down (Youth Players -> Group Sharing -> Annual Replacement)" }
+        ];
+
+        let isCustomMode = false;
+        let currentProblem = PROBLEMS[0];
+
+        // DOM references
+        const problemSelect = document.getElementById("problem-select");
+        const problemDisplay = document.getElementById("problem-display");
+        const categoryBadge = document.getElementById("problem-category-badge");
+        const diffBadge = document.getElementById("problem-diff-badge");
+        const customWrap = document.getElementById("custom-problem-wrap");
+        const customInput = document.getElementById("custom-problem-input");
+        const hintToggleBtn = document.getElementById("hint-toggle-btn");
+        const approachHintText = document.getElementById("approach-hint-text");
+        const userLogicEl = document.getElementById("user-logic");
+        const wordCountEl = document.getElementById("word-count");
+        const submitBtn = document.getElementById("submit-btn");
+
+        // =====================================================================
+        // 1. PROBLEM BANK & RENDER WARM-UP
+        // =====================================================================
+        function populateProblemDropdown() {
+            problemSelect.innerHTML = "";
+            PROBLEMS.forEach((p, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `[${p.category} • ${p.difficulty}] ${p.title}`;
+                problemSelect.appendChild(opt);
+            });
+            selectProblemByIndex(0);
+        }
+
+        function selectProblemByIndex(idx) {
+            currentProblem = PROBLEMS[idx] || PROBLEMS[0];
+            problemSelect.value = String(idx);
+            isCustomMode = false;
+            customWrap.classList.add("hidden");
+            problemSelect.classList.remove("hidden");
+            problemDisplay.textContent = currentProblem.title;
+            categoryBadge.textContent = currentProblem.category;
+            diffBadge.textContent = currentProblem.difficulty;
+            diffBadge.className = currentProblem.difficulty === "Hard"
+                ? "px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-[11px] font-bold"
+                : currentProblem.difficulty === "Medium"
+                    ? "px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold"
+                    : "px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold";
+            approachHintText.textContent = `Suggested Framework: ${currentProblem.approach_hint}`;
+            approachHintText.classList.add("hidden");
+            hintToggleBtn.textContent = "💡 Show Framework Hint";
+        }
+
+        async function warmupBackend() {
+            const dot = document.getElementById("backend-status-dot");
+            const txt = document.getElementById("backend-status-text");
+            try {
+                const res = await fetch(`${API_BASE_URL}/health`);
+                if (!res.ok) throw new Error("Unhealthy");
+                const data = await res.json();
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                txt.textContent = data.api_key_configured ? `AI Agent Ready (${data.model})` : "Backend Online (Set GEMINI_API_KEY)";
+                // Optionally refresh problem list from backend
+                const pRes = await fetch(`${API_BASE_URL}/problems`);
+                if (pRes.ok) {
+                    const pData = await pRes.json();
+                    if (Array.isArray(pData.problems) && pData.problems.length > 0) {
+                        PROBLEMS = pData.problems;
+                        populateProblemDropdown();
+                    }
+                }
+            } catch {
+                dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                txt.textContent = "Server Sleeping (Auto-wakes on submit)";
+            }
+        }
+
+        problemSelect.addEventListener("change", () => selectProblemByIndex(Number(problemSelect.value)));
+
+        document.getElementById("shuffle-problem-btn").addEventListener("click", () => {
+            const nextIdx = Math.floor(Math.random() * PROBLEMS.length);
+            selectProblemByIndex(nextIdx);
+        });
+
+        document.getElementById("custom-problem-toggle").addEventListener("click", () => {
+            isCustomMode = !isCustomMode;
+            customWrap.classList.toggle("hidden", !isCustomMode);
+            problemSelect.classList.toggle("hidden", isCustomMode);
+            if (isCustomMode) {
+                categoryBadge.textContent = "Custom Case";
+                diffBadge.textContent = "Open";
+                diffBadge.className = "px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-200 text-[11px] font-bold";
+                problemDisplay.textContent = customInput.value.trim() || "Type your custom guesstimate above...";
+                customInput.focus();
+            } else {
+                selectProblemByIndex(Number(problemSelect.value) || 0);
+            }
+        });
+
+        customInput.addEventListener("input", () => {
+            if (isCustomMode) {
+                problemDisplay.textContent = customInput.value.trim() || "Type your custom guesstimate above...";
+            }
+        });
+
+        hintToggleBtn.addEventListener("click", () => {
+            const hidden = approachHintText.classList.toggle("hidden");
+            hintToggleBtn.textContent = hidden ? "💡 Show Framework Hint" : "🙈 Hide Hint";
+        });
+
+        document.getElementById("toggle-anchors-btn").addEventListener("click", () => {
+            document.getElementById("anchors-drawer").classList.toggle("hidden");
+        });
+
+        // =====================================================================
+        // 2. CASE TIMER (5:00 COUNTDOWN)
+        // =====================================================================
+        let timerSeconds = 300;
+        let timerHandle = null;
+        const caseTimerEl = document.getElementById("case-timer");
+        const timerToggleBtn = document.getElementById("timer-toggle-btn");
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+            const s = String(timerSeconds % 60).padStart(2, "0");
+            caseTimerEl.textContent = `${m}:${s}`;
+            caseTimerEl.className = timerSeconds <= 60
+                ? "font-mono text-base font-extrabold text-rose-400"
+                : "font-mono text-base font-extrabold text-indigo-300";
+        }
+
+        timerToggleBtn.addEventListener("click", () => {
+            if (timerHandle) {
+                clearInterval(timerHandle);
+                timerHandle = null;
+                timerToggleBtn.textContent = "Resume";
+            } else {
+                timerToggleBtn.textContent = "Pause";
+                timerHandle = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerHandle);
+                        timerHandle = null;
+                        timerToggleBtn.textContent = "Done";
+                    }
+                }, 1000);
+            }
+        });
+
+        document.getElementById("timer-reset-btn").addEventListener("click", () => {
+            if (timerHandle) clearInterval(timerHandle);
+            timerHandle = null;
+            timerSeconds = 300;
+            timerToggleBtn.textContent = "Start";
+            updateTimerDisplay();
+        });
+
+        // =====================================================================
+        // 3. RECOMMENDED SPEECH RECOGNITION (Browser Web Speech API, en-IN)
+        // =====================================================================
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const micBtn = document.getElementById("mic-btn");
+        const micLabel = document.getElementById("mic-label");
+        const speechLang = document.getElementById("speech-lang");
+        const speechBanner = document.getElementById("speech-banner");
+        const speechStatusText = document.getElementById("speech-status-text");
+        const speechInterimText = document.getElementById("speech-interim-text");
+
+        let recognition = null;
+        let isRecording = false;
+        let committedTextBeforeSession = "";
+        let sessionFinalTranscript = "";
+
+        function updateWordCount() {
+            const words = userLogicEl.value.trim().split(/\s+/).filter(Boolean).length;
+            wordCountEl.textContent = `${words} word${words === 1 ? "" : "s"}`;
+        }
+        userLogicEl.addEventListener("input", updateWordCount);
+
+        document.getElementById("clear-logic-btn").addEventListener("click", () => {
+            if (isRecording) stopDictation();
+            userLogicEl.value = "";
+            updateWordCount();
+        });
+
+        function stopDictation() {
+            isRecording = false;
+            if (recognition) {
+                try { recognition.stop(); } catch {}
+            }
+            micBtn.classList.remove("mic-live");
+            micLabel.textContent = "Speak Logic";
+            speechInterimText.textContent = "";
+            speechStatusText.textContent = "Dictation paused. You can edit any numbers above before submitting.";
+        }
+
+        function startDictation() {
+            if (!SpeechRecognition) {
+                speechBanner.classList.remove("hidden");
+                speechStatusText.textContent = "⚠️ Live browser dictation requires Chrome, Edge, or Safari. Please type your logic below.";
+                return;
+            }
+            recognition = new SpeechRecognition();
+            recognition.lang = speechLang.value || "en-IN";
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            committedTextBeforeSession = userLogicEl.value.trim();
+            sessionFinalTranscript = "";
+
+            recognition.onstart = () => {
+                isRecording = true;
+                micBtn.classList.add("mic-live");
+                micLabel.textContent = "Stop Listening";
+                speechBanner.classList.remove("hidden");
+                speechStatusText.textContent = `🔴 Listening (${recognition.lang}) — speak naturally, pause briefly between steps...`;
+                speechInterimText.textContent = "";
+            };
+
+            recognition.onresult = (event) => {
+                let interim = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const chunk = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        sessionFinalTranscript += (sessionFinalTranscript ? " " : "") + chunk.trim();
+                    } else {
+                        interim += chunk;
+                    }
+                }
+                const combined = [committedTextBeforeSession, sessionFinalTranscript, interim.trim()].filter(Boolean).join(" ");
+                userLogicEl.value = combined;
+                speechInterimText.textContent = interim ? `"${interim.trim()}"` : "";
+                updateWordCount();
+            };
+
+            recognition.onerror = (event) => {
+                const friendly = event.error === "not-allowed"
+                    ? "Microphone permission denied. Please allow mic access in your browser address bar."
+                    : `Speech recognition error: ${event.error}`;
+                speechBanner.classList.remove("hidden");
+                speechStatusText.textContent = `⚠️ ${friendly}`;
+                stopDictation();
+            };
+
+            recognition.onend = () => {
+                if (isRecording) {
+                    // Commit finalized session text cleanly
+                    stopDictation();
+                }
+            };
+
+            recognition.start();
+        }
+
+        micBtn.addEventListener("click", () => {
+            if (isRecording) stopDictation();
+            else startDictation();
+        });
+
+        // =====================================================================
+        // 4. ONE-SHOT LANGGRAPH PARTNER AUDIT SUBMISSION
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function setList(elId, items, emptyFallback) {
+            const el = document.getElementById(elId);
+            const list = Array.isArray(items) && items.length > 0 ? items : [emptyFallback];
+            el.innerHTML = list.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+        }
+
+        async function submitToAI() {
+            if (isRecording) stopDictation();
+
+            const logicText = userLogicEl.value.trim();
+            const problemText = isCustomMode ? customInput.value.trim() : currentProblem.title;
+
+            if (!problemText || problemText.length < 5) {
+                return alert("Please select a case or enter a custom guesstimate problem first.");
+            }
+            if (!logicText || logicText.length < 15) {
+                return alert("Please speak or type your structured reasoning (at least a few sentences) before submitting.");
+            }
+
+            document.getElementById("idle-card").classList.add("hidden");
+            document.getElementById("error-card").classList.add("hidden");
+            document.getElementById("results").classList.add("hidden");
+            document.getElementById("loading").classList.remove("hidden");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Partner Auditing...";
+
+            // Visual step progress animation while LangGraph executes
+            const s1 = document.getElementById("step-1-ind");
+            const s2 = document.getElementById("step-2-ind");
+            const s3 = document.getElementById("step-3-ind");
+            s1.className = "text-indigo-300 font-semibold";
+            s2.className = "text-slate-500";
+            s3.className = "text-slate-500";
+            const t1 = setTimeout(() => { s1.className = "text-emerald-400"; s2.className = "text-indigo-300 font-semibold"; }, 1200);
+            const t2 = setTimeout(() => { s2.className = "text-emerald-400"; s3.className = "text-indigo-300 font-semibold"; }, 2600);
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/analyze`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        problem: problemText,
+                        problem_id: isCustomMode ? null : currentProblem.id,
+                        logic_text: logicText
+                    })
+                });
+
+                if (!response.ok) {
+                    const errPayload = await response.json().catch(() => ({}));
+                    throw new Error(errPayload.detail || `HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                renderAuditResults(data);
+            } catch (err) {
+                console.error("Guesstimator audit failed:", err);
+                document.getElementById("error-text").textContent =
+                    `${err.message || "Network error"}. If deployed on Render's free tier, the backend may take 30–45 seconds to wake up on the first request — wait a moment and click Submit again.`;
+                document.getElementById("error-card").classList.remove("hidden");
+            } finally {
+                clearTimeout(t1);
+                clearTimeout(t2);
+                document.getElementById("loading").classList.add("hidden");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Submit for Partner Audit →";
+            }
+        }
+
+        function renderAuditResults(data) {
+            const overall = data.overall_score ?? Math.round((data.logic_score || 0) * 10);
+            const logic10 = data.logic_score ?? (overall / 10).toFixed(1);
+            const subs = data.sub_scores || { scoping_and_clarification: 0, mece_structure: 0, assumptions_realism: 0, math_and_closeness: 0 };
+
+            document.getElementById("score-100").textContent = overall;
+            document.getElementById("score-10").textContent = `Logic Score: ${logic10} / 10`;
+            document.getElementById("approach-badge").textContent = data.detected_approach || "Structured";
+
+            const closeBadge = document.getElementById("closeness-badge");
+            const verdict = data.closeness_verdict || "Evaluated";
+            closeBadge.textContent = verdict;
+            if (verdict.includes("Spot On")) {
+                closeBadge.className = "inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold";
+            } else if (verdict.includes("Close")) {
+                closeBadge.className = "inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold";
+            } else if (verdict.includes("Moderately")) {
+                closeBadge.className = "inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold";
+            } else {
+                closeBadge.className = "inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold";
+            }
+
+            // Animate 4 pillar bars
+            document.getElementById("sub-scoping-val").textContent = `${subs.scoping_and_clarification}/25`;
+            document.getElementById("sub-scoping-bar").style.width = `${(subs.scoping_and_clarification / 25) * 100}%`;
+            document.getElementById("sub-mece-val").textContent = `${subs.mece_structure}/35`;
+            document.getElementById("sub-mece-bar").style.width = `${(subs.mece_structure / 35) * 100}%`;
+            document.getElementById("sub-assump-val").textContent = `${subs.assumptions_realism}/20`;
+            document.getElementById("sub-assump-bar").style.width = `${(subs.assumptions_realism / 20) * 100}%`;
+            document.getElementById("sub-math-val").textContent = `${subs.math_and_closeness}/20`;
+            document.getElementById("sub-math-bar").style.width = `${(subs.math_and_closeness / 20) * 100}%`;
+
+            document.getElementById("user-val").textContent = data.user_estimated_value || "Not Stated";
+            document.getElementById("range").textContent = data.estimated_range || "N/A";
+            document.getElementById("real-value").textContent = data.real_world_value || "N/A";
+            document.getElementById("critique").textContent = data.critique || "No critique returned.";
+
+            setList("strengths-list", data.strengths, "Clear attempt at structuring the case.");
+            setList("gaps-list", data.gaps_and_blindspots, "Consider explicitly stating sanity checks.");
+            setList("math-audit-list", data.math_audit_notes, "No explicit arithmetic expressions detected.");
+            setList("model-solution-list", data.model_solution_steps, "Break into MECE demand or supply buckets and validate against India anchors.");
+
+            document.getElementById("results").classList.remove("hidden");
+        }
+
+        submitBtn.addEventListener("click", submitToAI);
+
+        // Initialize
+        populateProblemDropdown();
+        updateTimerDisplay();
+        warmupBackend();
+    </script>
+</body>
+</html>

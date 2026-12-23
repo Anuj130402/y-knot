@@ -1,41 +1,56 @@
 try {
-    // --- Initialize Services ---
     const db = firebase.firestore();
     const auth = firebase.auth();
-
-    // --- Global Variables ---
     let currentUser = null, timerInterval = null, quizQuestions = [], currentQuestionIndex = 0, userAnswers = [], currentPassage = null, quizStartTime = null, initialDuration = 0;
-
-    // --- DOM Elements ---
     const quizTitle = document.getElementById('quiz-title');
     const timerDisplay = document.getElementById('timer');
     const qaContainer = document.getElementById('qa-container');
     const varcContainer = document.getElementById('varc-container');
 
-    // --- Authentication Check ---
     auth.onAuthStateChanged(user => {
         if (user) {
             currentUser = user;
             const selectedQuiz = localStorage.getItem('selectedQuiz');
-            if (selectedQuiz) {
-                loadQuiz(selectedQuiz);
-            } else {
-                window.location.href = 'quiz-selection.html';
-            }
+            if (selectedQuiz) { loadQuiz(selectedQuiz); }
+            else { window.location.href = 'quiz-selection.html'; }
         } else {
             alert('You must be logged in to take the quiz.');
             window.location.href = 'login.html';
         }
     });
 
-    // --- Main Quiz Loading Function ---
+    const getTodayIST = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+    // Protect KaTeX LaTeX blocks from being mangled by marked.parse() (e.g., underscores turning into <em>)
+    function renderMarkdownWithMath(rawText) {
+        const text = String(rawText || "");
+        if (typeof marked === "undefined" || !marked.parse) {
+            return text;
+        }
+        const mathBlocks = [];
+        const protectedText = text.replace(
+            /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?!\s)(?:\\.|[^$\\])+\$)/g,
+            (match) => {
+                const token = `KATEXPLACEHOLDER${mathBlocks.length}END`;
+                mathBlocks.push(match);
+                return token;
+            }
+        );
+        let html = marked.parse(protectedText);
+        mathBlocks.forEach((math, idx) => {
+            html = html.replace(`KATEXPLACEHOLDER${idx}END`, () => math);
+        });
+        return html;
+    }
+
     async function loadQuiz(quizType) {
         quizTitle.textContent = `Daily ${quizType} Quiz`;
         quizQuestions = [], currentQuestionIndex = 0, userAnswers = [], currentPassage = null;
         quizStartTime = Date.now();
-        const today = new Date().toLocaleDateString("en-CA");
+        const today = getTodayIST();
         const dailyQuizRef = db.collection("dailyQuizzes").doc(today);
-
+        document.getElementById('calculator-toggle-btn').style.display = 'none';
+        document.getElementById('theme-toggle-container').style.display = 'none';
         try {
             const dailyQuizDoc = await dailyQuizRef.get();
             if (!dailyQuizDoc.exists) {
@@ -44,36 +59,28 @@ try {
                 container.style.display = 'block';
                 return;
             }
-
             const dailyQuizData = dailyQuizDoc.data();
             let questionIdsToFetch = [];
-
-            if (quizType === 'QA' || quizType === 'VA' || quizType === 'LRDI') {
+            if (quizType === 'QA' || quizType === 'VA') {
                 qaContainer.style.display = 'block';
                 varcContainer.style.display = 'none';
-                if (quizType === 'QA') { initialDuration = 12;
-                document.getElementById('calculator-toggle-btn').style.display = 'block'; // THIS IS THE CORRECT PLACE
-}
+                if (quizType === 'QA') {
+                    initialDuration = 12;
+                    document.getElementById('calculator-toggle-btn').style.display = 'block';
+                }
                 if (quizType === 'VA') initialDuration = 8;
-                if (quizType === 'LRDI') initialDuration = 15;
                 startTimer(initialDuration);
                 questionIdsToFetch = dailyQuizData[`${quizType.toLowerCase()}QuestionIds`];
-                if (quizType === 'LRDI' && dailyQuizData.lrdiSetId) {
-                    const passageDoc = await db.collection('lrdiSets').doc(dailyQuizData.lrdiSetId).get();
-                    currentPassage = passageDoc.data(); // Note: LRDI will show in the QA container but use split-screen logic in render
-                }
             } else if (quizType === 'VARC') {
-    document.getElementById('theme-toggle-container').style.display = 'inline-block';
-
                 qaContainer.style.display = 'none';
                 varcContainer.style.display = 'flex';
                 initialDuration = 10;
                 startTimer(initialDuration);
+                document.getElementById('theme-toggle-container').style.display = 'inline-block';
                 questionIdsToFetch = dailyQuizData.varcQuestionIds;
                 const passageDoc = await db.collection('passages').doc(dailyQuizData.passageId).get();
                 currentPassage = passageDoc.data();
             }
-
             const questionPromises = questionIdsToFetch.map(id => db.collection('questions').doc(id).get());
             const questionDocs = await Promise.all(questionPromises);
             questionDocs.forEach(doc => {
@@ -92,12 +99,10 @@ try {
         }
     }
     
-    // --- Renders the CURRENT question ---
     function renderCurrentQuestion() {
         const quizType = localStorage.getItem('selectedQuiz');
         const question = quizQuestions[currentQuestionIndex];
         const inputName = `${quizType.toLowerCase()}-question`;
-        
         let answerHtml = '';
         if (question.question_format === 'tita') {
             const savedAnswer = userAnswers[currentQuestionIndex] || '';
@@ -110,28 +115,21 @@ try {
             });
             answerHtml = `<div class="options-container">${optionsHtml}</div>`;
         }
-
         let questionNavHtml = '';
         quizQuestions.forEach((q, index) => {
             const isActive = index === currentQuestionIndex ? 'active' : '';
             const isAnswered = userAnswers[index] !== null && userAnswers[index] !== '' ? 'answered' : '';
             questionNavHtml += `<button class="q-nav-btn ${isActive} ${isAnswered}" data-index="${index}">${index + 1}</button>`;
         });
-
         const actionButtonsHtml = `<div class="navigation-buttons"><button id="clearBtn">Clear Answer</button><button id="submitBtn">Submit Quiz</button></div>`;
-
-        if (quizType === 'VARC' || quizType === 'LRDI') {
-            const caseContent = quizType === 'VARC' ? currentPassage.passage_text : (currentPassage ? currentPassage.setText : 'Loading set...');
-            const passageSection = `<div id="passage-section">${caseContent}</div>`;
-            const questionSection = `<div id="question-section"><div class="question-palette">${questionNavHtml}</div><div class="question"><h3>Question ${currentQuestionIndex + 1}/${quizQuestions.length}</h3><p class="question-text">${question.question_text}</p>${answerHtml}</div>${actionButtonsHtml}</div>`;
+        const containerHtml = `<div class="question-palette">${questionNavHtml}</div><div class="question"><h3>Question ${currentQuestionIndex + 1}/${quizQuestions.length}</h3><div class="question-text">${renderMarkdownWithMath(question.question_text)}</div>${answerHtml}</div>${actionButtonsHtml}`;
+        if (quizType === 'VARC') {
+            const passageSection = `<div id="passage-section">${currentPassage.passage_text}</div>`;
+            const questionSection = `<div id="question-section">${containerHtml}</div>`;
             varcContainer.innerHTML = passageSection + questionSection;
-            // Ensure correct display properties for split-screen
-            qaContainer.style.display = 'none';
-            varcContainer.style.display = 'flex';
         } else {
-             qaContainer.innerHTML = `<div class="question-palette">${questionNavHtml}</div><div class="question"><h3>Question ${currentQuestionIndex + 1}/${quizQuestions.length}</h3><p class="question-text">${question.question_text}</p>${answerHtml}</div>${actionButtonsHtml}`;
+             qaContainer.innerHTML = containerHtml;
         }
-
         document.getElementById('submitBtn').addEventListener('click', submitQuiz);
         document.getElementById('clearBtn').addEventListener('click', clearAnswer);
         document.querySelectorAll('.q-nav-btn').forEach(btn => {
@@ -140,16 +138,7 @@ try {
                 jumpToQuestion(index);
             });
         });
-        if (window.renderMathInElement) {
-    renderMathInElement(document.body, {
-        delimiters: [
-            {left: '$$', right: '$$', display: true},
-            {left: '$', right: '$', display: false},
-            {left: '\\(', right: '\\)', display: false},
-            {left: '\\[', right: '\\]', display: true}
-        ]
-    });
-}
+        if (window.renderMathInElement) { renderMathInElement(document.body, { delimiters: [ {left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true} ] }); }
     }
 
     function saveCurrentAnswer() {
@@ -210,9 +199,12 @@ try {
         });
         
         const container = (quizType === 'VARC' || quizType === 'LRDI') ? varcContainer : qaContainer;
+        if (quizType === 'VARC') {
+    container.classList.add('results-view', 'content-container');
+}
         container.innerHTML = `<h2>Calculating Results...</h2>`;
         const userRef = db.collection('users').doc(currentUser.uid);
-        const today = new Date().toLocaleDateString("en-CA");
+        const today = getTodayIST();
         const attemptRef = db.collection('users').doc(currentUser.uid).collection('attempts').doc(today);
         const completionField = `${quizType.toLowerCase()}_completed`;
         const submissionRef = db.collection('dailySubmissions').doc();
@@ -234,7 +226,7 @@ try {
 
 async function showResults(currentUserScore, currentUserTime) {
     const quizType = localStorage.getItem('selectedQuiz');
-    const today = new Date().toLocaleDateString("en-CA");
+    const today = getTodayIST();
     try {
         const submissionsSnapshot = await db.collection('dailySubmissions').where('quizDate', '==', today).where('quizType', '==', quizType).orderBy('userScore', 'desc').get();
         const submissions = [];
@@ -254,7 +246,7 @@ async function showResults(currentUserScore, currentUserTime) {
         let analyticsHtml = `<div class="results-summary"><h2>Quiz Complete!</h2><p>Your Score: <strong>${currentUserScore}</strong></p><div style="display: flex; justify-content: space-around; text-align: center; margin-top: 1rem; background-color: #111827; padding: 1rem; border-radius: 0.5rem;"><div><p style="font-size: 0.9rem; color: #9CA3AF;">Your Rank</p><p style="font-size: 1.2rem; font-weight: 700;">${userRank} / ${totalTakers}</p></div><div><p style="font-size: 0.9rem; color: #9CA3AF;">Average Score</p><p style="font-size: 1.2rem; font-weight: 700;">${averageScore}</p></div><div><p style="font-size: 0.9rem; color: #9CA3AF;">Average Time</p><p style="font-size: 1.2rem; font-weight: 700;">${formatTime(averageTime)}</p></div></div></div>`;
         
         let otherQuizzesHtml = '<div class="other-quizzes"><h3>Try Another Quiz:</h3>';
-        const allQuizzes = ['QA', 'VARC', 'VA', 'LRDI'];
+        const allQuizzes = ['QA', 'VARC', 'VA'];
         allQuizzes.forEach(type => {
             if (type !== quizType) {
                 otherQuizzesHtml += `<button class="other-quiz-btn" data-type="${type}">${type} Quiz</button>`;
@@ -283,10 +275,13 @@ async function showResults(currentUserScore, currentUserTime) {
                 optionsDisplayHtml += '</ul>';
             }
 
-            solutionsHtml += `<div class="result-item" style="border-left: 5px solid ${isCorrect ? '#10B981' : '#F87171'};"><p><strong>Question ${index + 1}:</strong></p><p class="question-text-result">${question.question_text}</p>${optionsDisplayHtml}<p><strong>Your answer:</strong> ${userAnswer || 'Not Answered'}</p><p><strong>Correct answer:</strong> ${question.answer}</p><p><em><strong>Solution:</strong> ${question.solution}</em></p></div>`;
+            solutionsHtml += `<div class="result-item" style="border-left: 5px solid ${isCorrect ? '#10B981' : '#F87171'};"><p><strong>Question ${index + 1}:</strong></p><div class="question-text-result">${renderMarkdownWithMath(question.question_text)}</div>${optionsDisplayHtml}<p><strong>Your answer:</strong> ${userAnswer || 'Not Answered'}</p><p><strong>Correct answer:</strong> ${question.answer}</p><div class="mt-2"><em><strong>Solution:</strong> ${renderMarkdownWithMath(question.solution)}</em></div></div>`;
         });
         
         const container = (quizType === 'VARC' || quizType === 'LRDI') ? varcContainer : qaContainer;
+        if (quizType === 'VARC') {
+    container.classList.add('results-view');
+}
         container.innerHTML = analyticsHtml + otherQuizzesHtml + solutionsHtml;
 
         document.querySelectorAll('.other-quiz-btn').forEach(btn => {
@@ -309,7 +304,7 @@ async function showResults(currentUserScore, currentUserTime) {
     }
 }
     async function startNewQuiz(quizType) {
-        const today = new Date().toLocaleDateString("en-CA");
+        const today = getTodayIST();
         const attemptRef = db.collection('users').doc(currentUser.uid).collection('attempts').doc(today);
         try {
             const attemptDoc = await attemptRef.get();

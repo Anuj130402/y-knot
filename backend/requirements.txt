@@ -1,3 +1,7 @@
-fastapi
-uvicorn
-google-generativeai
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+langgraph>=0.2.40
+langchain-core>=0.3.20
+langchain-google-genai>=4.0.0
+google-genai>=3.8.0

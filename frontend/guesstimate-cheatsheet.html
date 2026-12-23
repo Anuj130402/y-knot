@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guesstimate Cheatsheet | Y-Knot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #111827; color: white; }
+        .stat-card { background: rgba(31, 41, 55, 0.5); border: 1px solid rgba(75, 85, 99, 0.4); border-radius: 1rem; padding: 1.5rem; transition: transform 0.3s ease; }
+        .stat-card:hover { transform: translateY(-5px); border-color: #6366F1; }
+        .highlight { color: #818CF8; font-weight: 800; font-size: 2rem; display: block; }
+        .sub-highlight { color: #818CF8; font-weight: 700; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+
+    <header class="w-full sticky top-0 z-50 bg-gray-900/80 backdrop-blur-md border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-wider text-indigo-400"><a href="index.html">Y-KNOT</a></div>
+            <nav class="flex flex-wrap items-center gap-5 text-sm font-semibold">
+                <a href="playbook.html" class="text-gray-300 hover:text-white transition">Playbook</a>
+                <a href="guesstimator_v4.html" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition">The Guesstimator</a>
+                <a href="transcripts.html" class="text-gray-300 hover:text-white transition">Interview Vault</a>
+                <a href="index.html" class="text-gray-400 hover:text-white transition">&larr; Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Guesstimate Data Vault</h1>
+            <p class="text-gray-400 text-lg">Expanded "Anchor Numbers" for 2024-25</p>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">1. Demographics</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase tracking-widest">Total Population</span>
+                <span class="highlight">~1.45 Billion</span>
+                <p class="text-xs text-gray-500">Gender Split (W/M): 48:52</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase tracking-widest">Urban / Rural</span>
+                <span class="highlight">35% / 65%</span>
+                <p class="text-xs text-gray-500">Avg Household Size: 4-5 people</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase tracking-widest">Vital Rates</span>
+                <div class="flex justify-between mt-2">
+                    <div><span class="text-indigo-400 font-bold">1.69%</span><p class="text-[10px] text-gray-500 uppercase">Birth</p></div>
+                    <div><span class="text-indigo-400 font-bold">0.74%</span><p class="text-[10px] text-gray-500 uppercase">Death</p></div>
+                </div>
+                <p class="text-xs text-gray-500 mt-2">Population Density: 480/km²</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase tracking-widest">Life Expectancy</span>
+                <span class="highlight">70.4 Years</span>
+                <p class="text-xs text-gray-500">National Average</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="stat-card">
+                <h3 class="text-lg font-bold mb-4 text-indigo-400">Age-wise Distribution of Population(%)</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>0-14 Years</span><span class="font-bold">26%</span></div>
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>15-24 Years</span><span class="font-bold">18%</span></div>
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>25-34 Years</span><span class="font-bold">17%</span></div>
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>35-44 Years</span><span class="font-bold">14%</span></div>
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>45-54 Years</span><span class="font-bold">10%</span></div>
+                    <div class="border-b border-gray-700 py-2 flex justify-between"><span>55+ Years</span><span class="font-bold">15%</span></div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-4 uppercase tracking-widest"></p>
+            </div>
+
+            <div class="stat-card">
+                <h3 class="text-lg font-bold mb-4 text-indigo-400">Geographical Stats</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span>Length (North to South)</span><span class="text-gray-300">3200 kms</span></div>
+                    <div class="flex justify-between border-b border-gray-700 pb-2"><span>Breadth (West to East)</span><span class="text-gray-300">3000 kms</span></div>
+                    <div class="flex justify-between pt-2"><span>Number of States / UTs</span><span class="text-gray-300">28 / 8</span></div>
+                    <div class="flex justify-between"><span>Delhi Area / Population</span><span class="text-gray-300">1500 km² / 3.3 Cr</span></div>
+                    <div class="flex justify-between"><span>Mumbai Area / Population</span><span class="text-gray-300">600 km² / 2.2 Cr</span></div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-4 uppercase tracking-widest"></p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <div class="stat-card lg:col-span-2">
+                <h3 class="text-lg font-bold mb-4 text-indigo-400">Largest Cities (Population in Millions)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Delhi</span>
+                        <span class="sub-highlight">32.94</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Mumbai</span>
+                        <span class="sub-highlight">21.3</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Kolkata</span>
+                        <span class="sub-highlight">15.33</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Bangalore</span>
+                        <span class="sub-highlight">13.61</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Chennai</span>
+                        <span class="sub-highlight">11.78</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Hyderabad</span>
+                        <span class="sub-highlight">10.8</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Ahmedabad</span>
+                        <span class="sub-highlight">8.65</span>
+                    </div>
+                    <div class="p-3 bg-gray-800/50 rounded-lg text-center">
+                        <span class="block text-xs text-gray-400 uppercase">Surat</span>
+                        <span class="sub-highlight">8.06</span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-4 uppercase tracking-widest"></p>
+            </div>
+
+            <div class="stat-card">
+                <h3 class="text-lg font-bold mb-4 text-indigo-400">GDP Distribution</h3>
+                <span class="highlight">~$4.1 Trillion</span>
+                <div class="mt-4 space-y-3">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span>Service</span><span>55%</span></div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full"><div class="bg-indigo-500 h-2 rounded-full" style="width: 54%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span>Industry</span><span>28%</span></div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full"><div class="bg-indigo-400 h-2 rounded-full" style="width: 26%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span>Agriculture</span><span>17%</span></div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full"><div class="bg-indigo-300 h-2 rounded-full" style="width: 20%"></div></div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 mt-4 uppercase tracking-widest"></p>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">2. Income Distribution</h2>
+        <div class="stat-card mb-12"> <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="p-4 rounded-lg bg-green-900/20 border border-green-500/30">
+                    <span class="text-xs text-green-400 uppercase">Upper (>₹20L)</span>
+                    <span class="text-2xl font-bold block">2%</span>
+                </div>
+                <div class="p-4 rounded-lg bg-indigo-900/20 border border-indigo-500/30">
+                    <span class="text-xs text-indigo-400 uppercase">Upper Middle</span>
+                    <span class="text-2xl font-bold block">10%</span>
+                </div>
+                <div class="p-4 rounded-lg bg-indigo-900/20 border border-indigo-500/30">
+                    <span class="text-xs text-indigo-400 uppercase">Middle Income</span>
+                    <span class="text-2xl font-bold block">40%</span>
+                </div>
+                <div class="p-4 rounded-lg bg-gray-800/40 border border-gray-700">
+                    <span class="text-xs text-gray-400 uppercase">Lower Middle</span>
+                    <span class="text-2xl font-bold block">38%</span>
+                </div>
+                <div class="p-4 rounded-lg bg-gray-800/40 border border-gray-700">
+                    <span class="text-xs text-gray-400 uppercase">Lower Income</span>
+                    <span class="text-2xl font-bold block">10%</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">3. Digital Penetration</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase">Smartphone Users</span>
+                <span class="highlight">750M+</span>
+                <p class="text-xs text-gray-500">~71% Penetration</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase">Internet Active</span>
+                <span class="highlight">850M+</span>
+                <p class="text-xs text-gray-500">~50% Penetration</p>
+            </div>
+            <div class="stat-card border-2 border-indigo-500/30">
+                <span class="text-sm text-gray-400 uppercase">5G Adoption</span>
+                <span class="highlight">150M+</span>
+                <p class="text-xs text-gray-500">Growing in Tier 1 & 2</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-400 uppercase">E-comm Shoppers</span>
+                <span class="highlight">200M</span>
+                <p class="text-xs text-gray-500">Active annual buyers</p>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">4. Utilities & Vehicle Assets</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="stat-card text-center">
+                <span class="text-sm text-gray-400 uppercase block mb-2">Car Ownership</span>
+                <span class="highlight">8%</span>
+                <p class="text-xs text-gray-500">8 out of 100 households</p>
+            </div>
+            <div class="stat-card text-center">
+                <span class="text-sm text-gray-400 uppercase block mb-2">Two-Wheeler Ownership</span>
+                <span class="highlight">50%</span>
+                <p class="text-xs text-gray-500">Primary mode of transport</p>
+            </div>
+            <div class="stat-card text-center">
+                <span class="text-sm text-gray-400 uppercase block mb-2">AC Penetration</span>
+                <span class="highlight">5-7%</span>
+                <p class="text-xs text-gray-500">Urban concentrated growth</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-8 py-6 border-t border-gray-800 text-center text-gray-500">
+        <p>&copy; 2026 Y-Knot Guesstimate Lab</p>
+    </footer>
+</body>
+</html>

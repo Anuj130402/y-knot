@@ -6,7 +6,6 @@ const auth = firebase.auth();
 const startVaBtn = document.getElementById('startVaBtn');
 const startVarcBtn = document.getElementById('startVarcBtn');
 const startQaBtn = document.getElementById('startQaBtn');
-const startLrdiBtn = document.getElementById('startLrdiBtn');
 const selectionContainer = document.querySelector('.selection-container');
 
 let currentUserId = null;
@@ -39,9 +38,6 @@ startQaBtn.addEventListener('click', () => {
     handleQuizStart('QA');
 });
 
-startLrdiBtn.addEventListener('click', () => {
-    handleQuizStart('LRDI');
-});
 
 // --- Main Logic to Check for Attempts ---
 async function handleQuizStart(quizType) {
@@ -51,7 +47,7 @@ async function handleQuizStart(quizType) {
     }
 
     console.log(`Quiz Selection Page: Starting check for ${quizType} quiz.`);
-    const today = new Date().toLocaleDateString("en-CA");
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
     const attemptRef = db.collection('users').doc(currentUserId).collection('attempts').doc(today);
 
     try {

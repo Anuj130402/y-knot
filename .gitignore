@@ -1,0 +1,13 @@
+# Secrets & Firebase Admin Private Keys (NEVER commit!)
+*serviceAccountKey*.json
+*firebase-adminsdk*.json
+.env
+.env.*
+
+# OS / Dependencies / Build Artifacts
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/

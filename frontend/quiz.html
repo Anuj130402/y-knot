@@ -236,7 +236,26 @@ body.light-mode {
     border-color: var(--accent-color);
 }
 
+#varc-container.results-view {
+    display: block;      /* Override the 'flex' layout */
+    max-width: 800px;    /* Constrain the width like the QA container */
+    margin: 0 auto;        /* Center the container on the page */
+}
+#varc-container.results-view {
+    display: block !important; /* This overrides the 'flex' layout */
+}
 </style>
+
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1TKWW4D5LQ"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-1TKWW4D5LQ');
+    </script>
+
 </head>
 <body>
     <header class="main-header">
@@ -262,7 +281,7 @@ body.light-mode {
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-firestore-compat.js"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="firebase-init.js"></script>
     <script src="quiz.js"></script>
 <div id="calculator-container" class="calculator" style="display: none;">

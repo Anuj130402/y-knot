@@ -1,10 +1,10 @@
-# netlify.toml (Simplified Version)
+# netlify.toml
 
 [build]
-  # This tells Netlify your site is static and has no build step.
+  # Static frontend site with no build step.
   command = "echo 'No build needed'"
-  # This tells Netlify that the main folder (root) contains all your site files.
-  publish = "."
+  # Serve the synced frontend directory as the Netlify site root.
+  publish = "frontend"
 
 # By not including a [functions] block, we are telling Netlify
 # that it should not try to build or deploy any function folders it finds.

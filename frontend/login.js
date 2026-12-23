@@ -31,7 +31,7 @@ signupBtn.addEventListener('click', () => {
                 // For now, let's just log a success message
                 // In the next step, we'll redirect them to the quiz page
                 alert('Sign up successful! Welcome, ' + name);
-                window.location.href = '/quiz-selection.html'; // Redirect on success
+                window.location.href = 'quiz-selection.html'; // Redirect on success
             });
         })
         .catch((error) => {
@@ -49,7 +49,7 @@ loginBtn.addEventListener('click', () => {
             // Signed in
             const user = userCredential.user;
             alert('Welcome back, ' + user.displayName);
-            window.location.href = '/quiz-selection.html'; // Redirect on success
+            window.location.href = 'quiz-selection.html'; // Redirect on success
         })
         .catch((error) => {
             errorMessage.textContent = error.message;
