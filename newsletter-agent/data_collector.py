@@ -79,10 +79,66 @@ def _http_get_text(url: str, timeout: int = 15) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
+CNBC_SYMBOLS = [
+    (".NSEI", "NIFTY 50 🇮🇳"),
+    (".DJI", "DOW JONES 🇺🇸"),
+    (".IXIC", "NASDAQ 🇺🇸"),
+    (".FTSE", "FTSE 100 🇬🇧"),
+    (".N225", "NIKKEI 225 🇯🇵"),
+]
+
+
+def _fetch_markets_via_cnbc() -> Optional[List[Dict[str, Any]]]:
+    """Primary fast single-request fetcher for all 5 global indices via CNBC public quote feed."""
+    sym_str = "|".join(s for s, _ in CNBC_SYMBOLS)
+    label_map = dict(CNBC_SYMBOLS)
+    url = (
+        "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol"
+        f"?symbols={urllib.parse.quote(sym_str, safe='|.')}"
+        "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&events=1"
+    )
+    try:
+        raw = _http_get_text(url, timeout=12)
+        payload = json.loads(raw)
+        quotes = payload.get("FormattedQuoteResult", {}).get("FormattedQuote", [])
+        by_sym = {q.get("symbol"): q for q in quotes if isinstance(q, dict)}
+        results: List[Dict[str, Any]] = []
+        for sym, label in CNBC_SYMBOLS:
+            q = by_sym.get(sym)
+            if not q or not q.get("last"):
+                continue
+            raw_last = str(q.get("last", "")).replace(",", "").strip()
+            try:
+                val_fmt = f"{float(raw_last):,.2f}"
+            except ValueError:
+                val_fmt = str(q.get("last")).strip()
+            chg = str(q.get("change_pct") or "0.00%").strip()
+            if chg and not chg.endswith("%"):
+                chg += "%"
+            if chg and not chg.startswith(("+", "-")):
+                chg = f"+{chg}"
+            direction = "decrease" if chg.startswith("-") else "increase"
+            results.append(
+                {
+                    "symbol": sym,
+                    "label": label,
+                    "value_formatted": val_fmt,
+                    "change_pct_formatted": chg,
+                    "direction": direction,
+                }
+            )
+        if len(results) == len(CNBC_SYMBOLS):
+            print("[Markets] Fetched all 5 live indices via CNBC Quote API.")
+            return results
+    except Exception as exc:
+        print(f"[Markets] CNBC Quote API skipped ({exc}).")
+    return None
+
+
 def _fetch_markets_via_gemini_search() -> Optional[List[Dict[str, Any]]]:
     """
-    Fallback using Gemini's official Google Search grounding tool (`google-genai`)
-    whenever Yahoo Finance rate-limits automated IPs (HTTP 429).
+    Tertiary fallback using Gemini's official Google Search grounding tool (`google-genai`)
+    with strict HTTP timeout.
     """
     import os
 
@@ -94,7 +150,7 @@ def _fetch_markets_via_gemini_search() -> Optional[List[Dict[str, Any]]]:
     except ImportError:
         return None
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options={"timeout": 25_000})
     prompt = (
         "Using Google Search, find the most recent market closing level and daily percentage change "
         "for each of these 5 stock indices: NIFTY 50 (India), Dow Jones Industrial Average (US), "
@@ -104,7 +160,7 @@ def _fetch_markets_via_gemini_search() -> Optional[List[Dict[str, Any]]]:
         "Use exact labels: 'NIFTY 50 🇮🇳', 'DOW JONES 🇺🇸', 'NASDAQ 🇺🇸', 'FTSE 100 🇬🇧', 'NIKKEI 225 🇯🇵'. "
         "Set direction to 'increase' if change >= 0 else 'decrease'. No markdown fences."
     )
-    for model_name in ("gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.1-flash-lite"):
+    for model_name in ("gemini-3.5-flash-lite", "gemini-4-hydrogen"):
         try:
             interaction = client.interactions.create(
                 model=model_name,
@@ -113,7 +169,6 @@ def _fetch_markets_via_gemini_search() -> Optional[List[Dict[str, Any]]]:
             )
             txt = (interaction.output_text or "").strip()
             txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.IGNORECASE).strip()
-            # Extract JSON array cleanly if prose surrounds it
             arr_m = re.search(r"\[[\s\S]*\]", txt)
             if not arr_m:
                 continue
@@ -145,9 +200,12 @@ def _fetch_markets_via_gemini_search() -> Optional[List[Dict[str, Any]]]:
 def fetch_market_indices() -> List[Dict[str, Any]]:
     """
     Fetches real latest closing level and daily % change for the 5 benchmark indices.
-    Tries Yahoo Finance first; automatically falls back to Gemini Google Search grounding
-    if Yahoo Finance returns HTTP 429.
+    Order: CNBC public quote API (fastest, single request) -> Yahoo Finance -> Gemini Search.
     """
+    cnbc = _fetch_markets_via_cnbc()
+    if cnbc:
+        return cnbc
+
     results: List[Dict[str, Any]] = []
     any_failed = False
 
@@ -191,7 +249,7 @@ def fetch_market_indices() -> List[Dict[str, Any]]:
                 raise ValueError("Missing price or previous close")
         except Exception as exc:
             any_failed = True
-            print(f"[Markets] Yahoo Finance skipped for {symbol} ({exc}); will use Search grounding.")
+            print(f"[Markets] Yahoo Finance skipped for {symbol} ({exc}).")
             break
 
     if not any_failed and len(results) == len(MARKET_SYMBOLS):
